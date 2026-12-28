@@ -119,6 +119,18 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    .supreme-badge {
+      background-color: #E31837;
+      color: #FFFFFF;
+      font-family: "Futura", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.02em;
+      padding: 4px 14px;
+      border-radius: 3px;
+      box-shadow: 0 4px 14px rgba(227, 24, 55, 0.35);
+      user-select: none;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased pb-16">
@@ -127,8 +139,11 @@
   </div>
 
   <div class="max-w-6xl mx-auto px-3 sm:px-5 pt-4 space-y-4">
-    <header class="card-box bg-card border border-borderdark rounded-2xl p-4 shadow-xl relative">
-      <div class="text-center mb-3">
+    <header class="card-box bg-card border border-borderdark rounded-2xl p-4 shadow-xl relative overflow-hidden">
+      <div class="relative z-10 text-center mb-3 space-y-2">
+        <div class="flex justify-center">
+          <span class="supreme-badge text-sm sm:text-base">Supreme</span>
+        </div>
         <h1 class="text-xl sm:text-3xl font-extrabold tracking-widest text-tiffany drop-shadow inline-flex items-center justify-center gap-2 sm:gap-3">
           <svg viewBox="0 0 30 20" class="w-7 h-5 sm:w-9 sm:h-6 rounded-[4px] shadow shrink-0" aria-label="VN">
             <rect width="30" height="20" fill="#DA251D" />
@@ -142,7 +157,7 @@
         </h1>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-4">
         <div class="w-24 h-24 rounded-2xl border-2 border-tiffany/60 bg-black flex items-center justify-center shrink-0 shadow-lg shadow-tiffany/20 overflow-hidden p-1">
           <svg viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
             <defs>
@@ -234,7 +249,7 @@
         </table>
       </div>
 
-      <div class="flex justify-end mt-3">
+      <div class="relative z-10 flex justify-end mt-3">
         <button id="theme-toggle" onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl border border-borderdark bg-black/30 hover:bg-black/50 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
           <span id="theme-icon">☀️</span>
           <span id="theme-text">Sáng</span>
@@ -469,7 +484,8 @@
           <select id="name-mix" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
             <option value="jp">🇯🇵 Chỉ tên Nhật</option>
             <option value="us">🇺🇸 Chỉ tên Mỹ (US)</option>
-            <option value="kata2">🔤 Random 2 chữ Katakana</option>
+            <option value="kata2">🔤 2 chữ random</option>
+            <option value="kata3">🔤 3 chữ random</option>
             <option value="jp_vn">🇯🇵+🇻🇳 Họ Nhật + Tên Việt (IN HOA)</option>
             <option value="vn_jp">🇻🇳+🇯🇵 Họ Việt (IN HOA) + Tên Nhật</option>
             <option value="mix">🎲 Random Nhật & Việt</option>
@@ -498,8 +514,8 @@
       </div>
       <button onclick="generateNames()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✨ Tạo tên</button>
       <div class="overflow-x-auto rounded-xl border border-borderdark">
-        <table class="data-table w-full text-left text-xs sm:text-sm min-w-[700px]">
-          <thead class="bg-black/40 text-gray-300">
+        <table class="data-table w-full text-left text-xs sm:text-sm min-w-[520px]">
+          <thead id="name-thead" class="bg-black/40 text-gray-300">
             <tr>
               <th class="p-2.5 w-12">STT</th>
               <th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ <button onclick="copyColumn('name-tbody', 1)" title="Copy cột Họ" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
@@ -894,8 +910,8 @@
       if (!text) return;
       const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
       const msg = customMsg || (lines.length > 1
-        ? `Đã copy ${lines.length} dòng & tự xóa!`
-        : 'Đã copy & tự xóa: ' + (text.length > 22 ? text.slice(0, 22) + '...' : text));
+        ? `Đã copy ${lines.length} dòng!`
+        : 'Đã copy: ' + (text.length > 22 ? text.slice(0, 22) + '...' : text));
       const doRemove = () => {
         if (rowEl && rowEl.parentNode) {
           const tbodyId = rowEl.parentNode.id;
@@ -956,9 +972,7 @@
         const td = tr.children[colIndex];
         if (td) vals.push(td.innerText.trim());
       });
-      copyText(vals.join('\n'), `Đã copy ${vals.length} dòng & tự xóa khỏi bảng!`);
-      tbody.innerHTML = '';
-      updateTableBadges(tbodyId);
+      copyText(vals.join('\n'), `Đã copy ${vals.length} dòng!`);
     }
 
     function copyTable(tbodyId) {
@@ -974,9 +988,7 @@
         const cells = Array.from(tr.children).map(td => td.innerText.trim());
         lines.push(cells.join('\t'));
       });
-      copyText(lines.join('\n'), `Đã copy ${lines.length} dòng & tự xóa khỏi bảng!`);
-      tbody.innerHTML = '';
-      updateTableBadges(tbodyId);
+      copyText(lines.join('\n'), `Đã copy ${lines.length} dòng!`);
     }
 
     function toggleTheme() {
@@ -1213,8 +1225,16 @@
 
     const KATA_CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワ';
 
+    function randKata(len = 2) {
+      let s = '';
+      for (let i = 0; i < len; i++) {
+        s += KATA_CHARS[randInt(0, KATA_CHARS.length - 1)];
+      }
+      return s;
+    }
+
     function randKata2() {
-      return KATA_CHARS[randInt(0, KATA_CHARS.length - 1)] + KATA_CHARS[randInt(0, KATA_CHARS.length - 1)];
+      return randKata(2);
     }
 
     function makeBanchi() {
@@ -1231,15 +1251,6 @@
       const chosenKey = (type === 'all' || !pools[type]) ? rand(keys) : type;
       const room = randInt(1, 9) * 100 + randInt(1, 15);
       return { name: `${rand(pools[chosenKey].names)} ${room}`, label: pools[chosenKey].label };
-    }
-
-    function clearUsedHistory() {
-      state.yubinHist.clear();
-      state.phoneHist.clear();
-      state.mailHist.clear();
-      state.nameHist.clear();
-      Object.values(HIST_KEYS).forEach(k => localStorage.removeItem(k));
-      showToast('🧹 Đã xóa toàn bộ lịch sử chống trùng (Yubin, SĐT, Mail, Tên)!');
     }
 
     function loadCachedJpPool() {
@@ -1626,6 +1637,30 @@
       const fixedFirst = (document.getElementById('name-fixed-first')?.value || '').trim();
       const qty = Math.max(1, parseInt(document.getElementById('name-qty').value) || 30);
 
+      const isKanaOnly = ['kata2', 'kata3'].includes(mix);
+      const thead = document.getElementById('name-thead');
+      if (thead) {
+        if (isKanaOnly) {
+          thead.innerHTML = '<tr>' +
+            '<th class="p-2.5 w-12">STT</th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ KATA <button onclick="copyColumn(\'name-tbody\', 1)" title="Copy cột Họ Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN KATA <button onclick="copyColumn(\'name-tbody\', 2)" title="Copy cột Tên Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ HIRA <button onclick="copyColumn(\'name-tbody\', 3)" title="Copy cột Họ Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN HIRA <button onclick="copyColumn(\'name-tbody\', 4)" title="Copy cột Tên Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '</tr>';
+        } else {
+          thead.innerHTML = '<tr>' +
+            '<th class="p-2.5 w-12">STT</th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ <button onclick="copyColumn(\'name-tbody\', 1)" title="Copy cột Họ" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN <button onclick="copyColumn(\'name-tbody\', 2)" title="Copy cột Tên" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ KATA <button onclick="copyColumn(\'name-tbody\', 3)" title="Copy cột Họ Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN KATA <button onclick="copyColumn(\'name-tbody\', 4)" title="Copy cột Tên Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ HIRA <button onclick="copyColumn(\'name-tbody\', 5)" title="Copy cột Họ Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN HIRA <button onclick="copyColumn(\'name-tbody\', 6)" title="Copy cột Tên Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '</tr>';
+        }
+      }
+
       const jpFirstPool = gender === 'male' ? FIRST_NAMES_MALE : (gender === 'female' ? FIRST_NAMES_FEMALE : FIRST_NAMES);
       const vnFirstPool = gender === 'male' ? VN_FIRST_MALE : (gender === 'female' ? VN_FIRST_FEMALE : VN_FIRST_ALL);
       const usFirstPool = gender === 'male' ? US_FIRST_MALE : (gender === 'female' ? US_FIRST_FEMALE : US_FIRST_ALL);
@@ -1641,11 +1676,16 @@
 
         if (fixedLast) {
           lDisp = fixedLast;
+          lKata = hiraToKata(fixedLast);
+          lHira = kataToHira(fixedLast);
         } else if (mode === 'us') {
           const ul = rand(US_LAST_NAMES);
           lDisp = ul[0]; lKata = ul[1]; lHira = kataToHira(ul[1]);
         } else if (mode === 'kata2') {
-          const k = randKata2();
+          const k = randKata(2);
+          lDisp = k; lKata = k; lHira = kataToHira(k);
+        } else if (mode === 'kata3') {
+          const k = randKata(3);
           lDisp = k; lKata = k; lHira = kataToHira(k);
         } else if (mode === 'vn_jp') {
           const vl = rand(VN_LAST_NAMES);
@@ -1657,11 +1697,16 @@
 
         if (fixedFirst) {
           fDisp = fixedFirst;
+          fKata = hiraToKata(fixedFirst);
+          fHira = kataToHira(fixedFirst);
         } else if (mode === 'us') {
           const uf = rand(usFirstPool);
           fDisp = uf[0]; fKata = uf[1]; fHira = kataToHira(uf[1]);
         } else if (mode === 'kata2') {
-          const k = randKata2();
+          const k = randKata(2);
+          fDisp = k; fKata = k; fHira = kataToHira(k);
+        } else if (mode === 'kata3') {
+          const k = randKata(3);
           fDisp = k; fKata = k; fHira = kataToHira(k);
         } else if (mode === 'jp_vn') {
           const vf = rand(vnFirstPool);
@@ -1673,7 +1718,11 @@
 
         const fullNameKey = `${lDisp} ${fDisp}`;
         state.nameHist.add(fullNameKey);
-        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${fullNameKey}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${lDisp}</td><td class="p-2.5 font-semibold">${fDisp}</td><td class="p-2.5 text-amber-300">${lKata}</td><td class="p-2.5 text-amber-300">${fKata}</td><td class="p-2.5 text-tiffany">${lHira}</td><td class="p-2.5 text-tiffany">${fHira}</td></tr>`;
+        if (isKanaOnly) {
+          html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${fullNameKey}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-amber-300 font-semibold">${lKata}</td><td class="p-2.5 text-amber-300 font-semibold">${fKata}</td><td class="p-2.5 text-tiffany font-semibold">${lHira}</td><td class="p-2.5 text-tiffany font-semibold">${fHira}</td></tr>`;
+        } else {
+          html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${fullNameKey}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${lDisp}</td><td class="p-2.5 font-semibold">${fDisp}</td><td class="p-2.5 text-amber-300">${lKata}</td><td class="p-2.5 text-amber-300">${fKata}</td><td class="p-2.5 text-tiffany">${lHira}</td><td class="p-2.5 text-tiffany">${fHira}</td></tr>`;
+        }
       }
       saveHistSet(HIST_KEYS.name, state.nameHist, 5000);
       tbody.innerHTML = html;
