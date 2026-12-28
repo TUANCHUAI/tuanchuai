@@ -129,8 +129,16 @@
   <div class="max-w-6xl mx-auto px-3 sm:px-5 pt-4 space-y-4">
     <header class="card-box bg-card border border-borderdark rounded-2xl p-4 shadow-xl relative">
       <div class="text-center mb-3">
-        <h1 class="text-xl sm:text-3xl font-extrabold tracking-widest text-tiffany drop-shadow">
-          T҉U҉ẤN҉ C҉H҉Ứ A҉I҉
+        <h1 class="text-xl sm:text-3xl font-extrabold tracking-widest text-tiffany drop-shadow inline-flex items-center justify-center gap-2 sm:gap-3">
+          <svg viewBox="0 0 30 20" class="w-7 h-5 sm:w-9 sm:h-6 rounded-[4px] shadow shrink-0" aria-label="VN">
+            <rect width="30" height="20" fill="#DA251D" />
+            <polygon points="15,4 16.76,9.43 22.46,9.43 17.85,12.78 19.61,18.21 15,14.86 10.39,18.21 12.15,12.78 7.54,9.43 13.24,9.43" fill="#FFCD00" />
+          </svg>
+          <span>T҉U҉ẤN҉ C҉H҉Ứ A҉I҉</span>
+          <svg viewBox="0 0 30 20" class="w-7 h-5 sm:w-9 sm:h-6 rounded-[4px] shadow shrink-0 border border-white/20" aria-label="JP">
+            <rect width="30" height="20" fill="#FFFFFF" />
+            <circle cx="15" cy="10" r="6" fill="#BC002D" />
+          </svg>
         </h1>
       </div>
 
@@ -195,11 +203,27 @@
         <table class="excel-table rounded-xl overflow-hidden text-xs sm:text-sm font-mono w-full sm:w-auto max-w-md border border-tiffany/50 shadow-lg shadow-tiffany/15">
           <tbody>
             <tr>
-              <td class="bg-black/25">🇻🇳 VN <span id="clock-vn" class="font-bold">--:--:--</span></td>
+              <td class="bg-black/25">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg viewBox="0 0 30 20" class="w-5 h-3.5 rounded-[2px] shrink-0" aria-label="VN">
+                    <rect width="30" height="20" fill="#DA251D" />
+                    <polygon points="15,4 16.76,9.43 22.46,9.43 17.85,12.78 19.61,18.21 15,14.86 10.39,18.21 12.15,12.78 7.54,9.43 13.24,9.43" fill="#FFCD00" />
+                  </svg>
+                  VN <span id="clock-vn" class="font-bold">--:--:--</span>
+                </span>
+              </td>
               <td class="bg-black/25 text-amber-400 font-semibold">$1≈<span id="rate-usd-vnd">25,920</span> VND</td>
             </tr>
             <tr>
-              <td class="bg-black/15">🇯🇵 JST <span id="clock-jst" class="font-bold">--:--:--</span></td>
+              <td class="bg-black/15">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg viewBox="0 0 30 20" class="w-5 h-3.5 rounded-[2px] shrink-0 border border-white/20" aria-label="JP">
+                    <rect width="30" height="20" fill="#FFFFFF" />
+                    <circle cx="15" cy="10" r="6" fill="#BC002D" />
+                  </svg>
+                  JST <span id="clock-jst" class="font-bold">--:--:--</span>
+                </span>
+              </td>
               <td class="bg-black/15 text-amber-400 font-semibold">¥1≈<span id="rate-jpy-vnd">160</span> VND</td>
             </tr>
             <tr>
@@ -224,7 +248,6 @@
       <button onclick="switchTab('phone')" id="tab-btn-phone" class="tab-btn px-4 py-2.5 rounded-xl bg-card border border-borderdark text-sm font-medium">📱 Tạo SĐT Nhật</button>
       <button onclick="switchTab('mail')" id="tab-btn-mail" class="tab-btn px-4 py-2.5 rounded-xl bg-card border border-borderdark text-sm font-medium">📧 Tạo Mail</button>
       <button onclick="switchTab('dob')" id="tab-btn-dob" class="tab-btn px-4 py-2.5 rounded-xl bg-card border border-borderdark text-sm font-medium">🎂 Ngày sinh</button>
-      <button onclick="switchTab('acc')" id="tab-btn-acc" class="tab-btn px-4 py-2.5 rounded-xl bg-card border border-borderdark text-sm font-medium">💾 Lưu Acc</button>
     </nav>
 
     <!-- TAB ĐỊA CHỈ -->
@@ -316,8 +339,6 @@
             <button onclick="toggleAutoJp()" id="auto-jp-btn" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">🔄 Auto nạp: BẬT</button>
             <button onclick="loadGithubYubinDb(false)" class="px-3 py-1.5 rounded-xl bg-tiffany/20 border border-tiffany/40 text-tiffany text-xs font-semibold">☁️ Đồng bộ GitHub</button>
             <button onclick="loadJapanPostPool(false)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">🌐 Nạp thêm mã thật</button>
-            <button onclick="clearUsedHistory()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30 text-xs font-semibold">🧹 Xóa lịch sử trùng</button>
-            <button onclick="copyColumn('yubin-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
           </div>
         </div>
 
@@ -827,15 +848,6 @@
         </table>
       </div>
     </section>
-
-    <!-- TAB LƯU ACC -->
-    <section id="tab-acc" class="hidden card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base sm:text-lg font-bold">💾 Lưu Acc / Ghi chú nhanh</h2>
-        <button onclick="saveAccNote()" class="px-3.5 py-1.5 rounded-xl bg-tiffany text-[#041A1A] font-bold text-xs">💾 Lưu lại</button>
-      </div>
-      <textarea id="acc-note" rows="10" placeholder="Dán danh sách tài khoản, mật khẩu, địa chỉ, proxy cần lưu tạm trên thiết bị này..." class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
-    </section>
   </div>
 
   <script>
@@ -890,6 +902,7 @@
           rowEl.remove();
           if (tbodyId) updateTableBadges(tbodyId);
         }
+        clearUsedHistory(true);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
@@ -908,13 +921,26 @@
     function fallbackCopy(text, msg) {
       const ta = document.createElement('textarea');
       ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(msg || ('Đã copy: ' + (text.length > 26 ? text.slice(0, 26) + '...' : text)));
-      } catch (e) {}
+        showToast(msg);
+      } catch (e) {
+        showToast('Không thể copy tự động!');
+      }
       document.body.removeChild(ta);
+    }
+
+    function clearUsedHistory(silent = false) {
+      state.yubinHist.clear();
+      state.phoneHist.clear();
+      state.mailHist.clear();
+      state.nameHist.clear();
+      Object.values(HIST_KEYS).forEach(k => localStorage.removeItem(k));
+      if (!silent) showToast('🧹 Đã xóa toàn bộ lịch sử chống trùng (Yubin, SĐT, Mail, Tên)!');
     }
 
     function copyColumn(tbodyId, colIndex) {
@@ -983,7 +1009,7 @@
     }
 
     function switchTab(name) {
-      ['addr', 'name', 'phone', 'mail', 'dob', 'acc'].forEach(t => {
+      ['addr', 'name', 'phone', 'mail', 'dob'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
         document.getElementById('tab-btn-' + t).classList.toggle('active', t === name);
       });
@@ -1857,18 +1883,12 @@
       tbody.innerHTML = html;
     }
 
-    function saveAccNote() {
-      localStorage.setItem('tca_acc_note', document.getElementById('acc-note').value);
-      showToast('Đã lưu ghi chú!');
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
       if (localStorage.getItem('tca_theme') === 'light') {
         document.body.classList.add('light-mode');
         document.getElementById('theme-icon').textContent = '🌙';
         document.getElementById('theme-text').textContent = 'Tối';
       }
-      document.getElementById('acc-note').value = localStorage.getItem('tca_acc_note') || '';
       updateClocks();
       setInterval(updateClocks, 1000);
       fetchRates();
