@@ -172,6 +172,7 @@
       <button onclick="switchTab('acc')" id="tab-btn-acc" class="tab-btn px-4 py-2.5 rounded-xl bg-card border border-borderdark text-sm font-medium">💾 Lưu Acc</button>
     </nav>
 
+    <!-- TAB ĐỊA CHỈ -->
     <section id="tab-addr" class="card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
       <div class="flex flex-wrap gap-2">
         <button onclick="switchAddrSub('main')" id="sub-btn-main" class="sub-tab-btn active px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">🏠 Địa chỉ & Full</button>
@@ -240,7 +241,7 @@
           ✨ Tạo địa chỉ
         </button>
 
-        <p id="addr-info-note" class="text-xs text-gray-400">Đang hiển thị kho mã Yubin thật kết hợp tự động nạp ngầm từ ZipCloud API.</p>
+        <p id="addr-info-note" class="text-xs text-gray-400">Đang hiển thị kho mã Yubin thật kết hợp đồng bộ tự động từ GitHub Actions.</p>
 
         <div class="overflow-x-auto rounded-xl border border-borderdark">
           <table class="data-table w-full text-left text-xs sm:text-sm min-w-[680px]">
@@ -258,6 +259,7 @@
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="toggleAutoJp()" id="auto-jp-btn" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">🔄 Auto nạp: BẬT</button>
+            <button onclick="loadGithubYubinDb(false)" class="px-3 py-1.5 rounded-xl bg-tiffany/20 border border-tiffany/40 text-tiffany text-xs font-semibold">☁️ Đồng bộ GitHub</button>
             <button onclick="loadJapanPostPool(false)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">🌐 Nạp thêm mã thật</button>
             <button onclick="copyColumn('yubin-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
           </div>
@@ -289,7 +291,7 @@
           ✨ Tạo mã Yubin (Không trùng)
         </button>
 
-        <p id="yubin-status-note" class="text-xs text-gray-400">Đang tự động nạp ngầm mã Yubin thật từ ZipCloud API...</p>
+        <p id="yubin-status-note" class="text-xs text-gray-400">Đang đồng bộ kho mã Yubin thật từ GitHub (yubin_db.json)...</p>
 
         <div class="overflow-x-auto rounded-xl border border-borderdark">
           <table class="data-table w-full text-left text-xs sm:text-sm min-w-[520px]">
@@ -375,29 +377,58 @@
       </div>
     </section>
 
+    <!-- TAB TẠO TÊN -->
     <section id="tab-name" class="hidden card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base sm:text-lg font-bold">👤 Tạo tên Nhật Bản ngẫu nhiên</h2>
-        <button onclick="copyTable('name-tbody')" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark text-xs">📋 Copy bảng</button>
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold">👤 Tạo tên Nhật / Việt ngẫu nhiên</h2>
+          <span id="name-count-badge" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+        </div>
+        <button onclick="copyTable('name-tbody')" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy bảng</button>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <div>
-          <label class="block text-xs text-gray-400 mb-1">Số lượng</label>
+          <label class="block text-xs text-gray-400 mb-1">Kiểu tên</label>
+          <select id="name-mix" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+            <option value="jp">🇯🇵 Chỉ tên Nhật</option>
+            <option value="jp_vn">🇯🇵+🇻🇳 Họ Nhật + Tên Việt (IN HOA)</option>
+            <option value="vn_jp">🇻🇳+🇯🇵 Họ Việt (IN HOA) + Tên Nhật</option>
+            <option value="mix">🎲 Random Nhật & Việt</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Giới tính</label>
+          <select id="name-gender" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+            <option value="all">🎲 Ngẫu nhiên</option>
+            <option value="male">👨 Nam</option>
+            <option value="female">👩 Nữ</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Họ cố định (tùy chọn)</label>
+          <input id="name-fixed-last" type="text" placeholder="VD: 佐藤" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Tên cố định (tùy chọn)</label>
+          <input id="name-fixed-first" type="text" placeholder="VD: 翔太" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Số lượng (1 – 200)</label>
           <input id="name-qty" type="number" min="1" max="200" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
         </div>
-        <div class="flex items-end">
-          <button onclick="generateNames()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm">✨ Tạo tên</button>
-        </div>
       </div>
+      <button onclick="generateNames()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✨ Tạo tên</button>
       <div class="overflow-x-auto rounded-xl border border-borderdark">
-        <table class="data-table w-full text-left text-xs sm:text-sm min-w-[520px]">
+        <table class="data-table w-full text-left text-xs sm:text-sm min-w-[700px]">
           <thead class="bg-black/40 text-gray-300">
             <tr>
               <th class="p-2.5 w-12">STT</th>
               <th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ <button onclick="copyColumn('name-tbody', 1)" title="Copy cột Họ" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
               <th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN <button onclick="copyColumn('name-tbody', 2)" title="Copy cột Tên" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
-              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ HIRA <button onclick="copyColumn('name-tbody', 3)" title="Copy cột Họ Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
-              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN HIRA <button onclick="copyColumn('name-tbody', 4)" title="Copy cột Tên Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ KATA <button onclick="copyColumn('name-tbody', 3)" title="Copy cột Họ Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN KATA <button onclick="copyColumn('name-tbody', 4)" title="Copy cột Tên Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ HIRA <button onclick="copyColumn('name-tbody', 5)" title="Copy cột Họ Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN HIRA <button onclick="copyColumn('name-tbody', 6)" title="Copy cột Tên Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
             </tr>
           </thead>
           <tbody id="name-tbody" class="divide-y divide-borderdark"></tbody>
@@ -405,34 +436,35 @@
       </div>
     </section>
 
+    <!-- TAB TẠO SĐT NHẬT -->
     <section id="tab-phone" class="hidden card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-base sm:text-lg font-bold">📱 Tạo SĐT Nhật Bản (070 / 080 / 090)</h2>
-        <button onclick="copyColumn('phone-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark text-xs">📋 Copy cả cột</button>
+        <button onclick="copyColumn('phone-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
           <label class="block text-xs text-gray-400 mb-1">Đầu số</label>
           <select id="phone-prefix" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
-            <option value="all">Random (070/080/090)</option>
-            <option value="070">070</option>
-            <option value="080">080</option>
+            <option value="all">🎲 Ngẫu nhiên (070/080/090)</option>
             <option value="090">090</option>
+            <option value="080">080</option>
+            <option value="070">070</option>
           </select>
         </div>
         <div>
           <label class="block text-xs text-gray-400 mb-1">Định dạng</label>
           <select id="phone-fmt" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
-            <option value="plain">Liền mạch (09012345678)</option>
             <option value="dash">Có gạch (090-1234-5678)</option>
+            <option value="plain">Liền mạch (09012345678)</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs text-gray-400 mb-1">Số lượng</label>
+          <label class="block text-xs text-gray-400 mb-1">Số lượng (1 – 500)</label>
           <input id="phone-qty" type="number" min="1" max="500" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
         </div>
       </div>
-      <button onclick="generatePhones()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm">✨ Tạo SĐT</button>
+      <button onclick="generatePhones()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✨ Tạo SĐT Nhật</button>
       <div class="overflow-x-auto rounded-xl border border-borderdark">
         <table class="data-table w-full text-left text-xs sm:text-sm">
           <thead class="bg-black/40 text-gray-300">
@@ -446,84 +478,291 @@
       </div>
     </section>
 
+    <!-- TAB TẠO MAIL (6 SUB-TABS) -->
     <section id="tab-mail" class="hidden card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base sm:text-lg font-bold">📧 Tạo Mail Random</h2>
-        <button onclick="copyColumn('mail-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark text-xs">📋 Copy cả cột</button>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchMailSub('gen')" id="mail-sub-btn-gen" class="sub-tab-btn active px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">📧 Tạo Mail Random</button>
+        <button onclick="switchMailSub('merge')" id="mail-sub-btn-merge" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">🔗 Ghép Email:Pass</button>
+        <button onclick="switchMailSub('dot')" id="mail-sub-btn-dot" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">• Dot Trick</button>
+        <button onclick="switchMailSub('extract')" id="mail-sub-btn-extract" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">✂️ Tách Email:Pass</button>
+        <button onclick="switchMailSub('dedup')" id="mail-sub-btn-dedup" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">🔍 Tìm Email Trùng</button>
+        <button onclick="switchMailSub('filter')" id="mail-sub-btn-filter" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">🧹 Lọc bỏ Mail</button>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs text-gray-400 mb-1">Đuôi email</label>
-          <input id="mail-domain" type="text" value="gmail.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+
+      <!-- 1. TẠO MAIL RANDOM -->
+      <div id="mail-sub-gen" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-base sm:text-lg font-bold">📧 Tạo Mail Random</h2>
+            <span id="mail-count-badge" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+          </div>
+          <button onclick="copyColumn('mail-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Domain (tùy chỉnh)</label>
+            <input id="mail-domain" type="text" placeholder="example.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Kiểu tạo mail</label>
+            <select id="mail-mode" onchange="toggleMailModeInputs()" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="romaji">Romaji + số</option>
+              <option value="fullname">Họ + Tên + số</option>
+              <option value="random">Chữ + số ngẫu nhiên</option>
+              <option value="seq" selected>Tên + số thứ tự (Từ → Đến)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Tên cố định (trống = random)</label>
+            <input id="mail-prefix" type="text" placeholder="VD: tuan" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div id="mail-seq-start-wrap">
+            <label class="block text-xs text-gray-400 mb-1">Từ số</label>
+            <input id="mail-seq-start" type="number" value="1" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div id="mail-seq-end-wrap">
+            <label class="block text-xs text-gray-400 mb-1">Đến số</label>
+            <input id="mail-seq-end" type="number" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div id="mail-qty-wrap" class="hidden">
+            <label class="block text-xs text-gray-400 mb-1">Số lượng (1 – 500)</label>
+            <input id="mail-qty" type="number" min="1" max="500" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <button onclick="generateMails()" class="w-full py-2 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✨ Tạo Mail</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-borderdark">
+          <table class="data-table w-full text-left text-xs sm:text-sm">
+            <thead class="bg-black/40 text-gray-300">
+              <tr>
+                <th class="p-2.5 w-12">STT</th>
+                <th class="p-2.5"><span class="inline-flex items-center gap-1.5">EMAIL <button onclick="copyColumn('mail-tbody', 1)" title="Copy cột Email" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              </tr>
+            </thead>
+            <tbody id="mail-tbody" class="divide-y divide-borderdark"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. GHÉP EMAIL:PASS -->
+      <div id="mail-sub-merge" class="hidden space-y-4">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold">🔗 Ghép Email:Password</h2>
+          <span id="merge-stat" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Email list (mỗi dòng 1 email)</label>
+            <textarea id="merge-emails" rows="6" placeholder="user1@gmail.com&#10;user2@gmail.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Password list (tương ứng mỗi dòng)</label>
+            <textarea id="merge-passes" rows="6" placeholder="pass123&#10;pass456" class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Ký tự nối</label>
+            <select id="merge-sep" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value=":">:</option>
+              <option value="|">|</option>
+              <option value=";">;</option>
+              <option value=",">,</option>
+              <option value="\t">Tab</option>
+            </select>
+          </div>
+          <button onclick="mergeEmailPass()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">🔗 Ghép Email:Password</button>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs text-gray-400">Kết quả</label>
+            <button onclick="copyText(document.getElementById('merge-output').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy kết quả</button>
+          </div>
+          <textarea id="merge-output" rows="6" readonly placeholder="Kết quả ghép sẽ hiện ở đây..." class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono text-tiffany"></textarea>
+        </div>
+      </div>
+
+      <!-- 3. DOT TRICK -->
+      <div id="mail-sub-dot" class="hidden space-y-4">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold">• Dot Trick (Gmail)</h2>
+          <span id="dot-stat" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Email gốc (VD: example@gmail.com)</label>
+            <input id="dot-input" type="text" placeholder="tuannguyen@gmail.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Số lượng tối đa (1 – 1000)</label>
+            <input id="dot-limit" type="number" min="1" max="1000" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <button onclick="generateDotTrick()" class="w-full py-2 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✨ Tạo Dot Trick</button>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs text-gray-400">Kết quả biến thể</label>
+            <button onclick="copyText(document.getElementById('dot-output').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy kết quả</button>
+          </div>
+          <textarea id="dot-output" rows="8" readonly placeholder="Kết quả sẽ hiện ở đây..." class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono text-tiffany"></textarea>
+        </div>
+      </div>
+
+      <!-- 4. TÁCH EMAIL:PASS -->
+      <div id="mail-sub-extract" class="hidden space-y-4">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold">✂️ Tách Email:Password</h2>
+          <span id="extract-stat" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
         </div>
         <div>
-          <label class="block text-xs text-gray-400 mb-1">Số lượng</label>
-          <input id="mail-qty" type="number" min="1" max="500" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          <label class="block text-xs text-gray-400 mb-1">Dán danh sách (hỗ trợ email:pass, |, ;, Tab)</label>
+          <textarea id="extract-input" rows="5" placeholder="user1@gmail.com:pass123&#10;user2@gmail.com|pass456" class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+        </div>
+        <button onclick="extractEmailPass()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✂️ Tách ngay</button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs text-gray-400 font-semibold">Danh sách Email</label>
+              <button onclick="copyText(document.getElementById('extract-email-out').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy</button>
+            </div>
+            <textarea id="extract-email-out" rows="7" readonly class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono text-tiffany"></textarea>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs text-gray-400 font-semibold">Danh sách Password</label>
+              <button onclick="copyText(document.getElementById('extract-pass-out').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy</button>
+            </div>
+            <textarea id="extract-pass-out" rows="7" readonly class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+          </div>
         </div>
       </div>
-      <button onclick="generateMails()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm">✨ Tạo Email</button>
-      <div class="overflow-x-auto rounded-xl border border-borderdark">
-        <table class="data-table w-full text-left text-xs sm:text-sm">
-          <thead class="bg-black/40 text-gray-300">
-            <tr>
-              <th class="p-2.5 w-12">STT</th>
-              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">EMAIL <button onclick="copyColumn('mail-tbody', 1)" title="Copy cột Email" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
-            </tr>
-          </thead>
-          <tbody id="mail-tbody" class="divide-y divide-borderdark"></tbody>
-        </table>
+
+      <!-- 5. TÌM EMAIL TRÙNG -->
+      <div id="mail-sub-dedup" class="hidden space-y-4">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold">🔍 Tìm Email Trùng</h2>
+          <span id="dedup-stat" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Danh sách email (mỗi dòng 1 email)</label>
+          <textarea id="dedup-input" rows="5" placeholder="a@gmail.com&#10;b@gmail.com&#10;a@gmail.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Chế độ xử lý</label>
+            <select id="dedup-mode" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="split">Giữ lại tất cả email duy nhất, tách riêng email trùng</option>
+              <option value="unique_only">Xoá hoàn toàn email trùng, chỉ giữ email duy nhất</option>
+            </select>
+          </div>
+          <button onclick="dedupMails()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">🔍 Kiểm tra trùng</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs text-gray-400 font-semibold">Email duy nhất (<span id="dedup-unique-count">0</span>)</label>
+              <button onclick="copyText(document.getElementById('dedup-output').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy</button>
+            </div>
+            <textarea id="dedup-output" rows="7" readonly class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono text-tiffany"></textarea>
+          </div>
+          <div id="dedup-dup-wrap" class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs text-gray-400 font-semibold">Email bị trùng (<span id="dedup-dup-count">0</span>)</label>
+              <button onclick="copyText(document.getElementById('dedup-dup-output').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy</button>
+            </div>
+            <textarea id="dedup-dup-output" rows="7" readonly class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono text-amber-300"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. LỌC BỎ MAIL TRONG LIST TỔNG -->
+      <div id="mail-sub-filter" class="hidden space-y-4">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold">🧹 Lọc bỏ Mail trong List Tổng</h2>
+          <span id="filter-stat" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs text-gray-400">List mail tổng (mỗi dòng 1 mail hoặc email:pass)</label>
+              <span id="filter-count-all" class="text-xs font-semibold text-tiffany">0 mail</span>
+            </div>
+            <textarea id="filter-list-all" oninput="updateFilterCounts()" rows="6" placeholder="a@gmail.com&#10;b@gmail.com&#10;c@gmail.com&#10;d@gmail.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs text-gray-400">Những mail cần lọc bỏ (mỗi dòng 1 mail)</label>
+              <span id="filter-count-remove" class="text-xs font-semibold text-amber-300">0 mail</span>
+            </div>
+            <textarea id="filter-list-remove" oninput="updateFilterCounts()" rows="6" placeholder="b@gmail.com&#10;d@gmail.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="filterMailLists()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">🧹 Lọc mail ngay</button>
+          <span id="filter-msg" class="text-xs text-gray-400">Chưa lọc. Dán list tổng và list cần bỏ rồi bấm "Lọc mail ngay".</span>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs text-gray-400">Danh sách mới (đã bỏ các mail cần lọc)</label>
+            <button onclick="copyText(document.getElementById('filter-output').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy kết quả</button>
+          </div>
+          <textarea id="filter-output" rows="7" readonly placeholder="Danh sách sau khi lọc sẽ hiện ở đây..." class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono text-tiffany"></textarea>
+        </div>
       </div>
     </section>
 
+    <!-- TAB NGÀY SINH -->
     <section id="tab-dob" class="hidden card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base sm:text-lg font-bold">🎂 Tạo Ngày sinh ngẫu nhiên</h2>
-        <button onclick="copyColumn('dob-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark text-xs">📋 Copy cả cột</button>
+        <h2 class="text-base sm:text-lg font-bold">🎂 Tạo ngày sinh ngẫu nhiên</h2>
+        <button onclick="copyColumn('dob-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <div>
-          <label class="block text-xs text-gray-400 mb-1">Độ tuổi từ</label>
-          <input id="dob-min" type="number" value="19" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          <label class="block text-xs text-gray-400 mb-1">Tuổi từ</label>
+          <input id="dob-min" type="number" min="1" max="100" value="19" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
         </div>
         <div>
           <label class="block text-xs text-gray-400 mb-1">Đến tuổi</label>
-          <input id="dob-max" type="number" value="40" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          <input id="dob-max" type="number" min="1" max="100" value="40" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
         </div>
         <div>
           <label class="block text-xs text-gray-400 mb-1">Định dạng</label>
           <select id="dob-fmt" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
-            <option value="YYYY-MM-DD">YYYY-MM-DD (có số 0)</option>
-            <option value="YYYY-M-D">YYYY-M-D (không số 0)</option>
-            <option value="DD-MM-YYYY">DD-MM-YYYY (có số 0)</option>
-            <option value="D-M-YYYY">D-M-YYYY (không số 0)</option>
-            <option value="MM-DD-YYYY">MM-DD-YYYY (có số 0)</option>
-            <option value="M-D-YYYY">M-D-YYYY (không số 0)</option>
-            <option value="JP">YYYY年MM月DD日</option>
+            <option value="YYYY-MM-DD">YYYY-MM-DD (1998-05-12)</option>
+            <option value="YYYY-M-D">YYYY-M-D (1998-5-12)</option>
+            <option value="DD-MM-YYYY">DD-MM-YYYY (12-05-1998)</option>
+            <option value="D-M-YYYY">D-M-YYYY (12-5-1998)</option>
+            <option value="MM-DD-YYYY">MM-DD-YYYY (05-12-1998)</option>
+            <option value="M-D-YYYY">M-D-YYYY (5-12-1998)</option>
+            <option value="JP">Nhật Bản (1998年05月12日)</option>
           </select>
         </div>
         <div>
           <label class="block text-xs text-gray-400 mb-1">Ký tự ngăn cách</label>
           <select id="dob-sep" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
-            <option value="-">Dấu gạch ngang ( - )</option>
-            <option value="/">Dấu gạch chéo ( / )</option>
-            <option value=".">Dấu chấm ( . )</option>
-            <option value=" ">Dấu cách ( )</option>
-            <option value="">Liền mạch (không dấu)</option>
+            <option value="/">/ (gạch chéo)</option>
+            <option value="-">- (gạch ngang)</option>
+            <option value=".">. (dấu chấm)</option>
+            <option value="">Không có</option>
           </select>
         </div>
         <div>
           <label class="block text-xs text-gray-400 mb-1">Số lượng</label>
-          <input id="dob-qty" type="number" value="30" min="1" max="500" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          <input id="dob-qty" type="number" min="1" max="500" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
         </div>
       </div>
-      <button onclick="generateDOBs()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm">✨ Tạo Ngày sinh</button>
+      <button onclick="generateDOBs()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✨ Tạo ngày sinh</button>
       <div class="overflow-x-auto rounded-xl border border-borderdark">
         <table class="data-table w-full text-left text-xs sm:text-sm">
           <thead class="bg-black/40 text-gray-300">
             <tr>
               <th class="p-2.5 w-12">STT</th>
               <th class="p-2.5"><span class="inline-flex items-center gap-1.5">NGÀY SINH <button onclick="copyColumn('dob-tbody', 1)" title="Copy cột Ngày sinh" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
-              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">TUỔI <button onclick="copyColumn('dob-tbody', 2)" title="Copy cột Tuổi" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              <th class="p-2.5">TUỔI</th>
             </tr>
           </thead>
           <tbody id="dob-tbody" class="divide-y divide-borderdark"></tbody>
@@ -531,26 +770,33 @@
       </div>
     </section>
 
+    <!-- TAB LƯU ACC -->
     <section id="tab-acc" class="hidden card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
-      <h2 class="text-base sm:text-lg font-bold">💾 Lưu ghi chú / Tài khoản (Lưu trên máy bạn)</h2>
-      <textarea id="acc-note" rows="10" placeholder="Ghi chú tài khoản, thông tin cần lưu..." class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
-      <div class="flex gap-2">
-        <button onclick="saveAccNote()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm">💾 Lưu lại</button>
-        <button onclick="copyText(document.getElementById('acc-note').value)" class="px-4 py-2 rounded-xl bg-black/30 border border-borderdark text-sm">📋 Copy tất cả</button>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold">💾 Lưu Acc / Ghi chú nhanh</h2>
+        <button onclick="saveAccNote()" class="px-3.5 py-1.5 rounded-xl bg-tiffany text-[#041A1A] font-bold text-xs">💾 Lưu lại</button>
       </div>
+      <textarea id="acc-note" rows="10" placeholder="Dán danh sách tài khoản, mật khẩu, địa chỉ, proxy cần lưu tạm trên thiết bị này..." class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
     </section>
   </div>
 
   <script>
-    const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-    const pad2 = (n) => String(n).padStart(2, '0');
+    function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function pad2(n) { return String(n).padStart(2, '0'); }
 
+    let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
-      el.classList.remove('opacity-0');
-      setTimeout(() => el.classList.add('opacity-0'), 1800);
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 1800);
     }
 
     function copyText(text) {
@@ -639,12 +885,32 @@
       });
     }
 
+    function switchMailSub(sub) {
+      ['gen', 'merge', 'dot', 'extract', 'dedup', 'filter'].forEach(s => {
+        document.getElementById('mail-sub-' + s)?.classList.toggle('hidden', s !== sub);
+        document.getElementById('mail-sub-btn-' + s)?.classList.toggle('active', s === sub);
+      });
+    }
+
     function toggleFullInputs() {
       const isFull = document.getElementById('addr-mode').value === 'full';
       document.getElementById('full-extra-inputs').classList.toggle('hidden', !isFull);
     }
 
+    function toggleMailPrefixInput() {
+      const pType = document.getElementById('mail-prefix-type')?.value || 'custom';
+      document.getElementById('mail-prefix-wrap')?.classList.toggle('hidden', pType !== 'custom');
+    }
+
+    function toggleMailModeInputs() {
+      const isSeq = (document.getElementById('mail-mode')?.value || 'seq') === 'seq';
+      document.getElementById('mail-seq-start-wrap')?.classList.toggle('hidden', !isSeq);
+      document.getElementById('mail-seq-end-wrap')?.classList.toggle('hidden', !isSeq);
+      document.getElementById('mail-qty-wrap')?.classList.toggle('hidden', isSeq);
+    }
+
     const JP_POOL_CACHE_KEY = 'tca_jp_pool_v2';
+    const GITHUB_DB_URL = 'https://raw.githubusercontent.com/TUANCHUAI/tuanchuai/main/yubin_db.json';
     let state = { addrRows: [], yubinHist: new Set() };
 
     const SEED_PREFS = [
@@ -701,8 +967,41 @@
       ['2-11-1','福岡県福岡市'],['2-19-4','東京都足立区綾瀬'],['6-14-8','東京都足立区竹の塚']
     ];
 
-    const LAST_NAMES = [['佐藤','さとう'],['鈴木','すずき'],['高橋','たかはし'],['田中','たなか'],['伊藤','いとう'],['渡辺','わたなべ'],['山本','やまもと'],['中村','なかむら'],['小林','こばやし'],['加藤','かとう'],['吉田','よしだ'],['山田','やまだ'],['佐々木','ささき'],['山口','やまぐち'],['松本','まつもと'],['井上','いのうえ']];
-    const FIRST_NAMES = [['翔太','しょうた'],['蓮','れん'],['大翔','ひろと'],['陽翔','はると'],['悠斗','ゆうと'],['葵','あおい'],['結衣','ゆい'],['陽菜','ひな'],['凛','りん'],['咲良','さくら'],['美咲','みさき'],['誠','まこと'],['彩花','あやか'],['結菜','ゆいな']];
+    const LAST_NAMES = [
+      ['佐藤','さとう'],['鈴木','すずき'],['高橋','たかはし'],['田中','たなか'],
+      ['伊藤','いとう'],['渡辺','わたなべ'],['山本','やまもと'],['中村','なかむら'],
+      ['小林','こばやし'],['加藤','かとう'],['吉田','よしだ'],['山田','やまだ'],
+      ['佐々木','ささき'],['山口','やまぐち'],['松本','まつもと'],['井上','いのうえ']
+    ];
+    const FIRST_NAMES_MALE = [
+      ['翔太','しょうた'],['蓮','れん'],['大翔','ひろと'],['陽翔','はると'],
+      ['悠斗','ゆうと'],['誠','まこと'],['健太','けんた'],['陸','りく']
+    ];
+    const FIRST_NAMES_FEMALE = [
+      ['葵','あおい'],['結衣','ゆい'],['陽菜','ひな'],['凛','りん'],
+      ['咲良','さくら'],['美咲','みさき'],['彩花','あやか'],['結菜','ゆいな']
+    ];
+    const FIRST_NAMES = [...FIRST_NAMES_MALE, ...FIRST_NAMES_FEMALE];
+
+    const VN_LAST_NAMES = [
+      ['NGUYEN','グエン'],['TRAN','チャン'],['LE','レ'],['PHAM','ファム'],
+      ['HOANG','ホアン'],['PHAN','ファン'],['VU','ヴー'],['DANG','ダン'],
+      ['BUI','ブイ'],['DO','ドー'],['HO','ホー'],['NGO','ゴー']
+    ];
+    const VN_FIRST_MALE = [
+      ['TUAN','トゥアン'],['MINH','ミン'],['HUNG','フン'],['DUNG','ズン'],
+      ['NAM','ナム'],['LONG','ロン'],['HOANG','ホアン'],['KHANG','カン'],
+      ['DUC','ドゥック'],['PHONG','フォン'],['QUAN','クアン'],['HAI','ハイ']
+    ];
+    const VN_FIRST_FEMALE = [
+      ['LINH','リン'],['ANH','アイン'],['TRANG','チャン'],['HUONG','フオン'],
+      ['MAI','マイ'],['LAN','ラン'],['NGOC','ゴック'],['THAO','タオ'],
+      ['VY','ヴィ'],['NHI','ニー'],['HA','ハー'],['YEN','イエン']
+    ];
+    const VN_FIRST_ALL = [...VN_FIRST_MALE, ...VN_FIRST_FEMALE];
+
+    const ROMAJI_LAST = ['sato','suzuki','takahashi','tanaka','ito','watanabe','yamamoto','nakamura','kobayashi','kato','yoshida','yamada','sasaki','yamaguchi','matsumoto','inoue'];
+    const ROMAJI_FIRST = ['shota','ren','hiroto','haruto','yuto','makoto','kenta','riku','aoi','yui','hina','rin','sakura','misaki','ayaka','yuina'];
 
     const BLDG_MANSION = ['プラウド','グランドメゾン','パークタワー','シティタワー','ライオンズ'];
     const BLDG_APATO = ['コーポ','メゾン','ハイツ','アパート','サンライズ'];
@@ -739,6 +1038,36 @@
         const merged = Array.isArray(cached) ? cached.concat(newItems) : newItems;
         localStorage.setItem(JP_POOL_CACHE_KEY, JSON.stringify(merged.slice(-10000)));
       } catch (e) {}
+    }
+
+    async function loadGithubYubinDb(silent = true) {
+      const note = document.getElementById('yubin-status-note');
+      try {
+        const res = await fetch(`${GITHUB_DB_URL}?t=${Date.now()}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          const seen = new Set(ALL_PREFS.map(x => x[0]));
+          const newlyAdded = [];
+          data.forEach(item => {
+            if (Array.isArray(item) && item.length === 3 && !seen.has(item[0])) {
+              seen.add(item[0]);
+              ALL_PREFS.push(item);
+              newlyAdded.push(item);
+            }
+          });
+          if (newlyAdded.length) {
+            saveCachedJpPool(newlyAdded);
+            initPrefSelect();
+            if (!silent) showToast(`☁️ Đã đồng bộ thêm ${newlyAdded.length} mã từ GitHub!`);
+          } else if (!silent) {
+            showToast(`☁️ Kho GitHub đã đồng bộ mới nhất (${ALL_PREFS.length} mã)!`);
+          }
+          if (note) note.textContent = `☁️ Đã đồng bộ từ GitHub Actions (yubin_db.json) | Kho hiện có ${ALL_PREFS.length} mã Yubin thật.`;
+        }
+      } catch (e) {
+        if (!silent) showToast('Không thể kết nối GitHub yubin_db.json');
+      }
     }
 
     let autoJpTimer = null;
@@ -1018,20 +1347,65 @@
       const type = document.getElementById('bldg-type').value;
       const qty = Math.min(500, Math.max(1, parseInt(document.getElementById('bldg-qty').value) || 30));
       const tbody = document.getElementById('bldg-tbody');
-      const rows = [];
-      for (let i = 0; i < qty; i++) rows.push(makeBuilding(type));
-      tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.name}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-semibold">${r.name}</td><td class="p-2.5 text-gray-400">${r.label}</td></tr>`).join('');
+      let html = '';
+      for (let i = 0; i < qty; i++) {
+        const b = makeBuilding(type);
+        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${b.name}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-semibold">${b.name}</td><td class="p-2.5 text-gray-400">${b.label}</td></tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function hiraToKata(str) {
+      return str.replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+    }
+    function kataToHira(str) {
+      return str.replace(/[\u30A1-\u30F6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
     }
 
     function generateNames() {
+      const mix = document.getElementById('name-mix')?.value || 'jp';
+      const gender = document.getElementById('name-gender')?.value || 'all';
+      const fixedLast = (document.getElementById('name-fixed-last')?.value || '').trim();
+      const fixedFirst = (document.getElementById('name-fixed-first')?.value || '').trim();
       const qty = Math.min(200, Math.max(1, parseInt(document.getElementById('name-qty').value) || 30));
+
+      const jpFirstPool = gender === 'male' ? FIRST_NAMES_MALE : (gender === 'female' ? FIRST_NAMES_FEMALE : FIRST_NAMES);
+      const vnFirstPool = gender === 'male' ? VN_FIRST_MALE : (gender === 'female' ? VN_FIRST_FEMALE : VN_FIRST_ALL);
+
       const tbody = document.getElementById('name-tbody');
       let html = '';
       for (let i = 0; i < qty; i++) {
-        const l = rand(LAST_NAMES), f = rand(FIRST_NAMES);
-        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${l[0]} ${f[0]}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${l[0]}</td><td class="p-2.5 font-semibold">${f[0]}</td><td class="p-2.5 text-tiffany">${l[1]}</td><td class="p-2.5 text-tiffany">${f[1]}</td></tr>`;
+        let mode = mix;
+        if (mix === 'mix') mode = rand(['jp', 'jp_vn', 'vn_jp']);
+
+        let lDisp = '', lKata = '', lHira = '';
+        let fDisp = '', fKata = '', fHira = '';
+
+        if (fixedLast) {
+          lDisp = fixedLast;
+        } else if (mode === 'vn_jp') {
+          const vl = rand(VN_LAST_NAMES);
+          lDisp = vl[0]; lKata = vl[1]; lHira = kataToHira(vl[1]);
+        } else {
+          const jl = rand(LAST_NAMES);
+          lDisp = jl[0]; lHira = jl[1]; lKata = hiraToKata(jl[1]);
+        }
+
+        if (fixedFirst) {
+          fDisp = fixedFirst;
+        } else if (mode === 'jp_vn') {
+          const vf = rand(vnFirstPool);
+          fDisp = vf[0]; fKata = vf[1]; fHira = kataToHira(vf[1]);
+        } else {
+          const jf = rand(jpFirstPool);
+          fDisp = jf[0]; fHira = jf[1]; fKata = hiraToKata(jf[1]);
+        }
+
+        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${lDisp} ${fDisp}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${lDisp}</td><td class="p-2.5 font-semibold">${fDisp}</td><td class="p-2.5 text-amber-300">${lKata}</td><td class="p-2.5 text-amber-300">${fKata}</td><td class="p-2.5 text-tiffany">${lHira}</td><td class="p-2.5 text-tiffany">${fHira}</td></tr>`;
       }
       tbody.innerHTML = html;
+      const badge = document.getElementById('name-count-badge');
+      if (badge) badge.textContent = qty;
     }
 
     function generatePhones() {
@@ -1050,20 +1424,189 @@
       tbody.innerHTML = html;
     }
 
+    function getMailPrefix(pType, customPrefix) {
+      if (pType === 'jp_name') return `${rand(ROMAJI_LAST)}.${rand(ROMAJI_FIRST)}`;
+      if (pType === 'vn_name') return `${rand(VN_LAST_NAMES)[0].toLowerCase()}.${rand(VN_FIRST_ALL)[0].toLowerCase()}`;
+      if (pType === 'mix_name') {
+        return Math.random() < 0.5
+          ? `${rand(ROMAJI_LAST)}.${rand(ROMAJI_FIRST)}`
+          : `${rand(VN_LAST_NAMES)[0].toLowerCase()}.${rand(VN_FIRST_ALL)[0].toLowerCase()}`;
+      }
+      return customPrefix;
+    }
+
     function generateMails() {
-      const domain = document.getElementById('mail-domain').value.trim() || 'gmail.com';
-      const qty = Math.min(500, Math.max(1, parseInt(document.getElementById('mail-qty').value) || 30));
+      const mode = document.getElementById('mail-mode')?.value || 'seq';
+      const customPrefix = (document.getElementById('mail-prefix')?.value || '').trim().toLowerCase().replace(/\s+/g, '');
+      const domain = (document.getElementById('mail-domain').value.trim() || 'gmail.com').replace(/^@/, '');
+      const qty = Math.min(500, Math.max(1, parseInt(document.getElementById('mail-qty')?.value) || 30));
       const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
       const tbody = document.getElementById('mail-tbody');
       let html = '';
-      for (let i = 0; i < qty; i++) {
-        let user = '';
-        const len = randInt(8, 12);
-        for (let j = 0; j < len; j++) user += chars[randInt(0, chars.length - 1)];
-        const mail = `${user}@${domain}`;
-        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${mail}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono">${mail}</td></tr>`;
+      let count = 0;
+
+      if (mode === 'seq') {
+        const s = parseInt(document.getElementById('mail-seq-start')?.value);
+        const e = parseInt(document.getElementById('mail-seq-end')?.value);
+        const min = isNaN(s) ? 1 : Math.min(s, isNaN(e) ? 30 : e);
+        const max = Math.min(min + 999, isNaN(e) ? 30 : Math.max(isNaN(s) ? 1 : s, e));
+        for (let n = min; n <= max; n++) {
+          count++;
+          const base = customPrefix || `${rand(ROMAJI_LAST)}${rand(ROMAJI_FIRST)}`;
+          const mail = `${base}${n}@${domain}`;
+          html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${mail}')"><td class="p-2.5 text-gray-500">${count}</td><td class="p-2.5 text-tiffany font-mono">${mail}</td></tr>`;
+        }
+      } else {
+        for (let i = 0; i < qty; i++) {
+          let user = '';
+          if (mode === 'romaji') {
+            user = `${customPrefix || rand(ROMAJI_FIRST)}${randInt(10, 9999)}`;
+          } else if (mode === 'fullname') {
+            user = `${customPrefix || (rand(ROMAJI_LAST) + '.' + rand(ROMAJI_FIRST))}${randInt(10, 9999)}`;
+          } else {
+            for (let j = 0; j < 10; j++) user += chars[randInt(0, chars.length - 1)];
+          }
+          count++;
+          const mail = `${user}@${domain}`;
+          html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${mail}')"><td class="p-2.5 text-gray-500">${count}</td><td class="p-2.5 text-tiffany font-mono">${mail}</td></tr>`;
+        }
       }
       tbody.innerHTML = html;
+      const badge = document.getElementById('mail-count-badge');
+      if (badge) badge.textContent = count;
+    }
+
+    function mergeEmailPass() {
+      const emails = (document.getElementById('merge-emails').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const passes = (document.getElementById('merge-passes').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      let sep = document.getElementById('merge-sep').value;
+      if (sep === '\\t') sep = '\t';
+      const out = emails.map((em, i) => {
+        const pw = passes.length === 1 ? passes[0] : (passes[i] || '');
+        return pw ? `${em}${sep}${pw}` : em;
+      });
+      document.getElementById('merge-output').value = out.join('\n');
+      document.getElementById('merge-stat').textContent = out.length;
+      showToast(`Đã ghép ${out.length} dòng!`);
+    }
+
+    function generateDotTrick() {
+      const raw = (document.getElementById('dot-input').value || '').trim();
+      const limit = Math.min(1000, Math.max(1, parseInt(document.getElementById('dot-limit').value) || 30));
+      const parts = raw.split('@');
+      if (parts.length !== 2) {
+        showToast('Vui lòng nhập đúng định dạng email!');
+        return;
+      }
+      const user = parts[0].replace(/\./g, '');
+      const domain = parts[1];
+      const results = [];
+      if (user.length < 2) {
+        results.push(raw);
+      } else {
+        const slots = user.length - 1;
+        const maxComb = 1 << Math.min(slots, 18);
+        const seen = new Set();
+        let attempts = 0;
+        while (seen.size < Math.min(limit, maxComb - 1) && attempts < limit * 30) {
+          attempts++;
+          let s = '';
+          let dots = 0;
+          for (let i = 0; i < user.length; i++) {
+            s += user[i];
+            if (i < user.length - 1 && Math.random() < 0.5) {
+              s += '.';
+              dots++;
+            }
+          }
+          if (dots === 0) continue;
+          const variant = `${s}@${domain}`;
+          if (!seen.has(variant)) {
+            seen.add(variant);
+            results.push(variant);
+          }
+        }
+      }
+      document.getElementById('dot-output').value = results.join('\n');
+      document.getElementById('dot-stat').textContent = results.length;
+      showToast(`Đã tạo ${results.length} biến thể Dot Trick!`);
+    }
+
+    function extractEmailPass() {
+      const lines = (document.getElementById('extract-input').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const emails = [];
+      const passes = [];
+      lines.forEach(line => {
+        const parts = line.split(/[:|;\t]/);
+        if (parts.length >= 2) {
+          emails.push(parts[0].trim());
+          passes.push(parts.slice(1).join(':').trim());
+        } else {
+          const m = line.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+          if (m) {
+            emails.push(m[0]);
+            passes.push('');
+          }
+        }
+      });
+      document.getElementById('extract-email-out').value = emails.join('\n');
+      document.getElementById('extract-pass-out').value = passes.join('\n');
+      document.getElementById('extract-stat').textContent = emails.length;
+      showToast(`Đã tách ${emails.length} dòng!`);
+    }
+
+    function dedupMails() {
+      const list = (document.getElementById('dedup-input').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const mode = document.getElementById('dedup-mode').value;
+      const dupWrap = document.getElementById('dedup-dup-wrap');
+      if (dupWrap) dupWrap.classList.toggle('hidden', mode === 'unique_only');
+
+      const seen = new Set();
+      const unique = [];
+      const dups = [];
+      list.forEach(item => {
+        const key = item.toLowerCase();
+        if (seen.has(key)) dups.push(item);
+        else {
+          seen.add(key);
+          unique.push(item);
+        }
+      });
+
+      document.getElementById('dedup-output').value = unique.join('\n');
+      document.getElementById('dedup-dup-output').value = dups.join('\n');
+      document.getElementById('dedup-unique-count').textContent = unique.length;
+      document.getElementById('dedup-dup-count').textContent = dups.length;
+      document.getElementById('dedup-stat').textContent = unique.length;
+      showToast(`Duy nhất: ${unique.length} • Trùng: ${dups.length}`);
+    }
+
+    function extractPureEmail(line) {
+      const m = line.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+      return m ? m[0].toLowerCase() : line.trim().toLowerCase();
+    }
+
+    function updateFilterCounts() {
+      const allLines = (document.getElementById('filter-list-all')?.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const remLines = (document.getElementById('filter-list-remove')?.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const cAll = document.getElementById('filter-count-all');
+      const cRem = document.getElementById('filter-count-remove');
+      if (cAll) cAll.textContent = `${allLines.length} mail`;
+      if (cRem) cRem.textContent = `${remLines.length} mail`;
+    }
+
+    function filterMailLists() {
+      const listAll = (document.getElementById('filter-list-all').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const listRemove = (document.getElementById('filter-list-remove').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const removeSet = new Set(listRemove.map(extractPureEmail));
+      const result = listAll.filter(item => !removeSet.has(extractPureEmail(item)));
+      const removedCount = listAll.length - result.length;
+      document.getElementById('filter-output').value = result.join('\n');
+      document.getElementById('filter-stat').textContent = result.length;
+      const msgEl = document.getElementById('filter-msg');
+      if (msgEl) msgEl.textContent = `Đã lọc bỏ ${removedCount} mail trùng — còn lại ${result.length} mail.`;
+      updateFilterCounts();
+      showToast(`Đã lọc bỏ ${removedCount} mail, còn lại ${result.length}!`);
     }
 
     function generateDOBs() {
@@ -1118,6 +1661,7 @@
       generatePhones();
       generateMails();
       generateDOBs();
+      loadGithubYubinDb(true);
       startAutoLoadJpPool();
     });
   </script>
