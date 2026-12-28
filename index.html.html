@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TUẤN CHỨ AI - Công cụ Nhật Bản</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            tiffany: '#0ABAB5',
+            'tiffany-dark': '#08938F',
+            matte: '#111418',
+            card: '#181C22',
+            borderdark: '#2A313C'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B0E12;
+      color: #E6EDF3;
+      color-scheme: dark;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    select option {
+      background-color: #181C22;
+      color: #E6EDF3;
+    }
+    body.light-mode {
+      background-color: #F2F5F8;
+      color: #0F172A;
+      color-scheme: light;
+    }
+    body.light-mode .card-box {
+      background-color: #FFFFFF !important;
+      border-color: #CBD5E1 !important;
+      color: #0F172A !important;
+    }
+    body.light-mode .tab-btn:not(.active),
+    body.light-mode .sub-tab-btn:not(.active) {
+      background-color: #FFFFFF !important;
+      border-color: #CBD5E1 !important;
+      color: #1E293B !important;
+    }
+    body.light-mode .input-box,
+    body.light-mode button.bg-black\/30,
+    body.light-mode #theme-toggle {
+      background-color: #F8FAFC !important;
+      border-color: #CBD5E1 !important;
+      color: #0F172A !important;
+    }
+    body.light-mode .excel-table td,
+    body.light-mode .excel-table th {
+      background-color: #F8FAFC !important;
+      border-color: #CBD5E1 !important;
+      color: #0F172A !important;
+    }
+    body.light-mode .text-gray-400,
+    body.light-mode .text-gray-300 {
+      color: #475569 !important;
+    }
+    body.light-mode select option {
+      background-color: #FFFFFF;
+      color: #0F172A;
+    }
+    body.light-mode .data-table th {
+      background-color: #E2E8F0;
+      color: #1E293B;
+    }
+    body.light-mode .data-table tr:hover {
+      background-color: #F1F5F9;
+    }
+    body.light-mode .data-table td {
+      border-color: #E2E8F0;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0ABAB5, #08938F);
+      color: #041A1A;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(10, 186, 181, 0.35);
+    }
+    .sub-tab-btn.active {
+      background-color: #0ABAB5;
+      color: #041A1A;
+      font-weight: 700;
+    }
+    .excel-table {
+      border-collapse: collapse;
+    }
+    .excel-table td {
+      border: 1px solid #303947;
+      padding: 4px 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-16">
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-tiffany text-[#041A1A] font-semibold text-sm shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+    Đã copy!
+  </div>
+
+  <div class="max-w-6xl mx-auto px-3 sm:px-5 pt-4 space-y-4">
+    <header class="card-box bg-card border border-borderdark rounded-2xl p-4 shadow-xl relative">
+      <div class="text-center mb-3">
+        <h1 class="text-xl sm:text-3xl font-extrabold tracking-widest text-tiffany drop-shadow">
+          T҉U҉ẤN҉ C҉H҉Ứ A҉I҉
+        </h1>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div class="w-16 h-16 rounded-2xl border-2 border-tiffany/60 bg-black/50 flex items-center justify-center shrink-0 shadow-lg shadow-tiffany/10">
+          <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+            <circle cx="32" cy="32" r="24" stroke="#0ABAB5" stroke-width="2.5" stroke-dasharray="4 3" />
+            <path d="M22 22L27 16L32 22L37 16L42 22" stroke="#0ABAB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="32" y="39" text-anchor="middle" fill="#0ABAB5" font-size="16" font-weight="800" font-family="Inter, sans-serif">TCA</text>
+          </svg>
+        </div>
+
+        <table class="excel-table rounded-lg overflow-hidden text-xs sm:text-sm font-mono w-full sm:w-auto max-w-md">
+          <tbody>
+            <tr>
+              <td class="bg-black/25">🇻🇳 VN <span id="clock-vn" class="font-bold">--:--:--</span></td>
+              <td class="bg-black/25 text-amber-400 font-semibold">$1≈<span id="rate-usd-vnd">25,920</span> VND</td>
+            </tr>
+            <tr>
+              <td class="bg-black/15">🇯🇵 JST <span id="clock-jst" class="font-bold">--:--:--</span></td>
+              <td class="bg-black/15 text-amber-400 font-semibold">¥1≈<span id="rate-jpy-vnd">160</span> VND</td>
+            </tr>
+            <tr>
+              <td class="bg-black/25 text-center text-gray-500">—</td>
+              <td class="bg-black/25 text-amber-400 font-semibold">$1≈<span id="rate-usd-jpy">161.9</span> JPY</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex justify-end mt-3">
+        <button id="theme-toggle" onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl border border-borderdark bg-black/30 hover:bg-black/50 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-text">Sáng</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button onclick="switchTab('addr')" id="tab-btn-addr" class="tab-btn active px-4 py-2.5 rounded-xl bg-card border border-borderdark text-sm font-medium">🏠 Địa chỉ</button>
+      <button onclick="switchTab('name')" id="tab-btn-name" class="tab-btn px-4 py-2.5 rounded-xl bg-card border border-borderdark text-sm font-medium">👤 Tạo tên</button>
+      <button onclick="switchTab('phone')" id="tab-btn-phone" class="tab-btn px-4 py-2.5 rounded-xl bg-card border border-borderdark text-sm font-medium">📱 Tạo SĐT Nhật</button>
+      <button onclick="switchTab('mail')" id="tab-btn-mail" class="tab-btn px-4 py-2.5 rounded-xl bg-card border border-borderdark text-sm font-medium">📧 Tạo Mail</button>
+      <button onclick="switchTab('dob')" id="tab-btn-dob" class="tab-btn px-4 py-2.5 rounded-xl bg-card border border-borderdark text-sm font-medium">🎂 Ngày sinh</button>
+      <button onclick="switchTab('acc')" id="tab-btn-acc" class="tab-btn px-4 py-2.5 rounded-xl bg-card border border-borderdark text-sm font-medium">💾 Lưu Acc</button>
+    </nav>
+
+    <!-- TAB ĐỊA CHỈ -->
+    <section id="tab-addr" class="card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchAddrSub('main')" id="sub-btn-main" class="sub-tab-btn active px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">🏠 Địa chỉ & Full</button>
+        <button onclick="switchAddrSub('yubin')" id="sub-btn-yubin" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">📮 Tạo Yubin</button>
+        <button onclick="switchAddrSub('banchi')" id="sub-btn-banchi" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">🔢 Tạo Banchi</button>
+        <button onclick="switchAddrSub('bldg')" id="sub-btn-bldg" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">🏢 Tạo Tòa nhà</button>
+      </div>
+
+      <div id="sub-main" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-base sm:text-lg font-bold">🏠 Địa chỉ Nhật (47/47 tỉnh)</h2>
+            <span id="addr-count-badge" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="copyTable('addr-tbody')" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả bảng</button>
+            <button onclick="exportAddrCSV()" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">⬇️ CSV</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Chế độ hiển thị</label>
+            <select id="addr-mode" onchange="toggleFullInputs()" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="only">🏠 Chỉ tạo Địa chỉ</option>
+              <option value="full">⚡ Tạo Full Thông Tin (Họ tên + Địa chỉ)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Loại địa chỉ</label>
+            <select id="addr-type" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="fake">🎲 Fake (Yubin thật • Banchi & Tòa nhà giả)</option>
+              <option value="real">✅ Thật (Yubin + Banchi + Mansion/Apato thật)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Khu vực / Tỉnh</label>
+            <select id="addr-pref" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Số lượng (1 – 1000)</label>
+            <input id="addr-qty" type="number" min="1" max="1000" value="20" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div id="full-extra-inputs" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Họ cố định (tùy chọn)</label>
+            <input id="full-last" type="text" placeholder="VD: 佐藤" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Tên cố định (tùy chọn)</label>
+            <input id="full-first" type="text" placeholder="VD: 翔太" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Mã Yubin cố định (tùy chọn)</label>
+            <input id="full-yubin" type="text" placeholder="VD: 120-0034" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Banchi / Tòa nhà cố định</label>
+            <input id="full-banchi" type="text" placeholder="VD: 2-1-10" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <button onclick="generateAddresses()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">
+          ✨ Tạo địa chỉ
+        </button>
+
+        <p id="addr-info-note" class="text-xs text-gray-400">Đang hiển thị kho mã Yubin thật kết hợp đồng bộ tự động từ GitHub Actions.</p>
+
+        <div class="overflow-x-auto rounded-xl border border-borderdark">
+          <table class="data-table w-full text-left text-xs sm:text-sm min-w-[680px]">
+            <thead id="addr-thead" class="bg-black/40 text-gray-300"></thead>
+            <tbody id="addr-tbody" class="divide-y divide-borderdark"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="sub-yubin" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-base sm:text-lg font-bold">📮 Tạo mã Yubin thật (47/47 tỉnh)</h2>
+            <span id="yubin-count-badge" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleAutoJp()" id="auto-jp-btn" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">🔄 Auto nạp: BẬT</button>
+            <button onclick="loadGithubYubinDb(false)" class="px-3 py-1.5 rounded-xl bg-tiffany/20 border border-tiffany/40 text-tiffany text-xs font-semibold">☁️ Đồng bộ GitHub</button>
+            <button onclick="loadJapanPostPool(false)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">🌐 Nạp thêm mã thật</button>
+            <button onclick="copyColumn('yubin-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Khu vực / Tỉnh</label>
+            <select id="yubin-pref" onchange="updateYubinCitySelect()" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Quận / Thành phố</label>
+            <select id="yubin-city" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Số lượng (1 – 1000)</label>
+            <input id="yubin-qty" type="number" min="1" max="1000" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Định dạng</label>
+            <select id="yubin-fmt" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="dash">Có gạch (120-0034)</option>
+              <option value="plain">Liền mạch (1200034)</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="generateYubinOnly()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">
+          ✨ Tạo mã Yubin (Không trùng)
+        </button>
+
+        <p id="yubin-status-note" class="text-xs text-gray-400">Đang đồng bộ kho mã Yubin thật từ GitHub (yubin_db.json)...</p>
+
+        <div class="overflow-x-auto rounded-xl border border-borderdark">
+          <table class="data-table w-full text-left text-xs sm:text-sm min-w-[520px]">
+            <thead class="bg-black/40 text-gray-300">
+              <tr>
+                <th class="p-2.5 w-12">STT</th>
+                <th class="p-2.5"><span class="inline-flex items-center gap-1.5">MÃ YUBIN <button onclick="copyColumn('yubin-tbody', 1)" title="Copy cột Mã Yubin" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+                <th class="p-2.5"><span class="inline-flex items-center gap-1.5">TỈNH / THÀNH <button onclick="copyColumn('yubin-tbody', 2)" title="Copy cột Tỉnh/Thành" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+                <th class="p-2.5"><span class="inline-flex items-center gap-1.5">QUẬN / TP / PHỐ <button onclick="copyColumn('yubin-tbody', 3)" title="Copy cột Quận/TP/Phố" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              </tr>
+            </thead>
+            <tbody id="yubin-tbody" class="divide-y divide-borderdark"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="sub-banchi" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold">🔢 Tạo Banchi Nhật Bản</h2>
+          <button onclick="copyColumn('banchi-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Chế độ</label>
+            <select id="banchi-mode" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="real">⭐ Mã Banchi có thật (theo khu vực Nhật Bản)</option>
+              <option value="fake">🎲 Random ngẫu nhiên (Chome-Ban-Go)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Số lượng</label>
+            <input id="banchi-qty" type="number" min="1" max="500" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <button onclick="generateBanchi()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm">✨ Tạo Banchi</button>
+        <div class="overflow-x-auto rounded-xl border border-borderdark">
+          <table class="data-table w-full text-left text-xs sm:text-sm">
+            <thead class="bg-black/40 text-gray-300">
+              <tr>
+                <th class="p-2.5 w-12">STT</th>
+                <th class="p-2.5"><span class="inline-flex items-center gap-1.5">MÃ BANCHI <button onclick="copyColumn('banchi-tbody', 1)" title="Copy cột Mã Banchi" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+                <th class="p-2.5"><span class="inline-flex items-center gap-1.5">KHU VỰC / LOẠI <button onclick="copyColumn('banchi-tbody', 2)" title="Copy cột Khu vực/Loại" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              </tr>
+            </thead>
+            <tbody id="banchi-tbody" class="divide-y divide-borderdark"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="sub-bldg" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold">🏢 Tạo tên Tòa nhà / Mansion / Apato</h2>
+          <button onclick="copyColumn('bldg-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Loại tòa nhà</label>
+            <select id="bldg-type" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="all">🎲 Tất cả (Mansion + Apato + Biru)</option>
+              <option value="mansion">🏙️ Mansion / Tower</option>
+              <option value="apato">🏠 Apato / Corpo / Maison</option>
+              <option value="biru">🏢 Biru / Residence</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Số lượng</label>
+            <input id="bldg-qty" type="number" min="1" max="500" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <button onclick="generateBuildings()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm">✨ Tạo Tòa nhà</button>
+        <div class="overflow-x-auto rounded-xl border border-borderdark">
+          <table class="data-table w-full text-left text-xs sm:text-sm">
+            <thead class="bg-black/40 text-gray-300">
+              <tr>
+                <th class="p-2.5 w-12">STT</th>
+                <th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN TÒA NHÀ & PHÒNG <button onclick="copyColumn('bldg-tbody', 1)" title="Copy cột Tên tòa nhà" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+                <th class="p-2.5"><span class="inline-flex items-center gap-1.5">LOẠI <button onclick="copyColumn('bldg-tbody', 2)" title="Copy cột Loại" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              </tr>
+            </thead>
+            <tbody id="bldg-tbody" class="divide-y divide-borderdark"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB TẠO TÊN -->
+    <section id="tab-name" class="hidden card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold">👤 Tạo tên Nhật / Việt ngẫu nhiên</h2>
+          <span id="name-count-badge" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+        </div>
+        <button onclick="copyTable('name-tbody')" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy bảng</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Kiểu tên</label>
+          <select id="name-mix" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+            <option value="jp">🇯🇵 Chỉ tên Nhật</option>
+            <option value="jp_vn">🇯🇵+🇻🇳 Họ Nhật + Tên Việt (IN HOA)</option>
+            <option value="vn_jp">🇻🇳+🇯🇵 Họ Việt (IN HOA) + Tên Nhật</option>
+            <option value="mix">🎲 Random Nhật & Việt</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Giới tính</label>
+          <select id="name-gender" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+            <option value="all">🎲 Ngẫu nhiên</option>
+            <option value="male">👨 Nam</option>
+            <option value="female">👩 Nữ</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Họ cố định (tùy chọn)</label>
+          <input id="name-fixed-last" type="text" placeholder="VD: 佐藤" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Tên cố định (tùy chọn)</label>
+          <input id="name-fixed-first" type="text" placeholder="VD: 翔太" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Số lượng (1 – 200)</label>
+          <input id="name-qty" type="number" min="1" max="200" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+        </div>
+      </div>
+      <button onclick="generateNames()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✨ Tạo tên</button>
+      <div class="overflow-x-auto rounded-xl border border-borderdark">
+        <table class="data-table w-full text-left text-xs sm:text-sm min-w-[700px]">
+          <thead class="bg-black/40 text-gray-300">
+            <tr>
+              <th class="p-2.5 w-12">STT</th>
+              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ <button onclick="copyColumn('name-tbody', 1)" title="Copy cột Họ" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN <button onclick="copyColumn('name-tbody', 2)" title="Copy cột Tên" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ KATA <button onclick="copyColumn('name-tbody', 3)" title="Copy cột Họ Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN KATA <button onclick="copyColumn('name-tbody', 4)" title="Copy cột Tên Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ HIRA <button onclick="copyColumn('name-tbody', 5)" title="Copy cột Họ Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN HIRA <button onclick="copyColumn('name-tbody', 6)" title="Copy cột Tên Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+            </tr>
+          </thead>
+          <tbody id="name-tbody" class="divide-y divide-borderdark"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB TẠO SĐT NHẬT -->
+    <section id="tab-phone" class="hidden card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold">📱 Tạo SĐT Nhật Bản (070 / 080 / 090)</h2>
+        <button onclick="copyColumn('phone-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Đầu số</label>
+          <select id="phone-prefix" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+            <option value="all">🎲 Ngẫu nhiên (070/080/090)</option>
+            <option value="090">090</option>
+            <option value="080">080</option>
+            <option value="070">070</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Định dạng</label>
+          <select id="phone-fmt" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+            <option value="dash">Có gạch (090-1234-5678)</option>
+            <option value="plain">Liền mạch (09012345678)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Số lượng (1 – 500)</label>
+          <input id="phone-qty" type="number" min="1" max="500" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+        </div>
+      </div>
+      <button onclick="generatePhones()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✨ Tạo SĐT Nhật</button>
+      <div class="overflow-x-auto rounded-xl border border-borderdark">
+        <table class="data-table w-full text-left text-xs sm:text-sm">
+          <thead class="bg-black/40 text-gray-300">
+            <tr>
+              <th class="p-2.5 w-12">STT</th>
+              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">SỐ ĐIỆN THOẠI <button onclick="copyColumn('phone-tbody', 1)" title="Copy cột SĐT" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+            </tr>
+          </thead>
+          <tbody id="phone-tbody" class="divide-y divide-borderdark"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB TẠO MAIL (6 SUB-TABS) -->
+    <section id="tab-mail" class="hidden card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchMailSub('gen')" id="mail-sub-btn-gen" class="sub-tab-btn active px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">📧 Tạo Mail Random</button>
+        <button onclick="switchMailSub('merge')" id="mail-sub-btn-merge" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">🔗 Ghép Email:Pass</button>
+        <button onclick="switchMailSub('dot')" id="mail-sub-btn-dot" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">• Dot Trick</button>
+        <button onclick="switchMailSub('extract')" id="mail-sub-btn-extract" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">✂️ Tách Email:Pass</button>
+        <button onclick="switchMailSub('dedup')" id="mail-sub-btn-dedup" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">🔍 Tìm Email Trùng</button>
+        <button onclick="switchMailSub('filter')" id="mail-sub-btn-filter" class="sub-tab-btn px-3.5 py-2 rounded-xl bg-black/30 border border-borderdark text-xs sm:text-sm font-medium">🧹 Lọc bỏ Mail</button>
+      </div>
+
+      <!-- 1. TẠO MAIL RANDOM -->
+      <div id="mail-sub-gen" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-base sm:text-lg font-bold">📧 Tạo Mail Random</h2>
+            <span id="mail-count-badge" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+          </div>
+          <button onclick="copyColumn('mail-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Domain (tùy chỉnh)</label>
+            <input id="mail-domain" type="text" placeholder="example.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Kiểu tạo mail</label>
+            <select id="mail-mode" onchange="toggleMailModeInputs()" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="romaji">Romaji + số</option>
+              <option value="fullname">Họ + Tên + số</option>
+              <option value="random">Chữ + số ngẫu nhiên</option>
+              <option value="seq" selected>Tên + số thứ tự (Từ → Đến)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Tên cố định (trống = random)</label>
+            <input id="mail-prefix" type="text" placeholder="VD: tuan" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div id="mail-seq-start-wrap">
+            <label class="block text-xs text-gray-400 mb-1">Từ số</label>
+            <input id="mail-seq-start" type="number" value="1" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div id="mail-seq-end-wrap">
+            <label class="block text-xs text-gray-400 mb-1">Đến số</label>
+            <input id="mail-seq-end" type="number" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div id="mail-qty-wrap" class="hidden">
+            <label class="block text-xs text-gray-400 mb-1">Số lượng (1 – 500)</label>
+            <input id="mail-qty" type="number" min="1" max="500" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <button onclick="generateMails()" class="w-full py-2 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✨ Tạo Mail</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-borderdark">
+          <table class="data-table w-full text-left text-xs sm:text-sm">
+            <thead class="bg-black/40 text-gray-300">
+              <tr>
+                <th class="p-2.5 w-12">STT</th>
+                <th class="p-2.5"><span class="inline-flex items-center gap-1.5">EMAIL <button onclick="copyColumn('mail-tbody', 1)" title="Copy cột Email" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              </tr>
+            </thead>
+            <tbody id="mail-tbody" class="divide-y divide-borderdark"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. GHÉP EMAIL:PASS -->
+      <div id="mail-sub-merge" class="hidden space-y-4">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold">🔗 Ghép Email:Password</h2>
+          <span id="merge-stat" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Email list (mỗi dòng 1 email)</label>
+            <textarea id="merge-emails" rows="6" placeholder="user1@gmail.com&#10;user2@gmail.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Password list (tương ứng mỗi dòng)</label>
+            <textarea id="merge-passes" rows="6" placeholder="pass123&#10;pass456" class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Ký tự nối</label>
+            <select id="merge-sep" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value=":">:</option>
+              <option value="|">|</option>
+              <option value=";">;</option>
+              <option value=",">,</option>
+              <option value="\t">Tab</option>
+            </select>
+          </div>
+          <button onclick="mergeEmailPass()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">🔗 Ghép Email:Password</button>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs text-gray-400">Kết quả</label>
+            <button onclick="copyText(document.getElementById('merge-output').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy kết quả</button>
+          </div>
+          <textarea id="merge-output" rows="6" readonly placeholder="Kết quả ghép sẽ hiện ở đây..." class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono text-tiffany"></textarea>
+        </div>
+      </div>
+
+      <!-- 3. DOT TRICK -->
+      <div id="mail-sub-dot" class="hidden space-y-4">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold">• Dot Trick (Gmail)</h2>
+          <span id="dot-stat" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Email gốc (VD: example@gmail.com)</label>
+            <input id="dot-input" type="text" placeholder="tuannguyen@gmail.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Số lượng tối đa (1 – 1000)</label>
+            <input id="dot-limit" type="number" min="1" max="1000" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <button onclick="generateDotTrick()" class="w-full py-2 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✨ Tạo Dot Trick</button>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs text-gray-400">Kết quả biến thể</label>
+            <button onclick="copyText(document.getElementById('dot-output').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy kết quả</button>
+          </div>
+          <textarea id="dot-output" rows="8" readonly placeholder="Kết quả sẽ hiện ở đây..." class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono text-tiffany"></textarea>
+        </div>
+      </div>
+
+      <!-- 4. TÁCH EMAIL:PASS -->
+      <div id="mail-sub-extract" class="hidden space-y-4">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold">✂️ Tách Email:Password</h2>
+          <span id="extract-stat" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Dán danh sách (hỗ trợ email:pass, |, ;, Tab)</label>
+          <textarea id="extract-input" rows="5" placeholder="user1@gmail.com:pass123&#10;user2@gmail.com|pass456" class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+        </div>
+        <button onclick="extractEmailPass()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✂️ Tách ngay</button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs text-gray-400 font-semibold">Danh sách Email</label>
+              <button onclick="copyText(document.getElementById('extract-email-out').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy</button>
+            </div>
+            <textarea id="extract-email-out" rows="7" readonly class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono text-tiffany"></textarea>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs text-gray-400 font-semibold">Danh sách Password</label>
+              <button onclick="copyText(document.getElementById('extract-pass-out').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy</button>
+            </div>
+            <textarea id="extract-pass-out" rows="7" readonly class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. TÌM EMAIL TRÙNG -->
+      <div id="mail-sub-dedup" class="hidden space-y-4">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold">🔍 Tìm Email Trùng</h2>
+          <span id="dedup-stat" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Danh sách email (mỗi dòng 1 email)</label>
+          <textarea id="dedup-input" rows="5" placeholder="a@gmail.com&#10;b@gmail.com&#10;a@gmail.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Chế độ xử lý</label>
+            <select id="dedup-mode" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="split">Giữ lại tất cả email duy nhất, tách riêng email trùng</option>
+              <option value="unique_only">Xoá hoàn toàn email trùng, chỉ giữ email duy nhất</option>
+            </select>
+          </div>
+          <button onclick="dedupMails()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">🔍 Kiểm tra trùng</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs text-gray-400 font-semibold">Email duy nhất (<span id="dedup-unique-count">0</span>)</label>
+              <button onclick="copyText(document.getElementById('dedup-output').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy</button>
+            </div>
+            <textarea id="dedup-output" rows="7" readonly class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono text-tiffany"></textarea>
+          </div>
+          <div id="dedup-dup-wrap" class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs text-gray-400 font-semibold">Email bị trùng (<span id="dedup-dup-count">0</span>)</label>
+              <button onclick="copyText(document.getElementById('dedup-dup-output').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy</button>
+            </div>
+            <textarea id="dedup-dup-output" rows="7" readonly class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono text-amber-300"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. LỌC BỎ MAIL TRONG LIST TỔNG -->
+      <div id="mail-sub-filter" class="hidden space-y-4">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold">🧹 Lọc bỏ Mail trong List Tổng</h2>
+          <span id="filter-stat" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs text-gray-400">List mail tổng (mỗi dòng 1 mail hoặc email:pass)</label>
+              <span id="filter-count-all" class="text-xs font-semibold text-tiffany">0 mail</span>
+            </div>
+            <textarea id="filter-list-all" oninput="updateFilterCounts()" rows="6" placeholder="a@gmail.com&#10;b@gmail.com&#10;c@gmail.com&#10;d@gmail.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs text-gray-400">Những mail cần lọc bỏ (mỗi dòng 1 mail)</label>
+              <span id="filter-count-remove" class="text-xs font-semibold text-amber-300">0 mail</span>
+            </div>
+            <textarea id="filter-list-remove" oninput="updateFilterCounts()" rows="6" placeholder="b@gmail.com&#10;d@gmail.com" class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="filterMailLists()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">🧹 Lọc mail ngay</button>
+          <span id="filter-msg" class="text-xs text-gray-400">Chưa lọc. Dán list tổng và list cần bỏ rồi bấm "Lọc mail ngay".</span>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs text-gray-400">Danh sách mới (đã bỏ các mail cần lọc)</label>
+            <button onclick="copyText(document.getElementById('filter-output').value)" class="px-3 py-1 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy kết quả</button>
+          </div>
+          <textarea id="filter-output" rows="7" readonly placeholder="Danh sách sau khi lọc sẽ hiện ở đây..." class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono text-tiffany"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB NGÀY SINH -->
+    <section id="tab-dob" class="hidden card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold">🎂 Tạo ngày sinh ngẫu nhiên</h2>
+        <button onclick="copyColumn('dob-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Tuổi từ</label>
+          <input id="dob-min" type="number" min="1" max="100" value="19" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Đến tuổi</label>
+          <input id="dob-max" type="number" min="1" max="100" value="40" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Định dạng</label>
+          <select id="dob-fmt" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+            <option value="YYYY-MM-DD">YYYY-MM-DD (1998-05-12)</option>
+            <option value="YYYY-M-D">YYYY-M-D (1998-5-12)</option>
+            <option value="DD-MM-YYYY">DD-MM-YYYY (12-05-1998)</option>
+            <option value="D-M-YYYY">D-M-YYYY (12-5-1998)</option>
+            <option value="MM-DD-YYYY">MM-DD-YYYY (05-12-1998)</option>
+            <option value="M-D-YYYY">M-D-YYYY (5-12-1998)</option>
+            <option value="JP">Nhật Bản (1998年05月12日)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Ký tự ngăn cách</label>
+          <select id="dob-sep" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+            <option value="/">/ (gạch chéo)</option>
+            <option value="-">- (gạch ngang)</option>
+            <option value=".">. (dấu chấm)</option>
+            <option value="">Không có</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Số lượng</label>
+          <input id="dob-qty" type="number" min="1" max="500" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+        </div>
+      </div>
+      <button onclick="generateDOBs()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">✨ Tạo ngày sinh</button>
+      <div class="overflow-x-auto rounded-xl border border-borderdark">
+        <table class="data-table w-full text-left text-xs sm:text-sm">
+          <thead class="bg-black/40 text-gray-300">
+            <tr>
+              <th class="p-2.5 w-12">STT</th>
+              <th class="p-2.5"><span class="inline-flex items-center gap-1.5">NGÀY SINH <button onclick="copyColumn('dob-tbody', 1)" title="Copy cột Ngày sinh" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>
+              <th class="p-2.5">TUỔI</th>
+            </tr>
+          </thead>
+          <tbody id="dob-tbody" class="divide-y divide-borderdark"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB LƯU ACC -->
+    <section id="tab-acc" class="hidden card-box bg-card border border-borderdark rounded-2xl p-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold">💾 Lưu Acc / Ghi chú nhanh</h2>
+        <button onclick="saveAccNote()" class="px-3.5 py-1.5 rounded-xl bg-tiffany text-[#041A1A] font-bold text-xs">💾 Lưu lại</button>
+      </div>
+      <textarea id="acc-note" rows="10" placeholder="Dán danh sách tài khoản, mật khẩu, địa chỉ, proxy cần lưu tạm trên thiết bị này..." class="input-box w-full rounded-xl bg-black/30 border border-borderdark p-3 text-sm font-mono"></textarea>
+    </section>
+  </div>
+
+  <script>
+    function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 1800);
+    }
+
+    function copyText(text) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Đã copy: ' + (text.length > 26 ? text.slice(0, 26) + '...' : text));
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã copy: ' + (text.length > 26 ? text.slice(0, 26) + '...' : text));
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyColumn(tbodyId, colIndex) {
+      const rows = document.querySelectorAll(`#${tbodyId} tr`);
+      const vals = [];
+      rows.forEach(tr => {
+        const td = tr.children[colIndex];
+        if (td) vals.push(td.innerText.trim());
+      });
+      copyText(vals.join('\n'));
+    }
+
+    function copyTable(tbodyId) {
+      const rows = document.querySelectorAll(`#${tbodyId} tr`);
+      const lines = [];
+      rows.forEach(tr => {
+        const cells = Array.from(tr.children).map(td => td.innerText.trim());
+        lines.push(cells.join('\t'));
+      });
+      copyText(lines.join('\n'));
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('light-mode');
+      document.getElementById('theme-icon').textContent = isLight ? '🌙' : '☀️';
+      document.getElementById('theme-text').textContent = isLight ? 'Tối' : 'Sáng';
+      localStorage.setItem('tca_theme', isLight ? 'light' : 'dark');
+    }
+
+    function updateClocks() {
+      const now = new Date();
+      const fmt = (tz) => now.toLocaleTimeString('en-GB', { timeZone: tz, hour12: false });
+      document.getElementById('clock-vn').textContent = fmt('Asia/Ho_Chi_Minh');
+      document.getElementById('clock-jst').textContent = fmt('Asia/Tokyo');
+    }
+
+    async function fetchRates() {
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD');
+        const data = await res.json();
+        if (data && data.rates) {
+          const usdVnd = data.rates.VND;
+          const usdJpy = data.rates.JPY;
+          const jpyVnd = usdVnd / usdJpy;
+          document.getElementById('rate-usd-vnd').textContent = Math.round(usdVnd).toLocaleString('en-US');
+          document.getElementById('rate-jpy-vnd').textContent = Math.round(jpyVnd).toLocaleString('en-US');
+          document.getElementById('rate-usd-jpy').textContent = usdJpy.toFixed(1);
+        }
+      } catch (e) {}
+    }
+
+    function switchTab(name) {
+      ['addr', 'name', 'phone', 'mail', 'dob', 'acc'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+        document.getElementById('tab-btn-' + t).classList.toggle('active', t === name);
+      });
+    }
+
+    function switchAddrSub(sub) {
+      ['main', 'yubin', 'banchi', 'bldg'].forEach(s => {
+        document.getElementById('sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('sub-btn-' + s).classList.toggle('active', s === sub);
+      });
+    }
+
+    function switchMailSub(sub) {
+      ['gen', 'merge', 'dot', 'extract', 'dedup', 'filter'].forEach(s => {
+        document.getElementById('mail-sub-' + s)?.classList.toggle('hidden', s !== sub);
+        document.getElementById('mail-sub-btn-' + s)?.classList.toggle('active', s === sub);
+      });
+    }
+
+    function toggleFullInputs() {
+      const isFull = document.getElementById('addr-mode').value === 'full';
+      document.getElementById('full-extra-inputs').classList.toggle('hidden', !isFull);
+    }
+
+    function toggleMailPrefixInput() {
+      const pType = document.getElementById('mail-prefix-type')?.value || 'custom';
+      document.getElementById('mail-prefix-wrap')?.classList.toggle('hidden', pType !== 'custom');
+    }
+
+    function toggleMailModeInputs() {
+      const isSeq = (document.getElementById('mail-mode')?.value || 'seq') === 'seq';
+      document.getElementById('mail-seq-start-wrap')?.classList.toggle('hidden', !isSeq);
+      document.getElementById('mail-seq-end-wrap')?.classList.toggle('hidden', !isSeq);
+      document.getElementById('mail-qty-wrap')?.classList.toggle('hidden', isSeq);
+    }
+
+    const JP_POOL_CACHE_KEY = 'tca_jp_pool_v2';
+    const GITHUB_DB_URL = 'https://raw.githubusercontent.com/TUANCHUAI/tuanchuai/main/yubin_db.json';
+    let state = { addrRows: [], yubinHist: new Set() };
+
+    const SEED_PREFS = [
+      ['060-0001','北海道','札幌市中央区北一条西'],['030-0801','青森県','青森市新町'],['020-0021','岩手県','盛岡市中央通'],
+      ['980-0021','宮城県','仙台市青葉区中央'],['010-0001','秋田県','秋田市中通'],['990-0031','山形県','山形市十日町'],
+      ['960-8031','福島県','福島市栄町'],['310-0015','茨城県','水戸市宮町'],['305-0031','茨城県','つくば市吾妻'],
+      ['300-0036','茨城県','土浦市大和町'],['320-0811','栃木県','宇都宮市大通り'],['371-0022','群馬県','前橋市千代田町'],
+      ['330-0846','埼玉県','さいたま市大宮区大門町'],['350-1122','埼玉県','川越市脇田町'],['332-0012','埼玉県','川口市本町'],
+      ['260-0015','千葉県','千葉市中央区富士見'],['273-0005','千葉県','船橋市本町'],['271-0092','千葉県','松戸市松戸'],
+      ['120-0034','東京都','足立区千住'],['160-0022','東京都','新宿区新宿'],['150-0002','東京都','渋谷区渋谷'],
+      ['170-0013','東京都','豊島区東池袋'],['110-0005','東京都','台東区上野'],['104-0061','東京都','中央区銀座'],
+      ['106-6108','東京都','港区六本木'],['154-0024','東京都','世田谷区三軒茶屋'],['140-0014','東京都','品川区大井'],
+      ['220-0012','神奈川県','横浜市西区みなとみらい'],['210-0007','神奈川県','川崎市川崎区駅前本町'],['251-0055','神奈川県','藤沢市南藤沢'],
+      ['950-0087','新潟県','新潟市中央区東大通'],['930-0002','富山県','富山市新富町'],['920-0853','石川県','金沢市本町'],
+      ['910-0006','福井県','福井市中央'],['400-0031','山梨県','甲府市丸の内'],['380-0823','長野県','長野市南千歳'],
+      ['500-8833','岐阜県','岐阜市神田町'],['420-0851','静岡県','静岡市葵区黒金町'],['430-0926','静岡県','浜松市中区砂山町'],
+      ['460-0008','愛知県','名古屋市中区栄'],['450-0002','愛知県','名古屋市中村区名駅'],['514-0009','三重県','津市羽所町'],
+      ['520-0055','滋賀県','大津市春日町'],['600-8216','京都府','京都市下京区東塩小路町'],['604-8006','京都府','京都市中京区河原町'],
+      ['530-0001','大阪府','大阪市北区梅田'],['542-0076','大阪府','大阪市中央区難波'],['545-6016','大阪府','大阪市阿倍野区阿倍野筋'],
+      ['577-0056','大阪府','東大阪市長堂'],['650-0021','兵庫県','神戸市中央区三宮町'],['630-8215','奈良県','奈良市東向中町'],
+      ['640-8331','和歌山県','和歌山市美園町'],['680-0835','鳥取県','鳥取市東品治町'],['690-0003','島根県','松江市朝日町'],
+      ['700-0024','岡山県','岡山市北区駅元町'],['730-0035','広島県','広島市中区本通'],['750-0025','山口県','下関市竹崎町'],
+      ['770-0831','徳島県','徳島市寺島本町西'],['760-0019','香川県','高松市サンポート'],['790-0012','愛媛県','松山市湊町'],
+      ['780-0053','高知県','高知市駅前町'],['810-0001','福岡県','福岡市中央区天神'],['812-0012','福岡県','福岡市博多区博多駅中央街'],
+      ['840-0801','佐賀県','佐賀市駅前中央'],['850-0058','長崎県','長崎市尾上町'],['860-0807','熊本県','熊本市中央区下通'],
+      ['870-0026','大分県','大分市金池町'],['880-0805','宮崎県','宮崎市橘通東'],['890-0053','鹿児島県','鹿児島市中央町'],
+      ['900-0015','沖縄県','那覇市久茂地']
+    ];
+
+    let ALL_PREFS = [...SEED_PREFS];
+
+    const REAL_ADDRESSES = [
+      ['120-0034','東京都','足立区千住','3-2-1','プラウド千住 403'],
+      ['120-0005','東京都','足立区綾瀬','2-19-4','メゾン綾瀬 201'],
+      ['121-0813','東京都','足立区竹の塚','6-14-8','コーポ竹の塚 102'],
+      ['106-6108','東京都','港区六本木','6-10-1','六本木ヒルズレジデンスA 1205'],
+      ['150-0002','東京都','渋谷区渋谷','2-21-1','渋谷ヒカリエ 11F'],
+      ['160-0022','東京都','新宿区新宿','3-38-1','新宿レジデンス 508'],
+      ['170-0013','東京都','豊島区東池袋','3-1-1','サンシャインマンション 802'],
+      ['530-0001','大阪府','大阪市北区梅田','3-1-3','グランフロントオーナーズタワー 1403'],
+      ['545-6016','大阪府','大阪市阿倍野区阿倍野筋','1-1-43','あべのハルカス 16F'],
+      ['220-0012','神奈川県','横浜市西区みなとみらい','2-2-1','パークタワーみなとみらい 1904'],
+      ['460-0008','愛知県','名古屋市中区栄','3-15-33','グランドメゾン栄 602'],
+      ['810-0001','福岡県','福岡市中央区天神','2-11-1','天神レジデンス 705'],
+      ['060-0001','北海道','札幌市中央区北一条西','2-1','札幌タワーマンション 903'],
+      ['330-0846','埼玉県','さいたま市大宮区大門町','2-118','プラウド大宮 501'],
+      ['260-0015','千葉県','千葉市中央区富士見','2-3-1','アパート富士見 203']
+    ];
+
+    const REAL_BANCHIS = [
+      ['2-2-14','東京都足立区'],['3-15-1','東京都新宿区'],['1-14-17','東京都世田谷区'],
+      ['4-2-8','東京都港区'],['6-10-1','東京都六本木'],['1-1-43','大阪府阿倍野区'],
+      ['3-1-3','大阪府北区'],['2-2-1','神奈川県横浜市'],['3-15-33','愛知県名古屋市'],
+      ['2-11-1','福岡県福岡市'],['2-19-4','東京都足立区綾瀬'],['6-14-8','東京都足立区竹の塚']
+    ];
+
+    const LAST_NAMES = [
+      ['佐藤','さとう'],['鈴木','すずき'],['高橋','たかはし'],['田中','たなか'],
+      ['伊藤','いとう'],['渡辺','わたなべ'],['山本','やまもと'],['中村','なかむら'],
+      ['小林','こばやし'],['加藤','かとう'],['吉田','よしだ'],['山田','やまだ'],
+      ['佐々木','ささき'],['山口','やまぐち'],['松本','まつもと'],['井上','いのうえ']
+    ];
+    const FIRST_NAMES_MALE = [
+      ['翔太','しょうた'],['蓮','れん'],['大翔','ひろと'],['陽翔','はると'],
+      ['悠斗','ゆうと'],['誠','まこと'],['健太','けんた'],['陸','りく']
+    ];
+    const FIRST_NAMES_FEMALE = [
+      ['葵','あおい'],['結衣','ゆい'],['陽菜','ひな'],['凛','りん'],
+      ['咲良','さくら'],['美咲','みさき'],['彩花','あやか'],['結菜','ゆいな']
+    ];
+    const FIRST_NAMES = [...FIRST_NAMES_MALE, ...FIRST_NAMES_FEMALE];
+
+    const VN_LAST_NAMES = [
+      ['NGUYEN','グエン'],['TRAN','チャン'],['LE','レ'],['PHAM','ファム'],
+      ['HOANG','ホアン'],['PHAN','ファン'],['VU','ヴー'],['DANG','ダン'],
+      ['BUI','ブイ'],['DO','ドー'],['HO','ホー'],['NGO','ゴー']
+    ];
+    const VN_FIRST_MALE = [
+      ['TUAN','トゥアン'],['MINH','ミン'],['HUNG','フン'],['DUNG','ズン'],
+      ['NAM','ナム'],['LONG','ロン'],['HOANG','ホアン'],['KHANG','カン'],
+      ['DUC','ドゥック'],['PHONG','フォン'],['QUAN','クアン'],['HAI','ハイ']
+    ];
+    const VN_FIRST_FEMALE = [
+      ['LINH','リン'],['ANH','アイン'],['TRANG','チャン'],['HUONG','フオン'],
+      ['MAI','マイ'],['LAN','ラン'],['NGOC','ゴック'],['THAO','タオ'],
+      ['VY','ヴィ'],['NHI','ニー'],['HA','ハー'],['YEN','イエン']
+    ];
+    const VN_FIRST_ALL = [...VN_FIRST_MALE, ...VN_FIRST_FEMALE];
+
+    const ROMAJI_LAST = ['sato','suzuki','takahashi','tanaka','ito','watanabe','yamamoto','nakamura','kobayashi','kato','yoshida','yamada','sasaki','yamaguchi','matsumoto','inoue'];
+    const ROMAJI_FIRST = ['shota','ren','hiroto','haruto','yuto','makoto','kenta','riku','aoi','yui','hina','rin','sakura','misaki','ayaka','yuina'];
+
+    const BLDG_MANSION = ['プラウド','グランドメゾン','パークタワー','シティタワー','ライオンズ'];
+    const BLDG_APATO = ['コーポ','メゾン','ハイツ','アパート','サンライズ'];
+    const BLDG_BIRU = ['アーバンレジデンス','クロスビル','ステーションビル','セントラル'];
+    const BLDG_WORDS = ['千住','綾瀬','新宿','渋谷','中央','森','駅前','桜','光','緑'];
+
+    function makeBanchi() { return `${randInt(1,6)}-${randInt(1,28)}-${randInt(1,20)}`; }
+    function makeBuilding(type = 'all') {
+      const t = type === 'all' ? rand(['mansion','apato','biru']) : type;
+      const prefix = t === 'mansion' ? rand(BLDG_MANSION) : (t === 'apato' ? rand(BLDG_APATO) : rand(BLDG_BIRU));
+      const room = t === 'biru' ? `${randInt(2,9)}F` : `${randInt(1,9)}0${randInt(1,8)}`;
+      return { name: `${prefix}${rand(BLDG_WORDS)} ${room}`, label: t === 'mansion' ? 'Mansion' : (t === 'apato' ? 'Apato' : 'Biru') };
+    }
+
+    function loadCachedJpPool() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(JP_POOL_CACHE_KEY) || '[]');
+        if (Array.isArray(cached) && cached.length) {
+          const seen = new Set(ALL_PREFS.map(x => x[0]));
+          cached.forEach(item => {
+            if (Array.isArray(item) && item.length === 3 && !seen.has(item[0])) {
+              seen.add(item[0]);
+              ALL_PREFS.push(item);
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    function saveCachedJpPool(newItems) {
+      if (!newItems.length) return;
+      try {
+        const cached = JSON.parse(localStorage.getItem(JP_POOL_CACHE_KEY) || '[]');
+        const merged = Array.isArray(cached) ? cached.concat(newItems) : newItems;
+        localStorage.setItem(JP_POOL_CACHE_KEY, JSON.stringify(merged.slice(-10000)));
+      } catch (e) {}
+    }
+
+    async function loadGithubYubinDb(silent = true) {
+      const note = document.getElementById('yubin-status-note');
+      try {
+        const res = await fetch(`${GITHUB_DB_URL}?t=${Date.now()}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          const seen = new Set(ALL_PREFS.map(x => x[0]));
+          const newlyAdded = [];
+          data.forEach(item => {
+            if (Array.isArray(item) && item.length === 3 && !seen.has(item[0])) {
+              seen.add(item[0]);
+              ALL_PREFS.push(item);
+              newlyAdded.push(item);
+            }
+          });
+          if (newlyAdded.length) {
+            saveCachedJpPool(newlyAdded);
+            initPrefSelect();
+            if (!silent) showToast(`☁️ Đã đồng bộ thêm ${newlyAdded.length} mã từ GitHub!`);
+          } else if (!silent) {
+            showToast(`☁️ Kho GitHub đã đồng bộ mới nhất (${ALL_PREFS.length} mã)!`);
+          }
+          if (note) note.textContent = `☁️ Đã đồng bộ từ GitHub Actions (yubin_db.json) | Kho hiện có ${ALL_PREFS.length} mã Yubin thật.`;
+        }
+      } catch (e) {
+        if (!silent) showToast('Không thể kết nối GitHub yubin_db.json');
+      }
+    }
+
+    let autoJpTimer = null;
+    let autoJpRunning = true;
+    let isLoadingPool = false;
+    let autoRound = 0;
+
+    const ZIP_BASES = [
+      '06000','06408','03008','02000','98000','01000','99000','96080','31000','30500','30000',
+      '32008','37100','33008','35011','33200','26000','27300','27100','12000','12108','16000',
+      '15000','17000','11000','10400','10661','15400','14000','22000','21000','25100','95000',
+      '93000','92008','91000','40000','38008','50088','42008','43009','46000','45000','51400',
+      '52000','60082','60480','53000','54200','54560','57700','65000','63082','64083','68008',
+      '69000','70000','73000','75000','77008','76000','79000','78000','81000','81200','84008',
+      '85000','86008','87000','88008','89000','90000'
+    ];
+
+    function fetchZipJsonp(zip) {
+      return new Promise((resolve) => {
+        const cbName = '__zc_' + zip + '_' + Math.floor(Math.random() * 1e6);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => { cleanup(); resolve(null); }, 2500);
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+        window[cbName] = (data) => { cleanup(); resolve(data); };
+        script.src = `https://zipcloud.ibsnet.co.jp/api/search?zipcode=${zip}&callback=${cbName}`;
+        script.onerror = () => { cleanup(); resolve(null); };
+        document.head.appendChild(script);
+      });
+    }
+
+    async function queryZipCode(zip) {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 1800);
+      try {
+        const res = await fetch(`https://zipcloud.ibsnet.co.jp/api/search?zipcode=${zip}`, { signal: ctrl.signal });
+        clearTimeout(tid);
+        if (res.ok) return await res.json();
+      } catch (e) {
+        clearTimeout(tid);
+      }
+      return await fetchZipJsonp(zip);
+    }
+
+    async function loadJapanPostPool(silent = false) {
+      if (isLoadingPool) return;
+      isLoadingPool = true;
+      autoRound++;
+      const note = document.getElementById('yubin-status-note');
+      if (note) note.textContent = `⏳ Đang quét đợt #${autoRound}... | Kho hiện có ${ALL_PREFS.length} mã Yubin thật.`;
+      try {
+        const seen = new Set(ALL_PREFS.map(x => x[0]));
+        const newlyAdded = [];
+        const picks = [];
+        for (let i = 0; i < 6; i++) {
+          picks.push(rand(ZIP_BASES) + pad2(randInt(1, 45)));
+        }
+        await Promise.all(picks.map(async (zip) => {
+          const data = await queryZipCode(zip);
+          if (data && data.results && data.results[0]) {
+            const r = data.results[0];
+            const fmtZip = `${r.zipcode.slice(0,3)}-${r.zipcode.slice(3)}`;
+            if (!seen.has(fmtZip)) {
+              seen.add(fmtZip);
+              const item = [fmtZip, r.address1, r.address2 + r.address3];
+              ALL_PREFS.push(item);
+              newlyAdded.push(item);
+            }
+          }
+        }));
+        if (newlyAdded.length) {
+          saveCachedJpPool(newlyAdded);
+          initPrefSelect();
+          if (!silent) showToast(`Đã nạp thêm ${newlyAdded.length} mã Yubin thật!`);
+        }
+        if (note) {
+          note.textContent = newlyAdded.length
+            ? `✅ Đợt #${autoRound}: +${newlyAdded.length} mã mới! Kho: ${ALL_PREFS.length} mã Yubin thật.`
+            : `Kho hiện có ${ALL_PREFS.length} mã Yubin thật (47/47 tỉnh). Auto-load đợt #${autoRound} hoàn tất.`;
+        }
+      } finally {
+        isLoadingPool = false;
+      }
+    }
+
+    function startAutoLoadJpPool() {
+      if (autoJpTimer) clearInterval(autoJpTimer);
+      loadJapanPostPool(true);
+      autoJpTimer = setInterval(() => {
+        if (!autoJpRunning || ALL_PREFS.length >= 10000) return;
+        loadJapanPostPool(true);
+      }, 2200);
+    }
+
+    function toggleAutoJp() {
+      autoJpRunning = !autoJpRunning;
+      const btn = document.getElementById('auto-jp-btn');
+      if (btn) {
+        btn.textContent = autoJpRunning ? '🔄 Auto nạp: BẬT' : '⏸️ Auto nạp: TẮT';
+        btn.className = autoJpRunning
+          ? 'px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold'
+          : 'px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark text-gray-400 text-xs font-semibold';
+      }
+      const note = document.getElementById('yubin-status-note');
+      if (note) note.textContent = `Kho hiện có ${ALL_PREFS.length} mã Yubin thật (47/47 tỉnh). Auto-load đang ${autoJpRunning ? 'BẬT' : 'TẮT'}.`;
+    }
+
+    function initPrefSelect() {
+      const counts = {};
+      ALL_PREFS.forEach(item => { counts[item[1]] = (counts[item[1]] || 0) + 1; });
+      const prefs = Object.keys(counts);
+      const html = `<option value="all">🎲 Random (${prefs.length}/47 tỉnh • ${ALL_PREFS.length} mã thật)</option>` +
+        prefs.map(p => `<option value="${p}">${p} (${counts[p]} mã)</option>`).join('');
+
+      ['addr-pref', 'yubin-pref'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value || 'all';
+        el.innerHTML = html;
+        el.value = (prev === 'all' || counts[prev]) ? prev : 'all';
+      });
+      updateYubinCitySelect();
+    }
+
+    function updateYubinCitySelect() {
+      const prefEl = document.getElementById('yubin-pref');
+      const cityEl = document.getElementById('yubin-city');
+      if (!prefEl || !cityEl) return;
+      const pref = prefEl.value || 'all';
+      const prev = cityEl.value || 'all';
+      const pool = pref === 'all' ? ALL_PREFS : ALL_PREFS.filter(x => x[1] === pref);
+      const cities = [...new Set(pool.map(x => x[2]))];
+      cityEl.innerHTML = `<option value="all">🎲 Random (${cities.length} quận/TP)</option>` +
+        cities.map(c => `<option value="${c}">${c}</option>`).join('');
+      cityEl.value = (prev === 'all' || cities.includes(prev)) ? prev : 'all';
+    }
+
+    function generateAddresses() {
+      const mode = document.getElementById('addr-mode').value;
+      const type = document.getElementById('addr-type').value;
+      const pref = document.getElementById('addr-pref').value || 'all';
+      const qty = Math.min(1000, Math.max(1, parseInt(document.getElementById('addr-qty').value) || 20));
+      const fixedLast = (document.getElementById('full-last')?.value || '').trim();
+      const fixedFirst = (document.getElementById('full-first')?.value || '').trim();
+      const fixedYubin = (document.getElementById('full-yubin')?.value || '').trim();
+      const fixedBanchi = (document.getElementById('full-banchi')?.value || '').trim();
+
+      let pool = type === 'real' ? REAL_ADDRESSES : ALL_PREFS;
+      if (pref !== 'all') {
+        const filtered = pool.filter(x => x[1] === pref);
+        if (filtered.length) pool = filtered;
+      }
+
+      const rows = [];
+      for (let i = 0; i < qty; i++) {
+        const item = rand(pool);
+        const yubin = (mode === 'full' && fixedYubin) ? fixedYubin : item[0];
+        const prefName = item[1];
+        const city = item[2];
+        const banchi = (mode === 'full' && fixedBanchi) ? fixedBanchi : (type === 'real' ? item[3] : makeBanchi());
+        const bldg = type === 'real' ? item[4] : makeBuilding().name;
+
+        if (mode === 'full') {
+          const l = fixedLast ? [fixedLast, ''] : rand(LAST_NAMES);
+          const f = fixedFirst ? [fixedFirst, ''] : rand(FIRST_NAMES);
+          rows.push({ last: l[0], first: f[0], lastH: l[1], firstH: f[1], yubin, pref: prefName, city, banchi, bldg });
+        } else {
+          rows.push({ yubin, pref: prefName, city, banchi, bldg });
+        }
+      }
+      state.addrRows = rows;
+      document.getElementById('addr-count-badge').textContent = rows.length;
+      const thead = document.getElementById('addr-thead');
+      const tbody = document.getElementById('addr-tbody');
+
+      if (mode === 'full') {
+        thead.innerHTML = '<tr>' +
+          '<th class="p-2.5 w-12">STT</th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ <button onclick="copyColumn(\'addr-tbody\', 1)" title="Copy cột Họ" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN <button onclick="copyColumn(\'addr-tbody\', 2)" title="Copy cột Tên" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">MÃ YUBIN <button onclick="copyColumn(\'addr-tbody\', 3)" title="Copy cột Mã Yubin" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TỈNH <button onclick="copyColumn(\'addr-tbody\', 4)" title="Copy cột Tỉnh" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">QUẬN / TP <button onclick="copyColumn(\'addr-tbody\', 5)" title="Copy cột Quận/TP" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">BANCHI <button onclick="copyColumn(\'addr-tbody\', 6)" title="Copy cột Banchi" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÒA NHÀ & PHÒNG <button onclick="copyColumn(\'addr-tbody\', 7)" title="Copy cột Tòa nhà" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '</tr>';
+        tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.last} ${r.first} ${r.yubin} ${r.pref}${r.city}${r.banchi} ${r.bldg}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${r.last}</td><td class="p-2.5 font-semibold">${r.first}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r.yubin}</td><td class="p-2.5">${r.pref}</td><td class="p-2.5">${r.city}</td><td class="p-2.5 font-mono">${r.banchi}</td><td class="p-2.5 text-gray-300">${r.bldg}</td></tr>`).join('');
+      } else {
+        thead.innerHTML = '<tr>' +
+          '<th class="p-2.5 w-12">STT</th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">MÃ YUBIN <button onclick="copyColumn(\'addr-tbody\', 1)" title="Copy cột Mã Yubin" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TỈNH / THÀNH <button onclick="copyColumn(\'addr-tbody\', 2)" title="Copy cột Tỉnh/Thành" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">QUẬN / TP / PHỐ <button onclick="copyColumn(\'addr-tbody\', 3)" title="Copy cột Quận/TP/Phố" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">BANCHI <button onclick="copyColumn(\'addr-tbody\', 4)" title="Copy cột Banchi" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÒA NHÀ & PHÒNG <button onclick="copyColumn(\'addr-tbody\', 5)" title="Copy cột Tòa nhà" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '</tr>';
+        tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.yubin} ${r.pref}${r.city}${r.banchi} ${r.bldg}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r.yubin}</td><td class="p-2.5">${r.pref}</td><td class="p-2.5">${r.city}</td><td class="p-2.5 font-mono">${r.banchi}</td><td class="p-2.5 text-gray-300">${r.bldg}</td></tr>`).join('');
+      }
+      const note = document.getElementById('addr-info-note');
+      if (note) {
+        note.textContent = type === 'real'
+          ? `✅ Đang hiển thị Địa chỉ Thật (${REAL_ADDRESSES.length} mẫu thực tế có Mansion/Apato thật).`
+          : `🎲 Đang dùng kho ${ALL_PREFS.length} mã Yubin thật (Banchi & Tòa nhà random).`;
+      }
+    }
+
+    function exportAddrCSV() {
+      if (!state.addrRows.length) return;
+      const csv = state.addrRows.map(r => Object.values(r).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tuanchuai_diachi.csv';
+      a.click();
+    }
+
+    function generateYubinOnly() {
+      const pref = document.getElementById('yubin-pref').value || 'all';
+      const city = document.getElementById('yubin-city').value || 'all';
+      const fmt = document.getElementById('yubin-fmt').value;
+      const qty = Math.min(1000, Math.max(1, parseInt(document.getElementById('yubin-qty').value) || 30));
+
+      let pool = ALL_PREFS.slice();
+      if (pref !== 'all') pool = pool.filter(x => x[1] === pref);
+      if (city !== 'all') pool = pool.filter(x => x[2] === city);
+
+      const seen = new Set();
+      const uniquePool = pool.filter(item => {
+        if (seen.has(item[0])) return false;
+        seen.add(item[0]);
+        return true;
+      });
+
+      const fresh = uniquePool.filter(x => !state.yubinHist.has(x[0]));
+      const used = uniquePool.filter(x => state.yubinHist.has(x[0]));
+      fresh.sort(() => Math.random() - 0.5);
+      used.sort(() => Math.random() - 0.5);
+
+      const picked = fresh.concat(used).slice(0, Math.min(qty, uniquePool.length));
+      picked.forEach(x => state.yubinHist.add(x[0]));
+
+      document.getElementById('yubin-count-badge').textContent = picked.length;
+      const tbody = document.getElementById('yubin-tbody');
+      tbody.innerHTML = picked.map((r, i) => {
+        const code = fmt === 'plain' ? r[0].replace('-', '') : r[0];
+        return `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${code}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${code}</td><td class="p-2.5">${r[1]}</td><td class="p-2.5 text-gray-300">${r[2]}</td></tr>`;
+      }).join('');
+
+      const note = document.getElementById('yubin-status-note');
+      if (note) {
+        note.textContent = picked.length < qty
+          ? `Đã xuất tối đa ${picked.length} mã khác nhau (không trùng) từ khu vực đã chọn. Auto-load đang ${autoJpRunning ? 'BẬT' : 'TẮT'}.`
+          : `Kho hiện có ${ALL_PREFS.length} mã Yubin thật (47/47 tỉnh). Auto-load đang ${autoJpRunning ? 'BẬT' : 'TẮT'}.`;
+      }
+    }
+
+    function generateBanchi() {
+      const mode = document.getElementById('banchi-mode').value;
+      const qty = Math.min(500, Math.max(1, parseInt(document.getElementById('banchi-qty').value) || 30));
+      const tbody = document.getElementById('banchi-tbody');
+      const rows = [];
+      for (let i = 0; i < qty; i++) {
+        if (mode === 'real') {
+          const item = rand(REAL_BANCHIS);
+          rows.push([item[0], item[1]]);
+        } else {
+          rows.push([makeBanchi(), 'Random']);
+        }
+      }
+      tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r[0]}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r[0]}</td><td class="p-2.5 text-gray-400">${r[1]}</td></tr>`).join('');
+    }
+
+    function generateBuildings() {
+      const type = document.getElementById('bldg-type').value;
+      const qty = Math.min(500, Math.max(1, parseInt(document.getElementById('bldg-qty').value) || 30));
+      const tbody = document.getElementById('bldg-tbody');
+      let html = '';
+      for (let i = 0; i < qty; i++) {
+        const b = makeBuilding(type);
+        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${b.name}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-semibold">${b.name}</td><td class="p-2.5 text-gray-400">${b.label}</td></tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function hiraToKata(str) {
+      return str.replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+    }
+    function kataToHira(str) {
+      return str.replace(/[\u30A1-\u30F6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+    }
+
+    function generateNames() {
+      const mix = document.getElementById('name-mix')?.value || 'jp';
+      const gender = document.getElementById('name-gender')?.value || 'all';
+      const fixedLast = (document.getElementById('name-fixed-last')?.value || '').trim();
+      const fixedFirst = (document.getElementById('name-fixed-first')?.value || '').trim();
+      const qty = Math.min(200, Math.max(1, parseInt(document.getElementById('name-qty').value) || 30));
+
+      const jpFirstPool = gender === 'male' ? FIRST_NAMES_MALE : (gender === 'female' ? FIRST_NAMES_FEMALE : FIRST_NAMES);
+      const vnFirstPool = gender === 'male' ? VN_FIRST_MALE : (gender === 'female' ? VN_FIRST_FEMALE : VN_FIRST_ALL);
+
+      const tbody = document.getElementById('name-tbody');
+      let html = '';
+      for (let i = 0; i < qty; i++) {
+        let mode = mix;
+        if (mix === 'mix') mode = rand(['jp', 'jp_vn', 'vn_jp']);
+
+        let lDisp = '', lKata = '', lHira = '';
+        let fDisp = '', fKata = '', fHira = '';
+
+        if (fixedLast) {
+          lDisp = fixedLast;
+        } else if (mode === 'vn_jp') {
+          const vl = rand(VN_LAST_NAMES);
+          lDisp = vl[0]; lKata = vl[1]; lHira = kataToHira(vl[1]);
+        } else {
+          const jl = rand(LAST_NAMES);
+          lDisp = jl[0]; lHira = jl[1]; lKata = hiraToKata(jl[1]);
+        }
+
+        if (fixedFirst) {
+          fDisp = fixedFirst;
+        } else if (mode === 'jp_vn') {
+          const vf = rand(vnFirstPool);
+          fDisp = vf[0]; fKata = vf[1]; fHira = kataToHira(vf[1]);
+        } else {
+          const jf = rand(jpFirstPool);
+          fDisp = jf[0]; fHira = jf[1]; fKata = hiraToKata(jf[1]);
+        }
+
+        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${lDisp} ${fDisp}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${lDisp}</td><td class="p-2.5 font-semibold">${fDisp}</td><td class="p-2.5 text-amber-300">${lKata}</td><td class="p-2.5 text-amber-300">${fKata}</td><td class="p-2.5 text-tiffany">${lHira}</td><td class="p-2.5 text-tiffany">${fHira}</td></tr>`;
+      }
+      tbody.innerHTML = html;
+      const badge = document.getElementById('name-count-badge');
+      if (badge) badge.textContent = qty;
+    }
+
+    function generatePhones() {
+      const pref = document.getElementById('phone-prefix').value;
+      const fmt = document.getElementById('phone-fmt').value;
+      const qty = Math.min(500, Math.max(1, parseInt(document.getElementById('phone-qty').value) || 30));
+      const tbody = document.getElementById('phone-tbody');
+      let html = '';
+      for (let i = 0; i < qty; i++) {
+        const p = pref === 'all' ? rand(['070','080','090']) : pref;
+        const a = String(randInt(1000, 9999));
+        const b = String(randInt(1000, 9999));
+        const num = fmt === 'dash' ? `${p}-${a}-${b}` : `${p}${a}${b}`;
+        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${num}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${num}</td></tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function getMailPrefix(pType, customPrefix) {
+      if (pType === 'jp_name') return `${rand(ROMAJI_LAST)}.${rand(ROMAJI_FIRST)}`;
+      if (pType === 'vn_name') return `${rand(VN_LAST_NAMES)[0].toLowerCase()}.${rand(VN_FIRST_ALL)[0].toLowerCase()}`;
+      if (pType === 'mix_name') {
+        return Math.random() < 0.5
+          ? `${rand(ROMAJI_LAST)}.${rand(ROMAJI_FIRST)}`
+          : `${rand(VN_LAST_NAMES)[0].toLowerCase()}.${rand(VN_FIRST_ALL)[0].toLowerCase()}`;
+      }
+      return customPrefix;
+    }
+
+    function generateMails() {
+      const mode = document.getElementById('mail-mode')?.value || 'seq';
+      const customPrefix = (document.getElementById('mail-prefix')?.value || '').trim().toLowerCase().replace(/\s+/g, '');
+      const domain = (document.getElementById('mail-domain').value.trim() || 'gmail.com').replace(/^@/, '');
+      const qty = Math.min(500, Math.max(1, parseInt(document.getElementById('mail-qty')?.value) || 30));
+      const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+      const tbody = document.getElementById('mail-tbody');
+      let html = '';
+      let count = 0;
+
+      if (mode === 'seq') {
+        const s = parseInt(document.getElementById('mail-seq-start')?.value);
+        const e = parseInt(document.getElementById('mail-seq-end')?.value);
+        const min = isNaN(s) ? 1 : Math.min(s, isNaN(e) ? 30 : e);
+        const max = Math.min(min + 999, isNaN(e) ? 30 : Math.max(isNaN(s) ? 1 : s, e));
+        for (let n = min; n <= max; n++) {
+          count++;
+          const base = customPrefix || `${rand(ROMAJI_LAST)}${rand(ROMAJI_FIRST)}`;
+          const mail = `${base}${n}@${domain}`;
+          html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${mail}')"><td class="p-2.5 text-gray-500">${count}</td><td class="p-2.5 text-tiffany font-mono">${mail}</td></tr>`;
+        }
+      } else {
+        for (let i = 0; i < qty; i++) {
+          let user = '';
+          if (mode === 'romaji') {
+            user = `${customPrefix || rand(ROMAJI_FIRST)}${randInt(10, 9999)}`;
+          } else if (mode === 'fullname') {
+            user = `${customPrefix || (rand(ROMAJI_LAST) + '.' + rand(ROMAJI_FIRST))}${randInt(10, 9999)}`;
+          } else {
+            for (let j = 0; j < 10; j++) user += chars[randInt(0, chars.length - 1)];
+          }
+          count++;
+          const mail = `${user}@${domain}`;
+          html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${mail}')"><td class="p-2.5 text-gray-500">${count}</td><td class="p-2.5 text-tiffany font-mono">${mail}</td></tr>`;
+        }
+      }
+      tbody.innerHTML = html;
+      const badge = document.getElementById('mail-count-badge');
+      if (badge) badge.textContent = count;
+    }
+
+    function mergeEmailPass() {
+      const emails = (document.getElementById('merge-emails').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const passes = (document.getElementById('merge-passes').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      let sep = document.getElementById('merge-sep').value;
+      if (sep === '\\t') sep = '\t';
+      const out = emails.map((em, i) => {
+        const pw = passes.length === 1 ? passes[0] : (passes[i] || '');
+        return pw ? `${em}${sep}${pw}` : em;
+      });
+      document.getElementById('merge-output').value = out.join('\n');
+      document.getElementById('merge-stat').textContent = out.length;
+      showToast(`Đã ghép ${out.length} dòng!`);
+    }
+
+    function generateDotTrick() {
+      const raw = (document.getElementById('dot-input').value || '').trim();
+      const limit = Math.min(1000, Math.max(1, parseInt(document.getElementById('dot-limit').value) || 30));
+      const parts = raw.split('@');
+      if (parts.length !== 2) {
+        showToast('Vui lòng nhập đúng định dạng email!');
+        return;
+      }
+      const user = parts[0].replace(/\./g, '');
+      const domain = parts[1];
+      const results = [];
+      if (user.length < 2) {
+        results.push(raw);
+      } else {
+        const slots = user.length - 1;
+        const maxComb = 1 << Math.min(slots, 18);
+        const seen = new Set();
+        let attempts = 0;
+        while (seen.size < Math.min(limit, maxComb - 1) && attempts < limit * 30) {
+          attempts++;
+          let s = '';
+          let dots = 0;
+          for (let i = 0; i < user.length; i++) {
+            s += user[i];
+            if (i < user.length - 1 && Math.random() < 0.5) {
+              s += '.';
+              dots++;
+            }
+          }
+          if (dots === 0) continue;
+          const variant = `${s}@${domain}`;
+          if (!seen.has(variant)) {
+            seen.add(variant);
+            results.push(variant);
+          }
+        }
+      }
+      document.getElementById('dot-output').value = results.join('\n');
+      document.getElementById('dot-stat').textContent = results.length;
+      showToast(`Đã tạo ${results.length} biến thể Dot Trick!`);
+    }
+
+    function extractEmailPass() {
+      const lines = (document.getElementById('extract-input').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const emails = [];
+      const passes = [];
+      lines.forEach(line => {
+        const parts = line.split(/[:|;\t]/);
+        if (parts.length >= 2) {
+          emails.push(parts[0].trim());
+          passes.push(parts.slice(1).join(':').trim());
+        } else {
+          const m = line.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+          if (m) {
+            emails.push(m[0]);
+            passes.push('');
+          }
+        }
+      });
+      document.getElementById('extract-email-out').value = emails.join('\n');
+      document.getElementById('extract-pass-out').value = passes.join('\n');
+      document.getElementById('extract-stat').textContent = emails.length;
+      showToast(`Đã tách ${emails.length} dòng!`);
+    }
+
+    function dedupMails() {
+      const list = (document.getElementById('dedup-input').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const mode = document.getElementById('dedup-mode').value;
+      const dupWrap = document.getElementById('dedup-dup-wrap');
+      if (dupWrap) dupWrap.classList.toggle('hidden', mode === 'unique_only');
+
+      const seen = new Set();
+      const unique = [];
+      const dups = [];
+      list.forEach(item => {
+        const key = item.toLowerCase();
+        if (seen.has(key)) dups.push(item);
+        else {
+          seen.add(key);
+          unique.push(item);
+        }
+      });
+
+      document.getElementById('dedup-output').value = unique.join('\n');
+      document.getElementById('dedup-dup-output').value = dups.join('\n');
+      document.getElementById('dedup-unique-count').textContent = unique.length;
+      document.getElementById('dedup-dup-count').textContent = dups.length;
+      document.getElementById('dedup-stat').textContent = unique.length;
+      showToast(`Duy nhất: ${unique.length} • Trùng: ${dups.length}`);
+    }
+
+    function extractPureEmail(line) {
+      const m = line.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+      return m ? m[0].toLowerCase() : line.trim().toLowerCase();
+    }
+
+    function updateFilterCounts() {
+      const allLines = (document.getElementById('filter-list-all')?.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const remLines = (document.getElementById('filter-list-remove')?.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const cAll = document.getElementById('filter-count-all');
+      const cRem = document.getElementById('filter-count-remove');
+      if (cAll) cAll.textContent = `${allLines.length} mail`;
+      if (cRem) cRem.textContent = `${remLines.length} mail`;
+    }
+
+    function filterMailLists() {
+      const listAll = (document.getElementById('filter-list-all').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const listRemove = (document.getElementById('filter-list-remove').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const removeSet = new Set(listRemove.map(extractPureEmail));
+      const result = listAll.filter(item => !removeSet.has(extractPureEmail(item)));
+      const removedCount = listAll.length - result.length;
+      document.getElementById('filter-output').value = result.join('\n');
+      document.getElementById('filter-stat').textContent = result.length;
+      const msgEl = document.getElementById('filter-msg');
+      if (msgEl) msgEl.textContent = `Đã lọc bỏ ${removedCount} mail trùng — còn lại ${result.length} mail.`;
+      updateFilterCounts();
+      showToast(`Đã lọc bỏ ${removedCount} mail, còn lại ${result.length}!`);
+    }
+
+    function generateDOBs() {
+      const minA = parseInt(document.getElementById('dob-min').value) || 19;
+      const maxA = parseInt(document.getElementById('dob-max').value) || 40;
+      const fmt = document.getElementById('dob-fmt').value;
+      const sep = document.getElementById('dob-sep').value;
+      const qty = Math.min(500, Math.max(1, parseInt(document.getElementById('dob-qty').value) || 30));
+      const curYear = new Date().getFullYear();
+      const tbody = document.getElementById('dob-tbody');
+      let html = '';
+      for (let i = 0; i < qty; i++) {
+        const age = randInt(Math.min(minA, maxA), Math.max(minA, maxA));
+        const y = curYear - age;
+        const m = randInt(1, 12);
+        const d = randInt(1, 28);
+        let str = '';
+        if (fmt === 'YYYY-MM-DD') str = `${y}${sep}${pad2(m)}${sep}${pad2(d)}`;
+        else if (fmt === 'YYYY-M-D') str = `${y}${sep}${m}${sep}${d}`;
+        else if (fmt === 'DD-MM-YYYY') str = `${pad2(d)}${sep}${pad2(m)}${sep}${y}`;
+        else if (fmt === 'D-M-YYYY') str = `${d}${sep}${m}${sep}${y}`;
+        else if (fmt === 'MM-DD-YYYY') str = `${pad2(m)}${sep}${pad2(d)}${sep}${y}`;
+        else if (fmt === 'M-D-YYYY') str = `${m}${sep}${d}${sep}${y}`;
+        else str = `${y}年${pad2(m)}月${pad2(d)}日`;
+        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${str}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${str}</td><td class="p-2.5 text-gray-400">${age} tuổi</td></tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function saveAccNote() {
+      localStorage.setItem('tca_acc_note', document.getElementById('acc-note').value);
+      showToast('Đã lưu ghi chú!');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('tca_theme') === 'light') {
+        document.body.classList.add('light-mode');
+        document.getElementById('theme-icon').textContent = '🌙';
+        document.getElementById('theme-text').textContent = 'Tối';
+      }
+      document.getElementById('acc-note').value = localStorage.getItem('tca_acc_note') || '';
+      updateClocks();
+      setInterval(updateClocks, 1000);
+      fetchRates();
+      loadCachedJpPool();
+      initPrefSelect();
+      generateAddresses();
+      generateYubinOnly();
+      generateBanchi();
+      generateBuildings();
+      generateNames();
+      generatePhones();
+      generateMails();
+      generateDOBs();
+      loadGithubYubinDb(true);
+      startAutoLoadJpPool();
+    });
+  </script>
+</body>
+</html>
