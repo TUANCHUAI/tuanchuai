@@ -4,21 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TUẤN CHỨ AI - Công cụ Nhật Bản</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
             tiffany: '#0ABAB5',
             'tiffany-dark': '#08938F',
-            matte: '#111418',
-            card: '#181C22',
-            borderdark: '#2A313C'
+            card: '#141920',
+            borderdark: '#26303D'
           }
         }
       }
@@ -744,8 +742,8 @@
         <div>
           <label class="block text-xs text-gray-400 mb-1">Ký tự ngăn cách</label>
           <select id="dob-sep" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+            <option value="-" selected>- (gạch ngang)</option>
             <option value="/">/ (gạch chéo)</option>
-            <option value="-">- (gạch ngang)</option>
             <option value=".">. (dấu chấm)</option>
             <option value="">Không có</option>
           </select>
@@ -799,25 +797,29 @@
       }, 1800);
     }
 
-    function copyText(text) {
+    function copyText(text, customMsg) {
       if (!text) return;
+      const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+      const msg = customMsg || (lines.length > 1
+        ? `Đã copy ${lines.length} dòng!`
+        : 'Đã copy: ' + (text.length > 26 ? text.slice(0, 26) + '...' : text));
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-          showToast('Đã copy: ' + (text.length > 26 ? text.slice(0, 26) + '...' : text));
-        }).catch(() => fallbackCopy(text));
+          showToast(msg);
+        }).catch(() => fallbackCopy(text, msg));
       } else {
-        fallbackCopy(text);
+        fallbackCopy(text, msg);
       }
     }
 
-    function fallbackCopy(text) {
+    function fallbackCopy(text, msg) {
       const ta = document.createElement('textarea');
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('Đã copy: ' + (text.length > 26 ? text.slice(0, 26) + '...' : text));
+        showToast(msg || ('Đã copy: ' + (text.length > 26 ? text.slice(0, 26) + '...' : text)));
       } catch (e) {}
       document.body.removeChild(ta);
     }
@@ -829,7 +831,7 @@
         const td = tr.children[colIndex];
         if (td) vals.push(td.innerText.trim());
       });
-      copyText(vals.join('\n'));
+      copyText(vals.join('\n'), `Đã copy ${vals.length} dòng!`);
     }
 
     function copyTable(tbodyId) {
@@ -839,7 +841,7 @@
         const cells = Array.from(tr.children).map(td => td.innerText.trim());
         lines.push(cells.join('\t'));
       });
-      copyText(lines.join('\n'));
+      copyText(lines.join('\n'), `Đã copy ${lines.length} dòng!`);
     }
 
     function toggleTheme() {
@@ -895,11 +897,6 @@
     function toggleFullInputs() {
       const isFull = document.getElementById('addr-mode').value === 'full';
       document.getElementById('full-extra-inputs').classList.toggle('hidden', !isFull);
-    }
-
-    function toggleMailPrefixInput() {
-      const pType = document.getElementById('mail-prefix-type')?.value || 'custom';
-      document.getElementById('mail-prefix-wrap')?.classList.toggle('hidden', pType !== 'custom');
     }
 
     function toggleMailModeInputs() {
@@ -1422,17 +1419,6 @@
         html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${num}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${num}</td></tr>`;
       }
       tbody.innerHTML = html;
-    }
-
-    function getMailPrefix(pType, customPrefix) {
-      if (pType === 'jp_name') return `${rand(ROMAJI_LAST)}.${rand(ROMAJI_FIRST)}`;
-      if (pType === 'vn_name') return `${rand(VN_LAST_NAMES)[0].toLowerCase()}.${rand(VN_FIRST_ALL)[0].toLowerCase()}`;
-      if (pType === 'mix_name') {
-        return Math.random() < 0.5
-          ? `${rand(ROMAJI_LAST)}.${rand(ROMAJI_FIRST)}`
-          : `${rand(VN_LAST_NAMES)[0].toLowerCase()}.${rand(VN_FIRST_ALL)[0].toLowerCase()}`;
-      }
-      return customPrefix;
     }
 
     function generateMails() {
