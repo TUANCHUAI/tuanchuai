@@ -97,12 +97,20 @@
       font-weight: 700;
     }
     .excel-table {
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
     }
     .excel-table td {
-      border: 1px solid #303947;
-      padding: 4px 10px;
+      border-right: 1px solid rgba(10, 186, 181, 0.22);
+      border-bottom: 1px solid rgba(10, 186, 181, 0.22);
+      padding: 6px 12px;
       font-variant-numeric: tabular-nums;
+    }
+    .excel-table tr td:last-child {
+      border-right: none;
+    }
+    .excel-table tr:last-child td {
+      border-bottom: none;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -127,15 +135,64 @@
       </div>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <div class="w-16 h-16 rounded-2xl border-2 border-tiffany/60 bg-black/50 flex items-center justify-center shrink-0 shadow-lg shadow-tiffany/10">
-          <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
-            <circle cx="32" cy="32" r="24" stroke="#0ABAB5" stroke-width="2.5" stroke-dasharray="4 3" />
-            <path d="M22 22L27 16L32 22L37 16L42 22" stroke="#0ABAB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="32" y="39" text-anchor="middle" fill="#0ABAB5" font-size="16" font-weight="800" font-family="Inter, sans-serif">TCA</text>
+        <div class="w-24 h-24 rounded-2xl border-2 border-tiffany/60 bg-black flex items-center justify-center shrink-0 shadow-lg shadow-tiffany/20 overflow-hidden p-1">
+          <svg viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <defs>
+              <linearGradient id="tcaCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38F9FF" />
+                <stop offset="50%" stop-color="#0ABAB5" />
+                <stop offset="100%" stop-color="#00A8E8" />
+              </linearGradient>
+              <linearGradient id="tcaSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#CBD5E1" />
+              </linearGradient>
+              <filter id="tcaGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Vòng tròn viền ngoài -->
+            <path d="M 42 75 A 86 86 0 0 1 198 75" fill="none" stroke="url(#tcaCyan)" stroke-width="2.5" opacity="0.85" filter="url(#tcaGlow)" />
+            <path d="M 48 158 A 86 86 0 0 0 192 158" fill="none" stroke="url(#tcaCyan)" stroke-width="2.5" opacity="0.85" filter="url(#tcaGlow)" />
+
+            <!-- Vòng quỹ đạo / Swoosh -->
+            <path d="M 55 128 C 8 112, 16 62, 74 52" fill="none" stroke="url(#tcaCyan)" stroke-width="5" stroke-linecap="round" opacity="0.9" filter="url(#tcaGlow)" />
+            <path d="M 185 82 C 232 68, 224 118, 166 130" fill="none" stroke="url(#tcaCyan)" stroke-width="5" stroke-linecap="round" opacity="0.9" filter="url(#tcaGlow)" />
+
+            <!-- Vương miện -->
+            <g transform="translate(120, 48)" filter="url(#tcaGlow)">
+              <path d="M -26 6 L -32 -14 L -12 -2 L 0 -22 L 12 -2 L 32 -14 L 26 6 Z" fill="url(#tcaCyan)" />
+              <circle cx="-32" cy="-16" r="2.8" fill="#38F9FF" />
+              <circle cx="0" cy="-24" r="3" fill="#FFFFFF" />
+              <circle cx="32" cy="-16" r="2.8" fill="#38F9FF" />
+              <rect x="-24" y="8" width="48" height="3.5" rx="1.5" fill="url(#tcaCyan)" />
+            </g>
+
+            <!-- Chữ TCA cách điệu -->
+            <g transform="translate(120, 114)" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" text-anchor="middle">
+              <text x="-48" y="0" font-size="56" fill="url(#tcaCyan)" filter="url(#tcaGlow)">T</text>
+              <text x="-2" y="0" font-size="56" fill="url(#tcaSilver)">C</text>
+              <text x="48" y="0" font-size="56" fill="url(#tcaSilver)">A</text>
+              <!-- Điểm nhấn xanh trong chữ A -->
+              <polygon points="48,-18 39,0 57,0" fill="url(#tcaCyan)" />
+            </g>
+
+            <!-- Chữ TUẤN CHỨ Ai -->
+            <text x="120" y="148" font-family="Inter, Arial, sans-serif" font-weight="800" font-style="italic" font-size="22" letter-spacing="1.5" fill="url(#tcaSilver)" text-anchor="middle">TUẤN CHỨ Ai</text>
+
+            <!-- Gạch ngang & ngôi sao 4 cánh phía dưới -->
+            <line x1="48" y1="165" x2="104" y2="165" stroke="url(#tcaCyan)" stroke-width="2" opacity="0.85" />
+            <line x1="136" y1="165" x2="192" y2="165" stroke="url(#tcaCyan)" stroke-width="2" opacity="0.85" />
+            <path d="M 120 155 L 123 162 L 130 165 L 123 168 L 120 175 L 117 168 L 110 165 L 117 162 Z" fill="#38F9FF" filter="url(#tcaGlow)" />
           </svg>
         </div>
 
-        <table class="excel-table rounded-lg overflow-hidden text-xs sm:text-sm font-mono w-full sm:w-auto max-w-md">
+        <table class="excel-table rounded-xl overflow-hidden text-xs sm:text-sm font-mono w-full sm:w-auto max-w-md border border-tiffany/50 shadow-lg shadow-tiffany/15">
           <tbody>
             <tr>
               <td class="bg-black/25">🇻🇳 VN <span id="clock-vn" class="font-bold">--:--:--</span></td>
@@ -259,6 +316,7 @@
             <button onclick="toggleAutoJp()" id="auto-jp-btn" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">🔄 Auto nạp: BẬT</button>
             <button onclick="loadGithubYubinDb(false)" class="px-3 py-1.5 rounded-xl bg-tiffany/20 border border-tiffany/40 text-tiffany text-xs font-semibold">☁️ Đồng bộ GitHub</button>
             <button onclick="loadJapanPostPool(false)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">🌐 Nạp thêm mã thật</button>
+            <button onclick="clearUsedHistory()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30 text-xs font-semibold">🧹 Xóa lịch sử trùng</button>
             <button onclick="copyColumn('yubin-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
           </div>
         </div>
@@ -389,6 +447,8 @@
           <label class="block text-xs text-gray-400 mb-1">Kiểu tên</label>
           <select id="name-mix" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
             <option value="jp">🇯🇵 Chỉ tên Nhật</option>
+            <option value="us">🇺🇸 Chỉ tên Mỹ (US)</option>
+            <option value="kata2">🔤 Random 2 chữ Katakana</option>
             <option value="jp_vn">🇯🇵+🇻🇳 Họ Nhật + Tên Việt (IN HOA)</option>
             <option value="vn_jp">🇻🇳+🇯🇵 Họ Việt (IN HOA) + Tên Nhật</option>
             <option value="mix">🎲 Random Nhật & Việt</option>
@@ -797,18 +857,51 @@
       }, 1800);
     }
 
-    function copyText(text, customMsg) {
+    function updateTableBadges(tbodyId) {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      const count = tbody.children.length;
+      if (tbodyId === 'addr-tbody') {
+        document.getElementById('addr-count-badge').textContent = count;
+      } else if (tbodyId === 'yubin-tbody') {
+        document.getElementById('yubin-count-badge').textContent = count;
+      } else if (tbodyId === 'name-tbody') {
+        const b = document.getElementById('name-count-badge');
+        if (b) b.textContent = count;
+      } else if (tbodyId === 'mail-tbody') {
+        const b = document.getElementById('mail-count-badge');
+        if (b) b.textContent = count;
+      }
+      // Đánh lại STT
+      Array.from(tbody.children).forEach((tr, idx) => {
+        if (tr.children[0]) tr.children[0].textContent = idx + 1;
+      });
+    }
+
+    function copyText(text, customMsg, rowEl) {
       if (!text) return;
       const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
       const msg = customMsg || (lines.length > 1
-        ? `Đã copy ${lines.length} dòng!`
-        : 'Đã copy: ' + (text.length > 26 ? text.slice(0, 26) + '...' : text));
+        ? `Đã copy ${lines.length} dòng & tự xóa!`
+        : 'Đã copy & tự xóa: ' + (text.length > 22 ? text.slice(0, 22) + '...' : text));
+      const doRemove = () => {
+        if (rowEl && rowEl.parentNode) {
+          const tbodyId = rowEl.parentNode.id;
+          rowEl.remove();
+          if (tbodyId) updateTableBadges(tbodyId);
+        }
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
           showToast(msg);
-        }).catch(() => fallbackCopy(text, msg));
+          doRemove();
+        }).catch(() => {
+          fallbackCopy(text, msg);
+          doRemove();
+        });
       } else {
         fallbackCopy(text, msg);
+        doRemove();
       }
     }
 
@@ -825,23 +918,39 @@
     }
 
     function copyColumn(tbodyId, colIndex) {
-      const rows = document.querySelectorAll(`#${tbodyId} tr`);
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      if (!rows.length) {
+        showToast('Không có dữ liệu để copy!');
+        return;
+      }
       const vals = [];
       rows.forEach(tr => {
         const td = tr.children[colIndex];
         if (td) vals.push(td.innerText.trim());
       });
-      copyText(vals.join('\n'), `Đã copy ${vals.length} dòng!`);
+      copyText(vals.join('\n'), `Đã copy ${vals.length} dòng & tự xóa khỏi bảng!`);
+      tbody.innerHTML = '';
+      updateTableBadges(tbodyId);
     }
 
     function copyTable(tbodyId) {
-      const rows = document.querySelectorAll(`#${tbodyId} tr`);
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      if (!rows.length) {
+        showToast('Không có dữ liệu để copy!');
+        return;
+      }
       const lines = [];
       rows.forEach(tr => {
         const cells = Array.from(tr.children).map(td => td.innerText.trim());
         lines.push(cells.join('\t'));
       });
-      copyText(lines.join('\n'), `Đã copy ${lines.length} dòng!`);
+      copyText(lines.join('\n'), `Đã copy ${lines.length} dòng & tự xóa khỏi bảng!`);
+      tbody.innerHTML = '';
+      updateTableBadges(tbodyId);
     }
 
     function toggleTheme() {
@@ -908,109 +1017,203 @@
 
     const JP_POOL_CACHE_KEY = 'tca_jp_pool_v2';
     const GITHUB_DB_URL = 'https://raw.githubusercontent.com/TUANCHUAI/tuanchuai/main/yubin_db.json';
-    let state = { addrRows: [], yubinHist: new Set() };
+    const HIST_KEYS = {
+      yubin: 'tca_hist_yubin',
+      phone: 'tca_hist_phone',
+      mail: 'tca_hist_mail',
+      name: 'tca_hist_name'
+    };
 
-    const SEED_PREFS = [
-      ['060-0001','北海道','札幌市中央区北一条西'],['030-0801','青森県','青森市新町'],['020-0021','岩手県','盛岡市中央通'],
-      ['980-0021','宮城県','仙台市青葉区中央'],['010-0001','秋田県','秋田市中通'],['990-0031','山形県','山形市十日町'],
-      ['960-8031','福島県','福島市栄町'],['310-0015','茨城県','水戸市宮町'],['305-0031','茨城県','つくば市吾妻'],
-      ['300-0036','茨城県','土浦市大和町'],['320-0811','栃木県','宇都宮市大通り'],['371-0022','群馬県','前橋市千代田町'],
-      ['330-0846','埼玉県','さいたま市大宮区大門町'],['350-1122','埼玉県','川越市脇田町'],['332-0012','埼玉県','川口市本町'],
-      ['260-0015','千葉県','千葉市中央区富士見'],['273-0005','千葉県','船橋市本町'],['271-0092','千葉県','松戸市松戸'],
-      ['120-0034','東京都','足立区千住'],['160-0022','東京都','新宿区新宿'],['150-0002','東京都','渋谷区渋谷'],
-      ['170-0013','東京都','豊島区東池袋'],['110-0005','東京都','台東区上野'],['104-0061','東京都','中央区銀座'],
-      ['106-6108','東京都','港区六本木'],['154-0024','東京都','世田谷区三軒茶屋'],['140-0014','東京都','品川区大井'],
-      ['220-0012','神奈川県','横浜市西区みなとみらい'],['210-0007','神奈川県','川崎市川崎区駅前本町'],['251-0055','神奈川県','藤沢市南藤沢'],
-      ['950-0087','新潟県','新潟市中央区東大通'],['930-0002','富山県','富山市新富町'],['920-0853','石川県','金沢市本町'],
-      ['910-0006','福井県','福井市中央'],['400-0031','山梨県','甲府市丸の内'],['380-0823','長野県','長野市南千歳'],
-      ['500-8833','岐阜県','岐阜市神田町'],['420-0851','静岡県','静岡市葵区黒金町'],['430-0926','静岡県','浜松市中区砂山町'],
-      ['460-0008','愛知県','名古屋市中区栄'],['450-0002','愛知県','名古屋市中村区名駅'],['514-0009','三重県','津市羽所町'],
-      ['520-0055','滋賀県','大津市春日町'],['600-8216','京都府','京都市下京区東塩小路町'],['604-8006','京都府','京都市中京区河原町'],
-      ['530-0001','大阪府','大阪市北区梅田'],['542-0076','大阪府','大阪市中央区難波'],['545-6016','大阪府','大阪市阿倍野区阿倍野筋'],
-      ['577-0056','大阪府','東大阪市長堂'],['650-0021','兵庫県','神戸市中央区三宮町'],['630-8215','奈良県','奈良市東向中町'],
-      ['640-8331','和歌山県','和歌山市美園町'],['680-0835','鳥取県','鳥取市東品治町'],['690-0003','島根県','松江市朝日町'],
-      ['700-0024','岡山県','岡山市北区駅元町'],['730-0035','広島県','広島市中区本通'],['750-0025','山口県','下関市竹崎町'],
-      ['770-0831','徳島県','徳島市寺島本町西'],['760-0019','香川県','高松市サンポート'],['790-0012','愛媛県','松山市湊町'],
-      ['780-0053','高知県','高知市駅前町'],['810-0001','福岡県','福岡市中央区天神'],['812-0012','福岡県','福岡市博多区博多駅中央街'],
-      ['840-0801','佐賀県','佐賀市駅前中央'],['850-0058','長崎県','長崎市尾上町'],['860-0807','熊本県','熊本市中央区下通'],
-      ['870-0026','大分県','大分市金池町'],['880-0805','宮崎県','宮崎市橘通東'],['890-0053','鹿児島県','鹿児島市中央町'],
-      ['900-0015','沖縄県','那覇市久茂地']
+    function loadHistSet(key) {
+      try {
+        const arr = JSON.parse(localStorage.getItem(key) || '[]');
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveHistSet(key, setObj, maxSize = 5000) {
+      try {
+        const arr = Array.from(setObj).slice(-maxSize);
+        localStorage.setItem(key, JSON.stringify(arr));
+      } catch (e) {}
+    }
+
+    let state = {
+      addrRows: [],
+      yubinHist: loadHistSet(HIST_KEYS.yubin),
+      phoneHist: loadHistSet(HIST_KEYS.phone),
+      mailHist: loadHistSet(HIST_KEYS.mail),
+      nameHist: loadHistSet(HIST_KEYS.name)
+    };
+
+    // --- DỮ LIỆU NỀN & HÀM HỖ TRỢ ---
+    const ALL_PREFS = [
+      ['060-0001', '北海道', '札幌市中央区北一条西'],
+      ['030-0801', '青森県', '青森市新町'],
+      ['020-0021', '岩手県', '盛岡市中央通'],
+      ['980-0021', '宮城県', '仙台市青葉区中央'],
+      ['010-0001', '秋田県', '秋田市中通'],
+      ['990-0031', '山形県', '山形市十日町'],
+      ['960-8031', '福島県', '福島市栄町'],
+      ['310-0015', '茨城県', '水戸市宮町'],
+      ['320-0801', '栃木県', '宇都宮市池上町'],
+      ['371-0022', '群馬県', '前橋市千代田町'],
+      ['330-0854', '埼玉県', 'さいたま市大宮区桜木町'],
+      ['260-0015', '千葉県', '千葉市中央区富士見'],
+      ['120-0034', '東京都', '足立区千住'],
+      ['160-0022', '東京都', '新宿区新宿'],
+      ['150-0001', '東京都', '渋谷区神宮前'],
+      ['220-0005', '神奈川県', '横浜市西区南幸'],
+      ['950-0086', '新潟県', '新潟市中央区花園'],
+      ['930-0003', '富山県', '富山市桜町'],
+      ['920-0852', '石川県', '金沢市此花町'],
+      ['910-0006', '福井県', '福井市中央'],
+      ['400-0031', '山梨県', '甲府市丸の内'],
+      ['380-0823', '長野県', '長野市南千歳'],
+      ['500-8833', '岐阜県', '岐阜市神田町'],
+      ['420-0851', '静岡県', '静岡市葵区黒金町'],
+      ['460-0008', '愛知県', '名古屋市中区栄'],
+      ['514-0009', '三重県', '津市羽所町'],
+      ['520-0051', '滋賀県', '大津市梅林'],
+      ['600-8216', '京都府', '京都市下京区東塩小路町'],
+      ['530-0001', '大阪府', '大阪市北区梅田'],
+      ['650-0021', '兵庫県', '神戸市中央区三宮町'],
+      ['630-8215', '奈良県', '奈良市東向中町'],
+      ['640-8331', '和歌山県', '和歌山市美園町'],
+      ['680-0835', '鳥取県', '鳥取市東品治町'],
+      ['690-0003', '島根県', '松江市朝日町'],
+      ['700-0023', '岡山県', '岡山市北区駅前町'],
+      ['730-0011', '広島県', '広島市中区基町'],
+      ['750-0025', '山口県', '下関市竹崎町'],
+      ['770-0831', '徳島県', '徳島市寺島本町西'],
+      ['760-0023', '香川県', '高松市寿町'],
+      ['790-0012', '愛媛県', '松山市湊町'],
+      ['780-0056', '高知県', '高知市北本町'],
+      ['810-0001', '福岡県', '福岡市中央区天神'],
+      ['840-0801', '佐賀県', '佐賀市駅前中央'],
+      ['850-0058', '長崎県', '長崎市尾上町'],
+      ['860-0808', '熊本県', '熊本市中央区手取本町'],
+      ['870-0027', '大分県', '大分市末広町'],
+      ['880-0811', '宮崎県', '宮崎市錦町'],
+      ['890-0053', '鹿児島県', '鹿児島市中央町'],
+      ['900-0015', '沖縄県', '那覇市久茂地']
     ];
 
-    let ALL_PREFS = [...SEED_PREFS];
-
     const REAL_ADDRESSES = [
-      ['120-0034','東京都','足立区千住','3-2-1','プラウド千住 403'],
-      ['120-0005','東京都','足立区綾瀬','2-19-4','メゾン綾瀬 201'],
-      ['121-0813','東京都','足立区竹の塚','6-14-8','コーポ竹の塚 102'],
-      ['106-6108','東京都','港区六本木','6-10-1','六本木ヒルズレジデンスA 1205'],
-      ['150-0002','東京都','渋谷区渋谷','2-21-1','渋谷ヒカリエ 11F'],
-      ['160-0022','東京都','新宿区新宿','3-38-1','新宿レジデンス 508'],
-      ['170-0013','東京都','豊島区東池袋','3-1-1','サンシャインマンション 802'],
-      ['530-0001','大阪府','大阪市北区梅田','3-1-3','グランフロントオーナーズタワー 1403'],
-      ['545-6016','大阪府','大阪市阿倍野区阿倍野筋','1-1-43','あべのハルカス 16F'],
-      ['220-0012','神奈川県','横浜市西区みなとみらい','2-2-1','パークタワーみなとみらい 1904'],
-      ['460-0008','愛知県','名古屋市中区栄','3-15-33','グランドメゾン栄 602'],
-      ['810-0001','福岡県','福岡市中央区天神','2-11-1','天神レジデンス 705'],
-      ['060-0001','北海道','札幌市中央区北一条西','2-1','札幌タワーマンション 903'],
-      ['330-0846','埼玉県','さいたま市大宮区大門町','2-118','プラウド大宮 501'],
-      ['260-0015','千葉県','千葉市中央区富士見','2-3-1','アパート富士見 203']
+      ['120-0034', '東京都', '足立区千住', '2-1-10', 'サンハイツ千住 203'],
+      ['160-0022', '東京都', '新宿区新宿', '3-14-20', '新宿マンション 501'],
+      ['150-0001', '東京都', '渋谷区神宮前', '4-26-18', '原宿レジデンス 302'],
+      ['530-0001', '大阪府', '大阪市北区梅田', '1-12-39', '梅田タワー 1205'],
+      ['460-0008', '愛知県', '名古屋市中区栄', '3-4-5', '栄コーポ 404'],
+      ['810-0001', '福岡県', '福岡市中央区天神', '2-8-41', '天神アパート 201'],
+      ['060-0001', '北海道', '札幌市中央区北一条西', '3-2-14', 'メゾン札幌 602'],
+      ['220-0005', '神奈川県', '横浜市西区南幸', '2-15-13', '横浜ハイム 305'],
+      ['600-8216', '京都府', '京都市下京区東塩小路町', '721-1', '京都メゾン 208'],
+      ['980-0021', '宮城県', '仙台市青葉区中央', '1-10-1', '青葉レジデンス 701']
     ];
 
     const REAL_BANCHIS = [
-      ['2-2-14','東京都足立区'],['3-15-1','東京都新宿区'],['1-14-17','東京都世田谷区'],
-      ['4-2-8','東京都港区'],['6-10-1','東京都六本木'],['1-1-43','大阪府阿倍野区'],
-      ['3-1-3','大阪府北区'],['2-2-1','神奈川県横浜市'],['3-15-33','愛知県名古屋市'],
-      ['2-11-1','福岡県福岡市'],['2-19-4','東京都足立区綾瀬'],['6-14-8','東京都足立区竹の塚']
+      ['1-2-3', '東京都・新宿区'],
+      ['2-14-8', '東京都・足立区'],
+      ['3-10-5', '大阪府・大阪市北区'],
+      ['1-15-22', '神奈川県・横浜市'],
+      ['4-2-11', '愛知県・名古屋市'],
+      ['2-8-19', '福岡県・福岡市'],
+      ['1-5-7', '北海道・札幌市'],
+      ['3-21-4', '京都府・京都市']
     ];
 
     const LAST_NAMES = [
-      ['佐藤','さとう'],['鈴木','すずき'],['高橋','たかはし'],['田中','たなか'],
-      ['伊藤','いとう'],['渡辺','わたなべ'],['山本','やまもと'],['中村','なかむら'],
-      ['小林','こばやし'],['加藤','かとう'],['吉田','よしだ'],['山田','やまだ'],
-      ['佐々木','ささき'],['山口','やまぐち'],['松本','まつもと'],['井上','いのうえ']
+      ['佐藤', 'さとう'], ['鈴木', 'すずき'], ['高橋', 'たかはし'], ['田中', 'たなか'],
+      ['伊藤', 'いとう'], ['渡辺', 'わたなべ'], ['山本', 'やまもと'], ['中村', 'なかむら'],
+      ['小林', 'こばやし'], ['加藤', 'かとう'], ['吉田', 'よしだ'], ['山田', 'やまだ'],
+      ['佐々木', 'ささき'], ['山口', 'やまぐち'], ['松本', 'まつもと'], ['井上', 'いのうえ']
     ];
+
     const FIRST_NAMES_MALE = [
-      ['翔太','しょうた'],['蓮','れん'],['大翔','ひろと'],['陽翔','はると'],
-      ['悠斗','ゆうと'],['誠','まこと'],['健太','けんた'],['陸','りく']
+      ['翔太', 'しょうた'], ['大翔', 'ひろと'], ['健太', 'けんた'], ['陸', 'りく'],
+      ['悠斗', 'ゆうと'], ['誠', 'まこと'], ['陽翔', 'はると'], ['蓮', 'れん']
     ];
+
     const FIRST_NAMES_FEMALE = [
-      ['葵','あおい'],['結衣','ゆい'],['陽菜','ひな'],['凛','りん'],
-      ['咲良','さくら'],['美咲','みさき'],['彩花','あやか'],['結菜','ゆいな']
+      ['結菜', 'ゆいな'], ['咲良', 'さくら'], ['葵', 'あおい'], ['凛', 'りん'],
+      ['陽菜', 'ひな'], ['美咲', 'みさき'], ['愛美', 'まなみ'], ['結衣', 'ゆい']
     ];
-    const FIRST_NAMES = [...FIRST_NAMES_MALE, ...FIRST_NAMES_FEMALE];
+
+    const FIRST_NAMES = FIRST_NAMES_MALE.concat(FIRST_NAMES_FEMALE);
 
     const VN_LAST_NAMES = [
-      ['NGUYEN','グエン'],['TRAN','チャン'],['LE','レ'],['PHAM','ファム'],
-      ['HOANG','ホアン'],['PHAN','ファン'],['VU','ヴー'],['DANG','ダン'],
-      ['BUI','ブイ'],['DO','ドー'],['HO','ホー'],['NGO','ゴー']
+      ['NGUYEN', 'グエン'], ['TRAN', 'チャン'], ['LE', 'レ'], ['PHAM', 'ファム'],
+      ['HOANG', 'ホアン'], ['PHAN', 'ファン'], ['VU', 'ヴ'], ['VO', 'ヴォ'],
+      ['DANG', 'ダン'], ['BUI', 'ブイ'], ['DO', 'ド'], ['HO', 'ホ']
     ];
+
     const VN_FIRST_MALE = [
-      ['TUAN','トゥアン'],['MINH','ミン'],['HUNG','フン'],['DUNG','ズン'],
-      ['NAM','ナム'],['LONG','ロン'],['HOANG','ホアン'],['KHANG','カン'],
-      ['DUC','ドゥック'],['PHONG','フォン'],['QUAN','クアン'],['HAI','ハイ']
+      ['TUAN', 'トゥアン'], ['MINH', 'ミン'], ['NAM', 'ナム'], ['HOANG', 'ホアン'],
+      ['HUNG', 'フン'], ['DUC', 'ドゥック'], ['QUAN', 'クアン'], ['DAT', 'ダット']
     ];
+
     const VN_FIRST_FEMALE = [
-      ['LINH','リン'],['ANH','アイン'],['TRANG','チャン'],['HUONG','フオン'],
-      ['MAI','マイ'],['LAN','ラン'],['NGOC','ゴック'],['THAO','タオ'],
-      ['VY','ヴィ'],['NHI','ニー'],['HA','ハー'],['YEN','イエン']
+      ['LINH', 'リン'], ['HOA', 'ホア'], ['MAI', 'マイ'], ['LAN', 'ラン'],
+      ['HUONG', 'フオン'], ['TRANG', 'チャン'], ['NHUNG', 'ニュン'], ['THAO', 'タオ']
     ];
-    const VN_FIRST_ALL = [...VN_FIRST_MALE, ...VN_FIRST_FEMALE];
+
+    const VN_FIRST_ALL = VN_FIRST_MALE.concat(VN_FIRST_FEMALE);
+
+    const US_LAST_NAMES = [
+      ['SMITH', 'スミス'], ['JOHNSON', 'ジョンソン'], ['WILLIAMS', 'ウィリアムズ'],
+      ['BROWN', 'ブラウン'], ['JONES', 'ジョーンズ'], ['MILLER', 'ミラー'],
+      ['DAVIS', 'デイビス'], ['GARCIA', 'ガルシア'], ['WILSON', 'ウィルソン'], ['TAYLOR', 'テイラー']
+    ];
+
+    const US_FIRST_MALE = [
+      ['JAMES', 'ジェームズ'], ['JOHN', 'ジョン'], ['ROBERT', 'ロバート'],
+      ['MICHAEL', 'マイケル'], ['DAVID', 'デイビッド'], ['DANIEL', 'ダニエル'],
+      ['MATTHEW', 'マシュー'], ['ALEX', 'アレックス']
+    ];
+
+    const US_FIRST_FEMALE = [
+      ['MARY', 'メアリー'], ['EMILY', 'エミリー'], ['SARAH', 'サラ'],
+      ['JESSICA', 'ジェシカ'], ['ASHLEY', 'アシュリー'], ['SOPHIA', 'ソフィア'],
+      ['OLIVIA', 'オリビア'], ['EMMA', 'エマ']
+    ];
+
+    const US_FIRST_ALL = US_FIRST_MALE.concat(US_FIRST_FEMALE);
 
     const ROMAJI_LAST = ['sato','suzuki','takahashi','tanaka','ito','watanabe','yamamoto','nakamura','kobayashi','kato','yoshida','yamada','sasaki','yamaguchi','matsumoto','inoue'];
-    const ROMAJI_FIRST = ['shota','ren','hiroto','haruto','yuto','makoto','kenta','riku','aoi','yui','hina','rin','sakura','misaki','ayaka','yuina'];
+    const ROMAJI_FIRST = ['shota','hiroto','kenta','riku','yuto','makoto','haruto','ren','yuina','sakura','aoi','rin','hina','misaki','manami','yui'];
 
-    const BLDG_MANSION = ['プラウド','グランドメゾン','パークタワー','シティタワー','ライオンズ'];
-    const BLDG_APATO = ['コーポ','メゾン','ハイツ','アパート','サンライズ'];
-    const BLDG_BIRU = ['アーバンレジデンス','クロスビル','ステーションビル','セントラル'];
-    const BLDG_WORDS = ['千住','綾瀬','新宿','渋谷','中央','森','駅前','桜','光','緑'];
+    const KATA_CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワ';
 
-    function makeBanchi() { return `${randInt(1,6)}-${randInt(1,28)}-${randInt(1,20)}`; }
+    function randKata2() {
+      return KATA_CHARS[randInt(0, KATA_CHARS.length - 1)] + KATA_CHARS[randInt(0, KATA_CHARS.length - 1)];
+    }
+
+    function makeBanchi() {
+      return `${randInt(1, 5)}-${randInt(1, 30)}-${randInt(1, 25)}`;
+    }
+
     function makeBuilding(type = 'all') {
-      const t = type === 'all' ? rand(['mansion','apato','biru']) : type;
-      const prefix = t === 'mansion' ? rand(BLDG_MANSION) : (t === 'apato' ? rand(BLDG_APATO) : rand(BLDG_BIRU));
-      const room = t === 'biru' ? `${randInt(2,9)}F` : `${randInt(1,9)}0${randInt(1,8)}`;
-      return { name: `${prefix}${rand(BLDG_WORDS)} ${room}`, label: t === 'mansion' ? 'Mansion' : (t === 'apato' ? 'Apato' : 'Biru') };
+      const pools = {
+        mansion: { label: 'Mansion / Tower', names: ['グランドメゾン', 'パークタワー', 'スカイレジデンス', 'ロイヤルマンション', 'アーバンパレス'] },
+        apato: { label: 'Apato / Corpo', names: ['サンハイツ', 'コーポ', 'メゾン', 'ハイム', 'ヴィラ'] },
+        biru: { label: 'Biru / Residence', names: ['セントラルビル', 'ビジネスプラザ', 'レジデンス', 'サクラビル', 'グリーンコート'] }
+      };
+      const keys = Object.keys(pools);
+      const chosenKey = (type === 'all' || !pools[type]) ? rand(keys) : type;
+      const room = randInt(1, 9) * 100 + randInt(1, 15);
+      return { name: `${rand(pools[chosenKey].names)} ${room}`, label: pools[chosenKey].label };
+    }
+
+    function clearUsedHistory() {
+      state.yubinHist.clear();
+      state.phoneHist.clear();
+      state.mailHist.clear();
+      state.nameHist.clear();
+      Object.values(HIST_KEYS).forEach(k => localStorage.removeItem(k));
+      showToast('🧹 Đã xóa toàn bộ lịch sử chống trùng (Yubin, SĐT, Mail, Tên)!');
     }
 
     function loadCachedJpPool() {
@@ -1254,7 +1457,7 @@
           '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">BANCHI <button onclick="copyColumn(\'addr-tbody\', 6)" title="Copy cột Banchi" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
           '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÒA NHÀ & PHÒNG <button onclick="copyColumn(\'addr-tbody\', 7)" title="Copy cột Tòa nhà" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
           '</tr>';
-        tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.last} ${r.first} ${r.yubin} ${r.pref}${r.city}${r.banchi} ${r.bldg}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${r.last}</td><td class="p-2.5 font-semibold">${r.first}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r.yubin}</td><td class="p-2.5">${r.pref}</td><td class="p-2.5">${r.city}</td><td class="p-2.5 font-mono">${r.banchi}</td><td class="p-2.5 text-gray-300">${r.bldg}</td></tr>`).join('');
+        tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.last} ${r.first} ${r.yubin} ${r.pref}${r.city}${r.banchi} ${r.bldg}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${r.last}</td><td class="p-2.5 font-semibold">${r.first}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r.yubin}</td><td class="p-2.5">${r.pref}</td><td class="p-2.5">${r.city}</td><td class="p-2.5 font-mono">${r.banchi}</td><td class="p-2.5 text-gray-300">${r.bldg}</td></tr>`).join('');
       } else {
         thead.innerHTML = '<tr>' +
           '<th class="p-2.5 w-12">STT</th>' +
@@ -1264,7 +1467,7 @@
           '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">BANCHI <button onclick="copyColumn(\'addr-tbody\', 4)" title="Copy cột Banchi" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
           '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÒA NHÀ & PHÒNG <button onclick="copyColumn(\'addr-tbody\', 5)" title="Copy cột Tòa nhà" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
           '</tr>';
-        tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.yubin} ${r.pref}${r.city}${r.banchi} ${r.bldg}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r.yubin}</td><td class="p-2.5">${r.pref}</td><td class="p-2.5">${r.city}</td><td class="p-2.5 font-mono">${r.banchi}</td><td class="p-2.5 text-gray-300">${r.bldg}</td></tr>`).join('');
+        tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.yubin} ${r.pref}${r.city}${r.banchi} ${r.bldg}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r.yubin}</td><td class="p-2.5">${r.pref}</td><td class="p-2.5">${r.city}</td><td class="p-2.5 font-mono">${r.banchi}</td><td class="p-2.5 text-gray-300">${r.bldg}</td></tr>`).join('');
       }
       const note = document.getElementById('addr-info-note');
       if (note) {
@@ -1308,12 +1511,13 @@
 
       const picked = fresh.concat(used).slice(0, Math.min(qty, uniquePool.length));
       picked.forEach(x => state.yubinHist.add(x[0]));
+      saveHistSet(HIST_KEYS.yubin, state.yubinHist, 10000);
 
       document.getElementById('yubin-count-badge').textContent = picked.length;
       const tbody = document.getElementById('yubin-tbody');
       tbody.innerHTML = picked.map((r, i) => {
         const code = fmt === 'plain' ? r[0].replace('-', '') : r[0];
-        return `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${code}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${code}</td><td class="p-2.5">${r[1]}</td><td class="p-2.5 text-gray-300">${r[2]}</td></tr>`;
+        return `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${code}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${code}</td><td class="p-2.5">${r[1]}</td><td class="p-2.5 text-gray-300">${r[2]}</td></tr>`;
       }).join('');
 
       const note = document.getElementById('yubin-status-note');
@@ -1337,7 +1541,7 @@
           rows.push([makeBanchi(), 'Random']);
         }
       }
-      tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r[0]}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r[0]}</td><td class="p-2.5 text-gray-400">${r[1]}</td></tr>`).join('');
+      tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r[0]}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r[0]}</td><td class="p-2.5 text-gray-400">${r[1]}</td></tr>`).join('');
     }
 
     function generateBuildings() {
@@ -1347,7 +1551,7 @@
       let html = '';
       for (let i = 0; i < qty; i++) {
         const b = makeBuilding(type);
-        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${b.name}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-semibold">${b.name}</td><td class="p-2.5 text-gray-400">${b.label}</td></tr>`;
+        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${b.name}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-semibold">${b.name}</td><td class="p-2.5 text-gray-400">${b.label}</td></tr>`;
       }
       tbody.innerHTML = html;
     }
@@ -1368,6 +1572,7 @@
 
       const jpFirstPool = gender === 'male' ? FIRST_NAMES_MALE : (gender === 'female' ? FIRST_NAMES_FEMALE : FIRST_NAMES);
       const vnFirstPool = gender === 'male' ? VN_FIRST_MALE : (gender === 'female' ? VN_FIRST_FEMALE : VN_FIRST_ALL);
+      const usFirstPool = gender === 'male' ? US_FIRST_MALE : (gender === 'female' ? US_FIRST_FEMALE : US_FIRST_ALL);
 
       const tbody = document.getElementById('name-tbody');
       let html = '';
@@ -1380,6 +1585,12 @@
 
         if (fixedLast) {
           lDisp = fixedLast;
+        } else if (mode === 'us') {
+          const ul = rand(US_LAST_NAMES);
+          lDisp = ul[0]; lKata = ul[1]; lHira = kataToHira(ul[1]);
+        } else if (mode === 'kata2') {
+          const k = randKata2();
+          lDisp = k; lKata = k; lHira = kataToHira(k);
         } else if (mode === 'vn_jp') {
           const vl = rand(VN_LAST_NAMES);
           lDisp = vl[0]; lKata = vl[1]; lHira = kataToHira(vl[1]);
@@ -1390,6 +1601,12 @@
 
         if (fixedFirst) {
           fDisp = fixedFirst;
+        } else if (mode === 'us') {
+          const uf = rand(usFirstPool);
+          fDisp = uf[0]; fKata = uf[1]; fHira = kataToHira(uf[1]);
+        } else if (mode === 'kata2') {
+          const k = randKata2();
+          fDisp = k; fKata = k; fHira = kataToHira(k);
         } else if (mode === 'jp_vn') {
           const vf = rand(vnFirstPool);
           fDisp = vf[0]; fKata = vf[1]; fHira = kataToHira(vf[1]);
@@ -1398,8 +1615,11 @@
           fDisp = jf[0]; fHira = jf[1]; fKata = hiraToKata(jf[1]);
         }
 
-        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${lDisp} ${fDisp}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${lDisp}</td><td class="p-2.5 font-semibold">${fDisp}</td><td class="p-2.5 text-amber-300">${lKata}</td><td class="p-2.5 text-amber-300">${fKata}</td><td class="p-2.5 text-tiffany">${lHira}</td><td class="p-2.5 text-tiffany">${fHira}</td></tr>`;
+        const fullNameKey = `${lDisp} ${fDisp}`;
+        state.nameHist.add(fullNameKey);
+        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${fullNameKey}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${lDisp}</td><td class="p-2.5 font-semibold">${fDisp}</td><td class="p-2.5 text-amber-300">${lKata}</td><td class="p-2.5 text-amber-300">${fKata}</td><td class="p-2.5 text-tiffany">${lHira}</td><td class="p-2.5 text-tiffany">${fHira}</td></tr>`;
       }
+      saveHistSet(HIST_KEYS.name, state.nameHist, 5000);
       tbody.innerHTML = html;
       const badge = document.getElementById('name-count-badge');
       if (badge) badge.textContent = qty;
@@ -1412,12 +1632,19 @@
       const tbody = document.getElementById('phone-tbody');
       let html = '';
       for (let i = 0; i < qty; i++) {
-        const p = pref === 'all' ? rand(['070','080','090']) : pref;
-        const a = String(randInt(1000, 9999));
-        const b = String(randInt(1000, 9999));
-        const num = fmt === 'dash' ? `${p}-${a}-${b}` : `${p}${a}${b}`;
-        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${num}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${num}</td></tr>`;
+        let num = '';
+        for (let attempt = 0; attempt < 25; attempt++) {
+          const p = pref === 'all' ? rand(['070','080','090']) : pref;
+          const a = String(randInt(1000, 9999));
+          const b = String(randInt(1000, 9999));
+          const cand = fmt === 'dash' ? `${p}-${a}-${b}` : `${p}${a}${b}`;
+          if (!state.phoneHist.has(cand)) { num = cand; break; }
+          num = cand;
+        }
+        state.phoneHist.add(num);
+        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${num}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${num}</td></tr>`;
       }
+      saveHistSet(HIST_KEYS.phone, state.phoneHist, 10000);
       tbody.innerHTML = html;
     }
 
@@ -1440,23 +1667,31 @@
           count++;
           const base = customPrefix || `${rand(ROMAJI_LAST)}${rand(ROMAJI_FIRST)}`;
           const mail = `${base}${n}@${domain}`;
-          html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${mail}')"><td class="p-2.5 text-gray-500">${count}</td><td class="p-2.5 text-tiffany font-mono">${mail}</td></tr>`;
+          state.mailHist.add(mail);
+          html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${mail}', null, this)"><td class="p-2.5 text-gray-500">${count}</td><td class="p-2.5 text-tiffany font-mono">${mail}</td></tr>`;
         }
       } else {
         for (let i = 0; i < qty; i++) {
-          let user = '';
-          if (mode === 'romaji') {
-            user = `${customPrefix || rand(ROMAJI_FIRST)}${randInt(10, 9999)}`;
-          } else if (mode === 'fullname') {
-            user = `${customPrefix || (rand(ROMAJI_LAST) + rand(ROMAJI_FIRST))}${randInt(10, 9999)}`;
-          } else {
-            for (let j = 0; j < 10; j++) user += chars[randInt(0, chars.length - 1)];
+          let mail = '';
+          for (let attempt = 0; attempt < 25; attempt++) {
+            let user = '';
+            if (mode === 'romaji') {
+              user = `${customPrefix || rand(ROMAJI_FIRST)}${randInt(10, 9999)}`;
+            } else if (mode === 'fullname') {
+              user = `${customPrefix || (rand(ROMAJI_LAST) + rand(ROMAJI_FIRST))}${randInt(10, 9999)}`;
+            } else {
+              for (let j = 0; j < 10; j++) user += chars[randInt(0, chars.length - 1)];
+            }
+            const cand = `${user}@${domain}`;
+            if (!state.mailHist.has(cand)) { mail = cand; break; }
+            mail = cand;
           }
           count++;
-          const mail = `${user}@${domain}`;
-          html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${mail}')"><td class="p-2.5 text-gray-500">${count}</td><td class="p-2.5 text-tiffany font-mono">${mail}</td></tr>`;
+          state.mailHist.add(mail);
+          html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${mail}', null, this)"><td class="p-2.5 text-gray-500">${count}</td><td class="p-2.5 text-tiffany font-mono">${mail}</td></tr>`;
         }
       }
+      saveHistSet(HIST_KEYS.mail, state.mailHist, 10000);
       tbody.innerHTML = html;
       const badge = document.getElementById('mail-count-badge');
       if (badge) badge.textContent = count;
@@ -1617,7 +1852,7 @@
         else if (fmt === 'MM-DD-YYYY') str = `${pad2(m)}${sep}${pad2(d)}${sep}${y}`;
         else if (fmt === 'M-D-YYYY') str = `${m}${sep}${d}${sep}${y}`;
         else str = `${y}年${pad2(m)}月${pad2(d)}日`;
-        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${str}')"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${str}</td><td class="p-2.5 text-gray-400">${age} tuổi</td></tr>`;
+        html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${str}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${str}</td><td class="p-2.5 text-gray-400">${age} tuổi</td></tr>`;
       }
       tbody.innerHTML = html;
     }
