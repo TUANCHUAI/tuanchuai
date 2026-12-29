@@ -442,7 +442,7 @@
           <h2 class="text-base sm:text-lg font-bold">🏢 Tạo tên Tòa nhà / Mansion / Apato</h2>
           <button onclick="copyColumn('bldg-tbody', 1)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả cột</button>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs text-gray-400 mb-1">Loại tòa nhà</label>
             <select id="bldg-type" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
@@ -450,6 +450,13 @@
               <option value="mansion">🏙️ Mansion / Tower</option>
               <option value="apato">🏠 Apato / Corpo / Maison</option>
               <option value="biru">🏢 Biru / Residence</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Số phòng</label>
+            <select id="bldg-room-mode" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="with">✅ Có số phòng (VD: サンハイツ 203)</option>
+              <option value="without">🚫 Không có số phòng (VD: サンハイツ)</option>
             </select>
           </div>
           <div>
@@ -874,19 +881,20 @@
     function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
     function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
     function pad2(n) { return String(n).padStart(2, '0'); }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove('opacity-0', 'pointer-events-none');
-      el.classList.add('opacity-100');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove('opacity-100');
-        el.classList.add('opacity-0', 'pointer-events-none');
-      }, 1800);
+    function makeBuilding(type = 'all', withRoom = true) {
+      const pools = {
+        mansion: { label: 'Mansion / Tower', names: ['グランドメゾン', 'パークタワー', 'スカイレジデンス', 'ロイヤルマンション', 'アーバンパレス'] },
+        apato: { label: 'Apato / Corpo', names: ['サンハイツ', 'コーポ', 'メゾン', 'ハイム', 'ヴィラ'] },
+        biru: { label: 'Biru / Residence', names: ['セントラルビル', 'ビジネスプラザ', 'レジデンス', 'サクラビル', 'グリーンコート'] }
+      };
+      const keys = Object.keys(pools);
+      const chosenKey = (type === 'all' || !pools[type]) ? rand(keys) : type;
+      const baseName = rand(pools[chosenKey].names);
+      if (!withRoom) {
+        return { name: baseName, label: pools[chosenKey].label };
+      }
+      const room = randInt(1, 9) * 100 + randInt(1, 15);
+      return { name: `${baseName} ${room}`, label: pools[chosenKey].label };
     }
 
     function updateTableBadges(tbodyId) {
@@ -1028,8 +1036,8 @@
 
     function switchTab(name) {
       ['addr', 'name', 'phone', 'mail', 'dob'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
-        document.getElementById('tab-btn-' + t).classList.toggle('active', t === name);
+        document.getElementById('tab-' + t)?.classList.toggle('hidden', t !== name);
+        document.getElementById('tab-btn-' + t)?.classList.toggle('active', t === name);
       });
     }
 
@@ -1612,11 +1620,12 @@
 
     function generateBuildings() {
       const type = document.getElementById('bldg-type').value;
+      const withRoom = (document.getElementById('bldg-room-mode')?.value || 'with') === 'with';
       const qty = Math.max(1, parseInt(document.getElementById('bldg-qty').value) || 30);
       const tbody = document.getElementById('bldg-tbody');
       let html = '';
       for (let i = 0; i < qty; i++) {
-        const b = makeBuilding(type);
+        const b = makeBuilding(type, withRoom);
         html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${b.name}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-semibold">${b.name}</td><td class="p-2.5 text-gray-400">${b.label}</td></tr>`;
       }
       tbody.innerHTML = html;
