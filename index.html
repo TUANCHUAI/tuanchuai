@@ -81,6 +81,9 @@
     body.light-mode .data-table td {
       border-color: #E2E8F0;
     }
+    body.light-mode .arcteryx-text {
+      color: #0F172A !important;
+    }
     .tab-btn {
       white-space: nowrap;
       transition: all 0.2s;
@@ -131,6 +134,13 @@
       box-shadow: 0 4px 14px rgba(227, 24, 55, 0.35);
       user-select: none;
     }
+    .arcteryx-text {
+      font-family: "Futura", "Helvetica Neue", "Inter", Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #FFFFFF;
+      user-select: none;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased pb-16">
@@ -141,8 +151,9 @@
   <div class="max-w-6xl mx-auto px-3 sm:px-5 pt-4 space-y-4">
     <header class="card-box bg-card border border-borderdark rounded-2xl p-4 shadow-xl relative overflow-hidden">
       <div class="relative z-10 text-center mb-3 space-y-2">
-        <div class="flex justify-center">
+        <div class="flex items-center justify-center gap-3.5">
           <span class="supreme-badge text-sm sm:text-base">Supreme</span>
+          <span class="arcteryx-text text-sm sm:text-lg tracking-[0.18em] drop-shadow">ARC'TERYX</span>
         </div>
         <h1 class="text-xl sm:text-3xl font-extrabold tracking-widest text-tiffany drop-shadow inline-flex items-center justify-center gap-2 sm:gap-3">
           <svg viewBox="0 0 30 20" class="w-7 h-5 sm:w-9 sm:h-6 rounded-[4px] shadow shrink-0" aria-label="VN">
@@ -179,15 +190,12 @@
               </filter>
             </defs>
 
-            <!-- Vòng tròn viền ngoài -->
             <path d="M 42 75 A 86 86 0 0 1 198 75" fill="none" stroke="url(#tcaCyan)" stroke-width="2.5" opacity="0.85" filter="url(#tcaGlow)" />
             <path d="M 48 158 A 86 86 0 0 0 192 158" fill="none" stroke="url(#tcaCyan)" stroke-width="2.5" opacity="0.85" filter="url(#tcaGlow)" />
 
-            <!-- Vòng quỹ đạo / Swoosh -->
             <path d="M 55 128 C 8 112, 16 62, 74 52" fill="none" stroke="url(#tcaCyan)" stroke-width="5" stroke-linecap="round" opacity="0.9" filter="url(#tcaGlow)" />
             <path d="M 185 82 C 232 68, 224 118, 166 130" fill="none" stroke="url(#tcaCyan)" stroke-width="5" stroke-linecap="round" opacity="0.9" filter="url(#tcaGlow)" />
 
-            <!-- Vương miện -->
             <g transform="translate(120, 48)" filter="url(#tcaGlow)">
               <path d="M -26 6 L -32 -14 L -12 -2 L 0 -22 L 12 -2 L 32 -14 L 26 6 Z" fill="url(#tcaCyan)" />
               <circle cx="-32" cy="-16" r="2.8" fill="#38F9FF" />
@@ -196,26 +204,22 @@
               <rect x="-24" y="8" width="48" height="3.5" rx="1.5" fill="url(#tcaCyan)" />
             </g>
 
-            <!-- Chữ TCA cách điệu -->
             <g transform="translate(120, 114)" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" text-anchor="middle">
               <text x="-48" y="0" font-size="56" fill="url(#tcaCyan)" filter="url(#tcaGlow)">T</text>
               <text x="-2" y="0" font-size="56" fill="url(#tcaSilver)">C</text>
               <text x="48" y="0" font-size="56" fill="url(#tcaSilver)">A</text>
-              <!-- Điểm nhấn xanh trong chữ A -->
               <polygon points="48,-18 39,0 57,0" fill="url(#tcaCyan)" />
             </g>
 
-            <!-- Chữ TUẤN CHỨ Ai -->
             <text x="120" y="148" font-family="Inter, Arial, sans-serif" font-weight="800" font-style="italic" font-size="22" letter-spacing="1.5" fill="url(#tcaSilver)" text-anchor="middle">TUẤN CHỨ Ai</text>
 
-            <!-- Gạch ngang & ngôi sao 4 cánh phía dưới -->
             <line x1="48" y1="165" x2="104" y2="165" stroke="url(#tcaCyan)" stroke-width="2" opacity="0.85" />
             <line x1="136" y1="165" x2="192" y2="165" stroke="url(#tcaCyan)" stroke-width="2" opacity="0.85" />
             <path d="M 120 155 L 123 162 L 130 165 L 123 168 L 120 175 L 117 168 L 110 165 L 117 162 Z" fill="#38F9FF" filter="url(#tcaGlow)" />
           </svg>
         </div>
 
-        <table class="excel-table rounded-xl overflow-hidden text-xs sm:text-sm font-mono w-full sm:w-auto max-w-md border border-tiffany/50 shadow-lg shadow-tiffany/15">
+        <table onclick="fetchRates(true)" title="Bấm để cập nhật tỷ giá mới nhất" class="excel-table rounded-xl overflow-hidden text-xs sm:text-sm font-mono w-full sm:w-auto max-w-md border border-tiffany/50 shadow-lg shadow-tiffany/15 cursor-pointer hover:border-tiffany transition">
           <tbody>
             <tr>
               <td class="bg-black/25">
@@ -900,7 +904,6 @@
         const b = document.getElementById('mail-count-badge');
         if (b) b.textContent = count;
       }
-      // Đánh lại STT
       Array.from(tbody.children).forEach((tr, idx) => {
         if (tr.children[0]) tr.children[0].textContent = idx + 1;
       });
@@ -916,11 +919,11 @@
         if (rowEl && rowEl.parentNode) {
           const tbodyId = rowEl.parentNode.id;
           rowEl.remove();
-          if (tbodyId) updateTableBadges(tbodyId);
+          updateTableBadges(tbodyId);
         }
         clearUsedHistory(true);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
+      if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => {
           showToast(msg);
           doRemove();
@@ -1005,9 +1008,9 @@
       document.getElementById('clock-jst').textContent = fmt('Asia/Tokyo');
     }
 
-    async function fetchRates() {
+    async function fetchRates(manual = false) {
       try {
-        const res = await fetch('https://open.er-api.com/v6/latest/USD');
+        const res = await fetch(`https://open.er-api.com/v6/latest/USD?t=${Date.now()}`);
         const data = await res.json();
         if (data && data.rates) {
           const usdVnd = data.rates.VND;
@@ -1016,8 +1019,11 @@
           document.getElementById('rate-usd-vnd').textContent = Math.round(usdVnd).toLocaleString('en-US');
           document.getElementById('rate-jpy-vnd').textContent = Math.round(jpyVnd).toLocaleString('en-US');
           document.getElementById('rate-usd-jpy').textContent = usdJpy.toFixed(1);
+          if (manual) showToast('💱 Đã cập nhật tỷ giá mới nhất!');
         }
-      } catch (e) {}
+      } catch (e) {
+        if (manual) showToast('Không thể cập nhật tỷ giá lúc này!');
+      }
     }
 
     function switchTab(name) {
@@ -1086,7 +1092,6 @@
       nameHist: loadHistSet(HIST_KEYS.name)
     };
 
-    // --- DỮ LIỆU NỀN & HÀM HỖ TRỢ ---
     const ALL_PREFS = [
       ['060-0001', '北海道', '札幌市中央区北一条西'],
       ['030-0801', '青森県', '青森市新町'],
@@ -1313,11 +1318,9 @@
     let autoRound = 0;
 
     const ZIP_BASES = [
-      // Hokkaido & Tohoku
       '06000','06408','06200','06500','00100','04000','07000','08500',
       '03008','03100','03680','02000','02008','98000','98308','98109',
       '01000','01008','99000','99008','96080','96380','97080',
-      // Kanto
       '31000','30500','30000','31200','32008','32109','37100','37008',
       '33008','33600','35011','33200','34308','34000','26000','26100',
       '27300','27100','27200','27700','10000','10100','10200','10300',
@@ -1332,21 +1335,17 @@
       '18800','19000','19100','19200','19308','19400','19500','19600',
       '22000','22100','22200','23100','21000','21100','21200','21300',
       '25100','25202','24300','23800',
-      // Chubu
       '95000','95180','94000','93000','92008','92009','91000','40000',
       '38008','39008','50088','50081','42008','42280','43009','41008',
       '46000','45000','45100','46100','46400','44008','44400','47100',
-      // Kansai
       '51400','51000','52000','52500','60082','60480','60280','60682',
       '61200','53000','53100','53200','53300','53400','53500','53600',
       '54000','54100','54200','54300','54560','54600','55000','55300',
       '55600','56000','56400','57000','57700','59000','65000','65100',
       '65200','65300','65400','65500','66008','66208','67009','63082',
       '63100','64083',
-      // Chugoku & Shikoku
       '68008','69000','70000','71000','73000','73200','73300','72000',
       '75000','75300','77008','76000','79000','78000',
-      // Kyushu & Okinawa
       '81000','81200','81400','81500','81600','80200','80308','83000',
       '84008','85000','85280','86008','86209','87000','88008','89000',
       '89208','90000','90121','90400'
@@ -1971,6 +1970,7 @@
       updateClocks();
       setInterval(updateClocks, 1000);
       fetchRates();
+      setInterval(() => fetchRates(false), 5 * 60 * 1000);
       loadCachedJpPool();
       initPrefSelect();
       loadGithubYubinDb(true);
