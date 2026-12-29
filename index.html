@@ -231,10 +231,10 @@
                   VN <span id="clock-vn" class="font-bold">--:--:--</span>
                 </span>
               </td>
-              <td class="bg-black/25 text-amber-400 font-semibold">$1≈<span id="rate-usd-vnd">25,920</span> VND</td>
+              <td class="bg-black/25 text-amber-400 font-semibold">$1≈<span id="rate-usd-vnd">25,974</span> VND</td>
             </tr>
             <tr>
-              <td class="bg-black/15">
+              <td class="bg-black/25">
                 <span class="inline-flex items-center gap-1.5">
                   <svg viewBox="0 0 30 20" class="w-5 h-3.5 rounded-[2px] shrink-0 border border-white/20" aria-label="JP">
                     <rect width="30" height="20" fill="#FFFFFF" />
@@ -243,14 +243,60 @@
                   JST <span id="clock-jst" class="font-bold">--:--:--</span>
                 </span>
               </td>
-              <td class="bg-black/15 text-amber-400 font-semibold">¥1≈<span id="rate-jpy-vnd">160</span> VND</td>
+              <td class="bg-black/25 text-amber-400 font-semibold">¥1≈<span id="rate-jpy-vnd">160</span> VND</td>
             </tr>
             <tr>
-              <td class="bg-black/25 text-center text-gray-500">—</td>
+              <td class="bg-black/25">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg viewBox="0 0 30 20" class="w-5 h-3.5 rounded-[2px] shrink-0 border border-white/20" aria-label="KR">
+                    <rect width="30" height="20" fill="#FFFFFF" />
+                    <path d="M15,5 A5,5 0 0,1 15,15 A2.5,2.5 0 0,1 15,10 A2.5,2.5 0 0,0 15,5 Z" fill="#CD2E3A" />
+                    <path d="M15,15 A5,5 0 0,1 15,5 A2.5,2.5 0 0,1 15,10 A2.5,2.5 0 0,0 15,15 Z" fill="#0047A0" />
+                    <g fill="#000000">
+                      <rect x="4" y="3.2" width="4.2" height="0.9" transform="rotate(-33 6.1 3.65)" />
+                      <rect x="4.5" y="4.8" width="4.2" height="0.9" transform="rotate(-33 6.6 5.25)" />
+                      <rect x="21.8" y="3.2" width="4.2" height="0.9" transform="rotate(33 23.9 3.65)" />
+                      <rect x="21.3" y="4.8" width="4.2" height="0.9" transform="rotate(33 23.4 5.25)" />
+                      <rect x="4.5" y="14.3" width="4.2" height="0.9" transform="rotate(33 6.6 14.75)" />
+                      <rect x="4" y="15.9" width="4.2" height="0.9" transform="rotate(33 6.1 16.35)" />
+                      <rect x="21.3" y="14.3" width="4.2" height="0.9" transform="rotate(-33 23.4 14.75)" />
+                      <rect x="21.8" y="15.9" width="4.2" height="0.9" transform="rotate(-33 23.9 16.35)" />
+                    </g>
+                  </svg>
+                  KST <span id="clock-kst" class="font-bold">--:--:--</span>
+                </span>
+              </td>
               <td class="bg-black/25 text-amber-400 font-semibold">$1≈<span id="rate-usd-jpy">161.9</span> JPY</td>
+            </tr>
+            <tr>
+              <td class="bg-black/25 text-tiffany font-semibold text-[11px] sm:text-xs">
+                🇪🇺 EUR → JPY
+              </td>
+              <td class="bg-black/25 text-amber-400 font-semibold">€1≈<span id="rate-eur-jpy">170</span> JPY</td>
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- Quy đổi tiền nhanh -->
+      <div class="relative z-10 flex flex-wrap items-center justify-center gap-2 mt-3 bg-black/25 border border-tiffany/30 rounded-xl px-3 py-2 max-w-xl mx-auto">
+        <span class="text-xs font-semibold text-tiffany">💱 Quy đổi:</span>
+        <input id="conv-amount" type="number" step="any" value="50" oninput="calcCurrency()" class="input-box w-20 sm:w-24 rounded-lg bg-black/40 border border-borderdark px-2 py-1 text-xs sm:text-sm font-mono text-center" />
+        <select id="conv-from" onchange="calcCurrency()" class="input-box rounded-lg bg-black/40 border border-borderdark px-2 py-1 text-xs sm:text-sm font-semibold">
+          <option value="EUR">€ EUR</option>
+          <option value="USD" selected>$ USD</option>
+          <option value="JPY">¥ JPY</option>
+          <option value="VND">₫ VND</option>
+        </select>
+        <button onclick="swapCurrency()" title="Đảo chiều tiền tệ" class="px-2 py-1 rounded-lg bg-tiffany/20 hover:bg-tiffany/35 border border-tiffany/40 text-tiffany text-xs font-bold transition">⇄</button>
+        <select id="conv-to" onchange="calcCurrency()" class="input-box rounded-lg bg-black/40 border border-borderdark px-2 py-1 text-xs sm:text-sm font-semibold">
+          <option value="JPY" selected>¥ JPY</option>
+          <option value="VND">₫ VND</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+        </select>
+        <span class="text-xs text-gray-400">≈</span>
+        <span id="conv-result" class="text-xs sm:text-sm font-bold text-amber-400 font-mono">¥8,095</span>
       </div>
 
       <div class="relative z-10 flex justify-end mt-3">
@@ -284,13 +330,13 @@
             <h2 class="text-base sm:text-lg font-bold">🏠 Địa chỉ Nhật (47/47 tỉnh)</h2>
             <span id="addr-count-badge" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
           </div>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button onclick="copyTable('addr-tbody')" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">📋 Copy cả bảng</button>
             <button onclick="exportAddrCSV()" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">⬇️ CSV</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div>
             <label class="block text-xs text-gray-400 mb-1">Chế độ hiển thị</label>
             <select id="addr-mode" onchange="toggleFullInputs()" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
@@ -310,12 +356,39 @@
             <select id="addr-pref" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm"></select>
           </div>
           <div>
+            <label class="block text-xs text-gray-400 mb-1">Số phòng (Tòa nhà)</label>
+            <select id="addr-room" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="yes">✅ Có số phòng</option>
+              <option value="no">🚫 Không có số phòng</option>
+            </select>
+          </div>
+          <div>
             <label class="block text-xs text-gray-400 mb-1">Số lượng (Full)</label>
             <input id="addr-qty" type="number" min="1" value="20" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
           </div>
         </div>
 
-        <div id="full-extra-inputs" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div id="full-extra-inputs" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Kiểu tên</label>
+            <select id="full-name-mix" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="jp">🇯🇵 Chỉ tên Nhật</option>
+              <option value="us">🇺🇸 Chỉ tên Mỹ (US)</option>
+              <option value="kata2">🔤 2 chữ random</option>
+              <option value="kata3">🔤 3 chữ random</option>
+              <option value="jp_vn">🇯🇵+🇻🇳 Họ Nhật + Tên Việt (IN HOA)</option>
+              <option value="vn_jp">🇻🇳+🇯🇵 Họ Việt (IN HOA) + Tên Nhật</option>
+              <option value="mix">🎲 Random Nhật & Việt</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Giới tính</label>
+            <select id="full-name-gender" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="all">🎲 Ngẫu nhiên</option>
+              <option value="male">👨 Nam</option>
+              <option value="female">👩 Nữ</option>
+            </select>
+          </div>
           <div>
             <label class="block text-xs text-gray-400 mb-1">Họ cố định (tùy chọn)</label>
             <input id="full-last" type="text" placeholder="VD: 佐藤" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
@@ -326,11 +399,15 @@
           </div>
           <div>
             <label class="block text-xs text-gray-400 mb-1">Mã Yubin cố định (tùy chọn)</label>
-            <input id="full-yubin" type="text" placeholder="VD: 120-0034" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+            <input id="full-yubin" type="text" placeholder="VD: 120-0014" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs text-gray-400 mb-1">Banchi / Tòa nhà cố định</label>
-            <input id="full-banchi" type="text" placeholder="VD: 2-1-10" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+            <label class="block text-xs text-gray-400 mb-1">Banchi cố định (tùy chọn)</label>
+            <input id="full-banchi" type="text" placeholder="VD: 1-2-4" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Tên tòa nhà cố định (tùy chọn)</label>
+            <input id="full-bldg" type="text" placeholder="VD: ベルシャンテ206" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
           </div>
         </div>
 
@@ -454,9 +531,9 @@
           </div>
           <div>
             <label class="block text-xs text-gray-400 mb-1">Số phòng</label>
-            <select id="bldg-room-mode" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
-              <option value="with">✅ Có số phòng (VD: サンハイツ 203)</option>
-              <option value="without">🚫 Không có số phòng (VD: サンハイツ)</option>
+            <select id="bldg-room" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="yes">✅ Có số phòng (VD: サンハイツ 203)</option>
+              <option value="no">🚫 Không có số phòng (VD: サンハイツ)</option>
             </select>
           </div>
           <div>
@@ -881,20 +958,19 @@
     function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
     function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
     function pad2(n) { return String(n).padStart(2, '0'); }
-    function makeBuilding(type = 'all', withRoom = true) {
-      const pools = {
-        mansion: { label: 'Mansion / Tower', names: ['グランドメゾン', 'パークタワー', 'スカイレジデンス', 'ロイヤルマンション', 'アーバンパレス'] },
-        apato: { label: 'Apato / Corpo', names: ['サンハイツ', 'コーポ', 'メゾン', 'ハイム', 'ヴィラ'] },
-        biru: { label: 'Biru / Residence', names: ['セントラルビル', 'ビジネスプラザ', 'レジデンス', 'サクラビル', 'グリーンコート'] }
-      };
-      const keys = Object.keys(pools);
-      const chosenKey = (type === 'all' || !pools[type]) ? rand(keys) : type;
-      const baseName = rand(pools[chosenKey].names);
-      if (!withRoom) {
-        return { name: baseName, label: pools[chosenKey].label };
-      }
-      const room = randInt(1, 9) * 100 + randInt(1, 15);
-      return { name: `${baseName} ${room}`, label: pools[chosenKey].label };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 1800);
     }
 
     function updateTableBadges(tbodyId) {
@@ -1014,6 +1090,38 @@
       const fmt = (tz) => now.toLocaleTimeString('en-GB', { timeZone: tz, hour12: false });
       document.getElementById('clock-vn').textContent = fmt('Asia/Ho_Chi_Minh');
       document.getElementById('clock-jst').textContent = fmt('Asia/Tokyo');
+      const kstEl = document.getElementById('clock-kst');
+      if (kstEl) kstEl.textContent = fmt('Asia/Seoul');
+    }
+
+    let liveRates = { USD: 1, VND: 25974, JPY: 161.9, EUR: 0.95 };
+
+    function swapCurrency() {
+      const fromEl = document.getElementById('conv-from');
+      const toEl = document.getElementById('conv-to');
+      if (!fromEl || !toEl) return;
+      const tmp = fromEl.value;
+      fromEl.value = toEl.value;
+      toEl.value = tmp;
+      calcCurrency();
+    }
+
+    function calcCurrency() {
+      const amount = parseFloat(document.getElementById('conv-amount')?.value) || 0;
+      const from = document.getElementById('conv-from')?.value || 'EUR';
+      const to = document.getElementById('conv-to')?.value || 'JPY';
+      const outEl = document.getElementById('conv-result');
+      if (!outEl) return;
+      const inUsd = amount / (liveRates[from] || 1);
+      const val = inUsd * (liveRates[to] || 1);
+      const fmtVal = (code, num) => {
+        if (code === 'JPY') return `¥${Math.round(num).toLocaleString('en-US')}`;
+        if (code === 'VND') return `${Math.round(num).toLocaleString('en-US')} VND`;
+        if (code === 'USD') return `$${num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        if (code === 'EUR') return `€${num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        return `${num.toFixed(2)} ${code}`;
+      };
+      outEl.textContent = fmtVal(to, val);
     }
 
     async function fetchRates(manual = false) {
@@ -1023,10 +1131,16 @@
         if (data && data.rates) {
           const usdVnd = data.rates.VND;
           const usdJpy = data.rates.JPY;
+          const usdEur = data.rates.EUR;
+          liveRates = { USD: 1, VND: usdVnd, JPY: usdJpy, EUR: usdEur };
           const jpyVnd = usdVnd / usdJpy;
+          const eurJpy = usdJpy / usdEur;
           document.getElementById('rate-usd-vnd').textContent = Math.round(usdVnd).toLocaleString('en-US');
           document.getElementById('rate-jpy-vnd').textContent = Math.round(jpyVnd).toLocaleString('en-US');
           document.getElementById('rate-usd-jpy').textContent = usdJpy.toFixed(1);
+          const eurEl = document.getElementById('rate-eur-jpy');
+          if (eurEl) eurEl.textContent = eurJpy.toFixed(1);
+          calcCurrency();
           if (manual) showToast('💱 Đã cập nhật tỷ giá mới nhất!');
         }
       } catch (e) {
@@ -1246,15 +1360,11 @@
       return s;
     }
 
-    function randKata2() {
-      return randKata(2);
-    }
-
     function makeBanchi() {
       return `${randInt(1, 5)}-${randInt(1, 30)}-${randInt(1, 25)}`;
     }
 
-    function makeBuilding(type = 'all') {
+    function makeBuilding(type = 'all', withRoom = true) {
       const pools = {
         mansion: { label: 'Mansion / Tower', names: ['グランドメゾン', 'パークタワー', 'スカイレジデンス', 'ロイヤルマンション', 'アーバンパレス'] },
         apato: { label: 'Apato / Corpo', names: ['サンハイツ', 'コーポ', 'メゾン', 'ハイム', 'ヴィラ'] },
@@ -1262,8 +1372,12 @@
       };
       const keys = Object.keys(pools);
       const chosenKey = (type === 'all' || !pools[type]) ? rand(keys) : type;
+      const baseName = rand(pools[chosenKey].names);
+      if (!withRoom) {
+        return { name: baseName, label: pools[chosenKey].label };
+      }
       const room = randInt(1, 9) * 100 + randInt(1, 15);
-      return { name: `${rand(pools[chosenKey].names)} ${room}`, label: pools[chosenKey].label };
+      return { name: `${baseName} ${room}`, label: pools[chosenKey].label };
     }
 
     function loadCachedJpPool() {
@@ -1482,15 +1596,47 @@
       cityEl.value = (prev === 'all' || cities.includes(prev)) ? prev : 'all';
     }
 
-    function generateAddresses() {
+    function hiraToKata(str) {
+      return str.replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+    }
+    function kataToHira(str) {
+      return str.replace(/[\u30A1-\u30F6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+    }
+
+    async function generateAddresses() {
       const mode = document.getElementById('addr-mode').value;
       const type = document.getElementById('addr-type').value;
       const pref = document.getElementById('addr-pref').value || 'all';
+      const withRoom = (document.getElementById('addr-room')?.value || 'yes') === 'yes';
       const qty = Math.max(1, parseInt(document.getElementById('addr-qty').value) || 20);
       const fixedLast = (document.getElementById('full-last')?.value || '').trim();
       const fixedFirst = (document.getElementById('full-first')?.value || '').trim();
       const fixedYubin = (document.getElementById('full-yubin')?.value || '').trim();
       const fixedBanchi = (document.getElementById('full-banchi')?.value || '').trim();
+      const fixedBldg = (document.getElementById('full-bldg')?.value || '').trim();
+      const fullMix = document.getElementById('full-name-mix')?.value || 'jp';
+      const fullGender = document.getElementById('full-name-gender')?.value || 'all';
+      const note = document.getElementById('addr-info-note');
+
+      let fixedItem = null;
+      if (mode === 'full' && fixedYubin) {
+        const cleanZip = fixedYubin.replace(/\D/g, '');
+        if (cleanZip.length === 7) {
+          const fmtZip = `${cleanZip.slice(0, 3)}-${cleanZip.slice(3)}`;
+          fixedItem = ALL_PREFS.find(x => x[0] === fmtZip) || REAL_ADDRESSES.find(x => x[0] === fmtZip);
+          if (!fixedItem) {
+            if (note) note.textContent = `⏳ Đang tra cứu địa chỉ chuẩn cho mã Yubin ${fmtZip}...`;
+            const data = await queryZipCode(cleanZip);
+            if (data && data.results && data.results[0]) {
+              const r = data.results[0];
+              fixedItem = [fmtZip, r.address1, r.address2 + r.address3];
+              ALL_PREFS.push(fixedItem);
+              saveCachedJpPool([fixedItem]);
+              initPrefSelect();
+            }
+          }
+        }
+      }
 
       let pool = type === 'real' ? REAL_ADDRESSES : ALL_PREFS;
       if (pref !== 'all') {
@@ -1499,18 +1645,71 @@
       }
 
       const rows = [];
+      const jpFirstPool = fullGender === 'male' ? FIRST_NAMES_MALE : (fullGender === 'female' ? FIRST_NAMES_FEMALE : FIRST_NAMES);
+      const vnFirstPool = fullGender === 'male' ? VN_FIRST_MALE : (fullGender === 'female' ? VN_FIRST_FEMALE : VN_FIRST_ALL);
+      const usFirstPool = fullGender === 'male' ? US_FIRST_MALE : (fullGender === 'female' ? US_FIRST_FEMALE : US_FIRST_ALL);
+
       for (let i = 0; i < qty; i++) {
-        const item = rand(pool);
-        const yubin = (mode === 'full' && fixedYubin) ? fixedYubin : item[0];
+        const item = fixedItem || rand(pool);
+        const yubin = fixedItem ? fixedItem[0] : ((mode === 'full' && fixedYubin) ? fixedYubin : item[0]);
         const prefName = item[1];
         const city = item[2];
-        const banchi = (mode === 'full' && fixedBanchi) ? fixedBanchi : (type === 'real' ? item[3] : makeBanchi());
-        const bldg = type === 'real' ? item[4] : makeBuilding().name;
+        const banchi = (mode === 'full' && fixedBanchi) ? fixedBanchi : (type === 'real' && item[3] ? item[3] : makeBanchi());
+        let bldg = (mode === 'full' && fixedBldg) ? fixedBldg : (type === 'real' && item[4] ? item[4] : makeBuilding('all', withRoom).name);
+        if (!(mode === 'full' && fixedBldg) && type === 'real' && !withRoom) {
+          bldg = bldg.replace(/\s+\d+$/, '');
+        }
 
         if (mode === 'full') {
-          const l = fixedLast ? [fixedLast, ''] : rand(LAST_NAMES);
-          const f = fixedFirst ? [fixedFirst, ''] : rand(FIRST_NAMES);
-          rows.push({ last: l[0], first: f[0], lastH: l[1], firstH: f[1], yubin, pref: prefName, city, banchi, bldg });
+          let nameMode = fullMix;
+          if (fullMix === 'mix') nameMode = rand(['jp', 'jp_vn', 'vn_jp']);
+
+          let last = '', lastK = '', lastH = '';
+          let first = '', firstK = '', firstH = '';
+
+          if (fixedLast) {
+            last = fixedLast;
+            lastK = hiraToKata(fixedLast);
+            lastH = kataToHira(fixedLast);
+          } else if (nameMode === 'us') {
+            const ul = rand(US_LAST_NAMES);
+            last = ul[0]; lastK = ul[1]; lastH = kataToHira(ul[1]);
+          } else if (nameMode === 'kata2') {
+            const k = randKata(2);
+            last = k; lastK = k; lastH = kataToHira(k);
+          } else if (nameMode === 'kata3') {
+            const k = randKata(3);
+            last = k; lastK = k; lastH = kataToHira(k);
+          } else if (nameMode === 'vn_jp') {
+            const vl = rand(VN_LAST_NAMES);
+            last = vl[0]; lastK = vl[1]; lastH = kataToHira(vl[1]);
+          } else {
+            const jl = rand(LAST_NAMES);
+            last = jl[0]; lastH = jl[1]; lastK = hiraToKata(jl[1]);
+          }
+
+          if (fixedFirst) {
+            first = fixedFirst;
+            firstK = hiraToKata(fixedFirst);
+            firstH = kataToHira(fixedFirst);
+          } else if (nameMode === 'us') {
+            const uf = rand(usFirstPool);
+            first = uf[0]; firstK = uf[1]; firstH = kataToHira(uf[1]);
+          } else if (nameMode === 'kata2') {
+            const k = randKata(2);
+            first = k; firstK = k; firstH = kataToHira(k);
+          } else if (nameMode === 'kata3') {
+            const k = randKata(3);
+            first = k; firstK = k; firstH = kataToHira(k);
+          } else if (nameMode === 'jp_vn') {
+            const vf = rand(vnFirstPool);
+            first = vf[0]; firstK = vf[1]; firstH = kataToHira(vf[1]);
+          } else {
+            const jf = rand(jpFirstPool);
+            first = jf[0]; firstH = jf[1]; firstK = hiraToKata(jf[1]);
+          }
+
+          rows.push({ last, first, lastK, firstK, lastH, firstH, yubin, pref: prefName, city, banchi, bldg });
         } else {
           rows.push({ yubin, pref: prefName, city, banchi, bldg });
         }
@@ -1525,13 +1724,17 @@
           '<th class="p-2.5 w-12">STT</th>' +
           '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ <button onclick="copyColumn(\'addr-tbody\', 1)" title="Copy cột Họ" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
           '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN <button onclick="copyColumn(\'addr-tbody\', 2)" title="Copy cột Tên" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">MÃ YUBIN <button onclick="copyColumn(\'addr-tbody\', 3)" title="Copy cột Mã Yubin" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TỈNH <button onclick="copyColumn(\'addr-tbody\', 4)" title="Copy cột Tỉnh" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">QUẬN / TP <button onclick="copyColumn(\'addr-tbody\', 5)" title="Copy cột Quận/TP" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">BANCHI <button onclick="copyColumn(\'addr-tbody\', 6)" title="Copy cột Banchi" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÒA NHÀ & PHÒNG <button onclick="copyColumn(\'addr-tbody\', 7)" title="Copy cột Tòa nhà" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ KATA <button onclick="copyColumn(\'addr-tbody\', 3)" title="Copy cột Họ Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN KATA <button onclick="copyColumn(\'addr-tbody\', 4)" title="Copy cột Tên Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ HIRA <button onclick="copyColumn(\'addr-tbody\', 5)" title="Copy cột Họ Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN HIRA <button onclick="copyColumn(\'addr-tbody\', 6)" title="Copy cột Tên Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">MÃ YUBIN <button onclick="copyColumn(\'addr-tbody\', 7)" title="Copy cột Mã Yubin" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TỈNH <button onclick="copyColumn(\'addr-tbody\', 8)" title="Copy cột Tỉnh" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">QUẬN / TP <button onclick="copyColumn(\'addr-tbody\', 9)" title="Copy cột Quận/TP" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">BANCHI <button onclick="copyColumn(\'addr-tbody\', 10)" title="Copy cột Banchi" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÒA NHÀ & PHÒNG <button onclick="copyColumn(\'addr-tbody\', 11)" title="Copy cột Tòa nhà" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
           '</tr>';
-        tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.last} ${r.first} ${r.yubin} ${r.pref}${r.city}${r.banchi} ${r.bldg}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${r.last}</td><td class="p-2.5 font-semibold">${r.first}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r.yubin}</td><td class="p-2.5">${r.pref}</td><td class="p-2.5">${r.city}</td><td class="p-2.5 font-mono">${r.banchi}</td><td class="p-2.5 text-gray-300">${r.bldg}</td></tr>`).join('');
+        tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.last} ${r.first} ${r.yubin} ${r.pref}${r.city}${r.banchi} ${r.bldg}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${r.last}</td><td class="p-2.5 font-semibold">${r.first}</td><td class="p-2.5 text-amber-300">${r.lastK}</td><td class="p-2.5 text-amber-300">${r.firstK}</td><td class="p-2.5 text-tiffany">${r.lastH}</td><td class="p-2.5 text-tiffany">${r.firstH}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r.yubin}</td><td class="p-2.5">${r.pref}</td><td class="p-2.5">${r.city}</td><td class="p-2.5 font-mono">${r.banchi}</td><td class="p-2.5 text-gray-300">${r.bldg}</td></tr>`).join('');
       } else {
         thead.innerHTML = '<tr>' +
           '<th class="p-2.5 w-12">STT</th>' +
@@ -1543,11 +1746,14 @@
           '</tr>';
         tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.yubin} ${r.pref}${r.city}${r.banchi} ${r.bldg}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r.yubin}</td><td class="p-2.5">${r.pref}</td><td class="p-2.5">${r.city}</td><td class="p-2.5 font-mono">${r.banchi}</td><td class="p-2.5 text-gray-300">${r.bldg}</td></tr>`).join('');
       }
-      const note = document.getElementById('addr-info-note');
       if (note) {
-        note.textContent = type === 'real'
-          ? `✅ Đang hiển thị Địa chỉ Thật (${REAL_ADDRESSES.length} mẫu thực tế có Mansion/Apato thật).`
-          : `🎲 Đang dùng kho ${ALL_PREFS.length} mã Yubin thật (Banchi & Tòa nhà random).`;
+        if (fixedItem) {
+          note.textContent = `✅ Đã khớp đúng mã Yubin ${fixedItem[0]} → ${fixedItem[1]} ${fixedItem[2]}.`;
+        } else {
+          note.textContent = type === 'real'
+            ? `✅ Đang hiển thị Địa chỉ Thật (${REAL_ADDRESSES.length} mẫu thực tế có Mansion/Apato thật).`
+            : `🎲 Đang dùng kho ${ALL_PREFS.length} mã Yubin thật (Banchi & Tòa nhà random).`;
+        }
       }
     }
 
@@ -1620,7 +1826,7 @@
 
     function generateBuildings() {
       const type = document.getElementById('bldg-type').value;
-      const withRoom = (document.getElementById('bldg-room-mode')?.value || 'with') === 'with';
+      const withRoom = (document.getElementById('bldg-room')?.value || 'yes') === 'yes';
       const qty = Math.max(1, parseInt(document.getElementById('bldg-qty').value) || 30);
       const tbody = document.getElementById('bldg-tbody');
       let html = '';
@@ -1629,13 +1835,6 @@
         html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${b.name}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-tiffany font-semibold">${b.name}</td><td class="p-2.5 text-gray-400">${b.label}</td></tr>`;
       }
       tbody.innerHTML = html;
-    }
-
-    function hiraToKata(str) {
-      return str.replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
-    }
-    function kataToHira(str) {
-      return str.replace(/[\u30A1-\u30F6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
     }
 
     function generateNames() {
