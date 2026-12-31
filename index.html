@@ -374,8 +374,12 @@
             <select id="full-name-mix" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
               <option value="jp">🇯🇵 Chỉ tên Nhật</option>
               <option value="us">🇺🇸 Chỉ tên Mỹ (US)</option>
+              <option value="half_jp">🇯🇵+🇺🇸 Lai Tây (Họ Nhật + Tên Tây)</option>
+              <option value="kr">🇰🇷 Tên Hàn Quốc (K-Style)</option>
+              <option value="jp_var">🧩 Nhật biến thể (chống trùng)</option>
               <option value="kata2">🔤 2 chữ random</option>
               <option value="kata3">🔤 3 chữ random</option>
+              <option value="kata4">🔤 4 chữ random</option>
               <option value="jp_vn">🇯🇵+🇻🇳 Họ Nhật + Tên Việt (IN HOA)</option>
               <option value="vn_jp">🇻🇳+🇯🇵 Họ Việt (IN HOA) + Tên Nhật</option>
               <option value="mix">🎲 Random Nhật & Việt</option>
@@ -572,8 +576,12 @@
           <select id="name-mix" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
             <option value="jp">🇯🇵 Chỉ tên Nhật</option>
             <option value="us">🇺🇸 Chỉ tên Mỹ (US)</option>
+            <option value="half_jp">🇯🇵+🇺🇸 Lai Tây (Họ Nhật + Tên Tây)</option>
+            <option value="kr">🇰🇷 Tên Hàn Quốc (K-Style)</option>
+            <option value="jp_var">🧩 Nhật biến thể (chống trùng)</option>
             <option value="kata2">🔤 2 chữ random</option>
             <option value="kata3">🔤 3 chữ random</option>
+            <option value="kata4">🔤 4 chữ random</option>
             <option value="jp_vn">🇯🇵+🇻🇳 Họ Nhật + Tên Việt (IN HOA)</option>
             <option value="vn_jp">🇻🇳+🇯🇵 Họ Việt (IN HOA) + Tên Nhật</option>
             <option value="mix">🎲 Random Nhật & Việt</option>
@@ -1347,6 +1355,24 @@
 
     const US_FIRST_ALL = US_FIRST_MALE.concat(US_FIRST_FEMALE);
 
+    const KR_LAST_NAMES = [
+      ['KIM', 'キム'], ['PARK', 'パク'], ['LEE', 'イ'], ['CHOI', 'チェ'],
+      ['JUNG', 'チョン'], ['KANG', 'カン'], ['CHO', 'チョ'], ['YOON', 'ユン'],
+      ['JANG', 'チャン'], ['LIM', 'イム'], ['HAN', 'ハン'], ['SHIN', 'シン']
+    ];
+
+    const KR_FIRST_MALE = [
+      ['JIHOON', 'ジフン'], ['MINJUN', 'ミンジュン'], ['SEOJUN', 'ソジュン'], ['DOYUN', 'ドユン'],
+      ['HYUNWOO', 'ヒョヌ'], ['TAEHYUNG', 'テヒョン'], ['JUNGKOOK', 'ジョングク'], ['SUNGHO', 'ソンホ']
+    ];
+
+    const KR_FIRST_FEMALE = [
+      ['MINJI', 'ミンジ'], ['SOYEON', 'ソヨン'], ['JISOO', 'ジス'], ['YUNA', 'ユナ'],
+      ['HAYOON', 'ハユン'], ['SUJIN', 'スジン'], ['EUNJI', 'ウンジ'], ['MINA', 'ミナ']
+    ];
+
+    const KR_FIRST_ALL = KR_FIRST_MALE.concat(KR_FIRST_FEMALE);
+
     const ROMAJI_LAST = ['sato','suzuki','takahashi','tanaka','ito','watanabe','yamamoto','nakamura','kobayashi','kato','yoshida','yamada','sasaki','yamaguchi','matsumoto','inoue'];
     const ROMAJI_FIRST = ['shota','hiroto','kenta','riku','yuto','makoto','haruto','ren','yuina','sakura','aoi','rin','hina','misaki','manami','yui'];
 
@@ -1648,6 +1674,7 @@
       const jpFirstPool = fullGender === 'male' ? FIRST_NAMES_MALE : (fullGender === 'female' ? FIRST_NAMES_FEMALE : FIRST_NAMES);
       const vnFirstPool = fullGender === 'male' ? VN_FIRST_MALE : (fullGender === 'female' ? VN_FIRST_FEMALE : VN_FIRST_ALL);
       const usFirstPool = fullGender === 'male' ? US_FIRST_MALE : (fullGender === 'female' ? US_FIRST_FEMALE : US_FIRST_ALL);
+      const krFirstPool = fullGender === 'male' ? KR_FIRST_MALE : (fullGender === 'female' ? KR_FIRST_FEMALE : KR_FIRST_ALL);
 
       for (let i = 0; i < qty; i++) {
         const item = fixedItem || rand(pool);
@@ -1674,11 +1701,17 @@
           } else if (nameMode === 'us') {
             const ul = rand(US_LAST_NAMES);
             last = ul[0]; lastK = ul[1]; lastH = kataToHira(ul[1]);
+          } else if (nameMode === 'kr') {
+            const kl = rand(KR_LAST_NAMES);
+            last = kl[0]; lastK = kl[1]; lastH = kataToHira(kl[1]);
           } else if (nameMode === 'kata2') {
             const k = randKata(2);
             last = k; lastK = k; lastH = kataToHira(k);
           } else if (nameMode === 'kata3') {
             const k = randKata(3);
+            last = k; lastK = k; lastH = kataToHira(k);
+          } else if (nameMode === 'kata4') {
+            const k = randKata(4);
             last = k; lastK = k; lastH = kataToHira(k);
           } else if (nameMode === 'vn_jp') {
             const vl = rand(VN_LAST_NAMES);
@@ -1692,14 +1725,24 @@
             first = fixedFirst;
             firstK = hiraToKata(fixedFirst);
             firstH = kataToHira(fixedFirst);
-          } else if (nameMode === 'us') {
+          } else if (nameMode === 'us' || nameMode === 'half_jp') {
             const uf = rand(usFirstPool);
             first = uf[0]; firstK = uf[1]; firstH = kataToHira(uf[1]);
+          } else if (nameMode === 'kr') {
+            const kf = rand(krFirstPool);
+            first = kf[0]; firstK = kf[1]; firstH = kataToHira(kf[1]);
+          } else if (nameMode === 'jp_var') {
+            const jf = rand(jpFirstPool);
+            const suf = randKata(1);
+            first = jf[0] + suf; firstK = hiraToKata(jf[1]) + suf; firstH = jf[1] + kataToHira(suf);
           } else if (nameMode === 'kata2') {
             const k = randKata(2);
             first = k; firstK = k; firstH = kataToHira(k);
           } else if (nameMode === 'kata3') {
             const k = randKata(3);
+            first = k; firstK = k; firstH = kataToHira(k);
+          } else if (nameMode === 'kata4') {
+            const k = randKata(4);
             first = k; firstK = k; firstH = kataToHira(k);
           } else if (nameMode === 'jp_vn') {
             const vf = rand(vnFirstPool);
@@ -1844,7 +1887,7 @@
       const fixedFirst = (document.getElementById('name-fixed-first')?.value || '').trim();
       const qty = Math.max(1, parseInt(document.getElementById('name-qty').value) || 30);
 
-      const isKanaOnly = ['kata2', 'kata3'].includes(mix);
+      const isKanaOnly = ['kata2', 'kata3', 'kata4'].includes(mix);
       const thead = document.getElementById('name-thead');
       if (thead) {
         if (isKanaOnly) {
@@ -1871,6 +1914,7 @@
       const jpFirstPool = gender === 'male' ? FIRST_NAMES_MALE : (gender === 'female' ? FIRST_NAMES_FEMALE : FIRST_NAMES);
       const vnFirstPool = gender === 'male' ? VN_FIRST_MALE : (gender === 'female' ? VN_FIRST_FEMALE : VN_FIRST_ALL);
       const usFirstPool = gender === 'male' ? US_FIRST_MALE : (gender === 'female' ? US_FIRST_FEMALE : US_FIRST_ALL);
+      const krFirstPool = gender === 'male' ? KR_FIRST_MALE : (gender === 'female' ? KR_FIRST_FEMALE : KR_FIRST_ALL);
 
       const tbody = document.getElementById('name-tbody');
       let html = '';
@@ -1888,11 +1932,17 @@
         } else if (mode === 'us') {
           const ul = rand(US_LAST_NAMES);
           lDisp = ul[0]; lKata = ul[1]; lHira = kataToHira(ul[1]);
+        } else if (mode === 'kr') {
+          const kl = rand(KR_LAST_NAMES);
+          lDisp = kl[0]; lKata = kl[1]; lHira = kataToHira(kl[1]);
         } else if (mode === 'kata2') {
           const k = randKata(2);
           lDisp = k; lKata = k; lHira = kataToHira(k);
         } else if (mode === 'kata3') {
           const k = randKata(3);
+          lDisp = k; lKata = k; lHira = kataToHira(k);
+        } else if (mode === 'kata4') {
+          const k = randKata(4);
           lDisp = k; lKata = k; lHira = kataToHira(k);
         } else if (mode === 'vn_jp') {
           const vl = rand(VN_LAST_NAMES);
@@ -1906,14 +1956,24 @@
           fDisp = fixedFirst;
           fKata = hiraToKata(fixedFirst);
           fHira = kataToHira(fixedFirst);
-        } else if (mode === 'us') {
+        } else if (mode === 'us' || mode === 'half_jp') {
           const uf = rand(usFirstPool);
           fDisp = uf[0]; fKata = uf[1]; fHira = kataToHira(uf[1]);
+        } else if (mode === 'kr') {
+          const kf = rand(krFirstPool);
+          fDisp = kf[0]; fKata = kf[1]; fHira = kataToHira(kf[1]);
+        } else if (mode === 'jp_var') {
+          const jf = rand(jpFirstPool);
+          const suf = randKata(1);
+          fDisp = jf[0] + suf; fKata = hiraToKata(jf[1]) + suf; fHira = jf[1] + kataToHira(suf);
         } else if (mode === 'kata2') {
           const k = randKata(2);
           fDisp = k; fKata = k; fHira = kataToHira(k);
         } else if (mode === 'kata3') {
           const k = randKata(3);
+          fDisp = k; fKata = k; fHira = kataToHira(k);
+        } else if (mode === 'kata4') {
+          const k = randKata(4);
           fDisp = k; fKata = k; fHira = kataToHira(k);
         } else if (mode === 'jp_vn') {
           const vf = rand(vnFirstPool);
