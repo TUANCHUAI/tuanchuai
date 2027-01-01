@@ -413,17 +413,46 @@
             <label class="block text-xs text-gray-400 mb-1">Tên tòa nhà cố định (tùy chọn)</label>
             <input id="full-bldg" type="text" placeholder="VD: ベルシャンテ206" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
           </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Định dạng ngày sinh</label>
+            <select id="full-dob-fmt" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
+              <option value="YYYY-MM-DD">YYYY-MM-DD (1998-05-12)</option>
+              <option value="YYYY/MM/DD">YYYY/MM/DD (1998/05/12)</option>
+              <option value="DD-MM-YYYY">DD-MM-YYYY (12-05-1998)</option>
+              <option value="DD/MM/YYYY">DD/MM/YYYY (12/05/1998)</option>
+              <option value="JP">Nhật Bản (1998年05月12日)</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Tuổi từ</label>
+              <input id="full-dob-min" type="number" min="1" max="100" value="19" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Đến tuổi</label>
+              <input id="full-dob-max" type="number" min="1" max="100" value="40" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
+            </div>
+          </div>
         </div>
 
         <button onclick="generateAddresses()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-tiffany to-tiffany-dark text-[#041A1A] font-bold text-sm hover:opacity-95 transition">
           ✨ Tạo địa chỉ
         </button>
 
-        <p id="addr-info-note" class="text-xs text-gray-400">Đang hiển thị kho mã Yubin thật kết hợp đồng bộ tự động từ GitHub Actions.</p>
+        <p id="addr-info-note" class="text-xs text-gray-400">Chọn chế độ "Tạo Full Thông Tin" rồi bấm "✨ Tạo địa chỉ".</p>
 
         <div class="overflow-x-auto rounded-xl border border-borderdark">
           <table class="data-table w-full text-left text-xs sm:text-sm min-w-[680px]">
-            <thead id="addr-thead" class="bg-black/40 text-gray-300"></thead>
+            <thead id="addr-thead" class="bg-black/40 text-gray-300">
+              <tr>
+                <th class="p-2.5 w-12">STT</th>
+                <th class="p-2.5">MÃ YUBIN</th>
+                <th class="p-2.5">TỈNH / THÀNH</th>
+                <th class="p-2.5">QUẬN / TP / PHỐ</th>
+                <th class="p-2.5">BANCHI</th>
+                <th class="p-2.5">TÒA NHÀ & PHÒNG</th>
+              </tr>
+            </thead>
             <tbody id="addr-tbody" class="divide-y divide-borderdark"></tbody>
           </table>
         </div>
@@ -436,8 +465,8 @@
             <span id="yubin-count-badge" class="px-2.5 py-0.5 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold">0</span>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="toggleAutoJp()" id="auto-jp-btn" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">🔄 Auto nạp: BẬT</button>
-            <button onclick="loadGithubYubinDb(false)" class="px-3 py-1.5 rounded-xl bg-tiffany/20 border border-tiffany/40 text-tiffany text-xs font-semibold">☁️ Đồng bộ GitHub</button>
+            <button id="auto-jp-btn" onclick="toggleAutoJp()" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">🔄 Auto nạp: BẬT</button>
+            <button onclick="loadGithubYubinDb(false)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">☁️ Đồng bộ GitHub</button>
             <button onclick="loadJapanPostPool(false)" class="px-3 py-1.5 rounded-xl bg-black/30 border border-borderdark hover:border-tiffany text-xs font-medium">🌐 Nạp thêm mã thật</button>
           </div>
         </div>
@@ -700,6 +729,7 @@
             <select id="mail-mode" onchange="toggleMailModeInputs()" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
               <option value="romaji">Romaji + số</option>
               <option value="fullname">Họ + Tên + số</option>
+              <option value="fullname_dob_mix">Họ + Tên + năm sinh / ngày tháng sinh (viết liền)</option>
               <option value="random">Chữ + số ngẫu nhiên</option>
               <option value="seq" selected>Tên + số thứ tự (Từ → Đến)</option>
             </select>
@@ -988,7 +1018,8 @@
       if (tbodyId === 'addr-tbody') {
         document.getElementById('addr-count-badge').textContent = count;
       } else if (tbodyId === 'yubin-tbody') {
-        document.getElementById('yubin-count-badge').textContent = count;
+        const yb = document.getElementById('yubin-count-badge');
+        if (yb) yb.textContent = count;
       } else if (tbodyId === 'name-tbody') {
         const b = document.getElementById('name-count-badge');
         if (b) b.textContent = count;
@@ -1376,6 +1407,23 @@
     const ROMAJI_LAST = ['sato','suzuki','takahashi','tanaka','ito','watanabe','yamamoto','nakamura','kobayashi','kato','yoshida','yamada','sasaki','yamaguchi','matsumoto','inoue'];
     const ROMAJI_FIRST = ['shota','hiroto','kenta','riku','yuto','makoto','haruto','ren','yuina','sakura','aoi','rin','hina','misaki','manami','yui'];
 
+    function pickRandomMailBase() {
+      const style = rand(['jp', 'vn', 'us', 'kr', 'half_jp']);
+      if (style === 'vn') {
+        return (rand(VN_LAST_NAMES)[0] + rand(VN_FIRST_ALL)[0]).toLowerCase();
+      }
+      if (style === 'us') {
+        return (rand(US_LAST_NAMES)[0] + rand(US_FIRST_ALL)[0]).toLowerCase();
+      }
+      if (style === 'kr') {
+        return (rand(KR_LAST_NAMES)[0] + rand(KR_FIRST_ALL)[0]).toLowerCase();
+      }
+      if (style === 'half_jp') {
+        return (rand(ROMAJI_LAST) + rand(US_FIRST_ALL)[0]).toLowerCase();
+      }
+      return rand(ROMAJI_LAST) + rand(ROMAJI_FIRST);
+    }
+
     const KATA_CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワ';
 
     function randKata(len = 2) {
@@ -1642,6 +1690,10 @@
       const fixedBldg = (document.getElementById('full-bldg')?.value || '').trim();
       const fullMix = document.getElementById('full-name-mix')?.value || 'jp';
       const fullGender = document.getElementById('full-name-gender')?.value || 'all';
+      const dobFmt = document.getElementById('full-dob-fmt')?.value || 'YYYY-MM-DD';
+      const dobMin = parseInt(document.getElementById('full-dob-min')?.value) || 19;
+      const dobMax = parseInt(document.getElementById('full-dob-max')?.value) || 40;
+      const curYear = new Date().getFullYear();
       const note = document.getElementById('addr-info-note');
 
       let fixedItem = null;
@@ -1752,7 +1804,18 @@
             first = jf[0]; firstH = jf[1]; firstK = hiraToKata(jf[1]);
           }
 
-          rows.push({ last, first, lastK, firstK, lastH, firstH, yubin, pref: prefName, city, banchi, bldg });
+          const age = randInt(Math.min(dobMin, dobMax), Math.max(dobMin, dobMax));
+          const by = curYear - age;
+          const bm = randInt(1, 12);
+          const bd = randInt(1, 28);
+          let dob = '';
+          if (dobFmt === 'YYYY-MM-DD') dob = `${by}-${pad2(bm)}-${pad2(bd)}`;
+          else if (dobFmt === 'YYYY/MM/DD') dob = `${by}/${pad2(bm)}/${pad2(bd)}`;
+          else if (dobFmt === 'DD-MM-YYYY') dob = `${pad2(bd)}-${pad2(bm)}-${by}`;
+          else if (dobFmt === 'DD/MM/YYYY') dob = `${pad2(bd)}/${pad2(bm)}/${by}`;
+          else dob = `${by}年${pad2(bm)}月${pad2(bd)}日`;
+
+          rows.push({ last, first, lastK, firstK, lastH, firstH, dob, yubin, pref: prefName, city, banchi, bldg });
         } else {
           rows.push({ yubin, pref: prefName, city, banchi, bldg });
         }
@@ -1763,21 +1826,40 @@
       const tbody = document.getElementById('addr-tbody');
 
       if (mode === 'full') {
-        thead.innerHTML = '<tr>' +
-          '<th class="p-2.5 w-12">STT</th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ <button onclick="copyColumn(\'addr-tbody\', 1)" title="Copy cột Họ" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN <button onclick="copyColumn(\'addr-tbody\', 2)" title="Copy cột Tên" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ KATA <button onclick="copyColumn(\'addr-tbody\', 3)" title="Copy cột Họ Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN KATA <button onclick="copyColumn(\'addr-tbody\', 4)" title="Copy cột Tên Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ HIRA <button onclick="copyColumn(\'addr-tbody\', 5)" title="Copy cột Họ Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN HIRA <button onclick="copyColumn(\'addr-tbody\', 6)" title="Copy cột Tên Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">MÃ YUBIN <button onclick="copyColumn(\'addr-tbody\', 7)" title="Copy cột Mã Yubin" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TỈNH <button onclick="copyColumn(\'addr-tbody\', 8)" title="Copy cột Tỉnh" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">QUẬN / TP <button onclick="copyColumn(\'addr-tbody\', 9)" title="Copy cột Quận/TP" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">BANCHI <button onclick="copyColumn(\'addr-tbody\', 10)" title="Copy cột Banchi" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÒA NHÀ & PHÒNG <button onclick="copyColumn(\'addr-tbody\', 11)" title="Copy cột Tòa nhà" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
-          '</tr>';
-        tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.last} ${r.first} ${r.yubin} ${r.pref}${r.city}${r.banchi} ${r.bldg}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${r.last}</td><td class="p-2.5 font-semibold">${r.first}</td><td class="p-2.5 text-amber-300">${r.lastK}</td><td class="p-2.5 text-amber-300">${r.firstK}</td><td class="p-2.5 text-tiffany">${r.lastH}</td><td class="p-2.5 text-tiffany">${r.firstH}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r.yubin}</td><td class="p-2.5">${r.pref}</td><td class="p-2.5">${r.city}</td><td class="p-2.5 font-mono">${r.banchi}</td><td class="p-2.5 text-gray-300">${r.bldg}</td></tr>`).join('');
+        const isKanaOnly = ['kata2', 'kata3', 'kata4'].includes(fullMix);
+        if (isKanaOnly) {
+          thead.innerHTML = '<tr>' +
+            '<th class="p-2.5 w-12">STT</th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ KATA <button onclick="copyColumn(\'addr-tbody\', 1)" title="Copy cột Họ Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN KATA <button onclick="copyColumn(\'addr-tbody\', 2)" title="Copy cột Tên Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ HIRA <button onclick="copyColumn(\'addr-tbody\', 3)" title="Copy cột Họ Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN HIRA <button onclick="copyColumn(\'addr-tbody\', 4)" title="Copy cột Tên Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">NGÀY SINH <button onclick="copyColumn(\'addr-tbody\', 5)" title="Copy cột Ngày sinh" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">MÃ YUBIN <button onclick="copyColumn(\'addr-tbody\', 6)" title="Copy cột Mã Yubin" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TỈNH <button onclick="copyColumn(\'addr-tbody\', 7)" title="Copy cột Tỉnh" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">QUẬN / TP <button onclick="copyColumn(\'addr-tbody\', 8)" title="Copy cột Quận/TP" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">BANCHI <button onclick="copyColumn(\'addr-tbody\', 9)" title="Copy cột Banchi" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÒA NHÀ & PHÒNG <button onclick="copyColumn(\'addr-tbody\', 10)" title="Copy cột Tòa nhà" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '</tr>';
+          tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.lastK} ${r.firstK} ${r.dob} ${r.yubin} ${r.pref}${r.city}${r.banchi} ${r.bldg}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 text-amber-300 font-semibold">${r.lastK}</td><td class="p-2.5 text-amber-300 font-semibold">${r.firstK}</td><td class="p-2.5 text-tiffany font-semibold">${r.lastH}</td><td class="p-2.5 text-tiffany font-semibold">${r.firstH}</td><td class="p-2.5 font-mono text-emerald-300 whitespace-nowrap">${r.dob}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r.yubin}</td><td class="p-2.5">${r.pref}</td><td class="p-2.5">${r.city}</td><td class="p-2.5 font-mono">${r.banchi}</td><td class="p-2.5 text-gray-300">${r.bldg}</td></tr>`).join('');
+        } else {
+          thead.innerHTML = '<tr>' +
+            '<th class="p-2.5 w-12">STT</th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ <button onclick="copyColumn(\'addr-tbody\', 1)" title="Copy cột Họ" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN <button onclick="copyColumn(\'addr-tbody\', 2)" title="Copy cột Tên" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ KATA <button onclick="copyColumn(\'addr-tbody\', 3)" title="Copy cột Họ Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN KATA <button onclick="copyColumn(\'addr-tbody\', 4)" title="Copy cột Tên Kata" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">HỌ HIRA <button onclick="copyColumn(\'addr-tbody\', 5)" title="Copy cột Họ Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÊN HIRA <button onclick="copyColumn(\'addr-tbody\', 6)" title="Copy cột Tên Hira" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">NGÀY SINH <button onclick="copyColumn(\'addr-tbody\', 7)" title="Copy cột Ngày sinh" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">MÃ YUBIN <button onclick="copyColumn(\'addr-tbody\', 8)" title="Copy cột Mã Yubin" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TỈNH <button onclick="copyColumn(\'addr-tbody\', 9)" title="Copy cột Tỉnh" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">QUẬN / TP <button onclick="copyColumn(\'addr-tbody\', 10)" title="Copy cột Quận/TP" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">BANCHI <button onclick="copyColumn(\'addr-tbody\', 11)" title="Copy cột Banchi" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '<th class="p-2.5"><span class="inline-flex items-center gap-1.5">TÒA NHÀ & PHÒNG <button onclick="copyColumn(\'addr-tbody\', 12)" title="Copy cột Tòa nhà" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-tiffany/30 text-[10px]">📋</button></span></th>' +
+            '</tr>';
+          tbody.innerHTML = rows.map((r, i) => `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${r.last} ${r.first} ${r.dob} ${r.yubin} ${r.pref}${r.city}${r.banchi} ${r.bldg}', null, this)"><td class="p-2.5 text-gray-500">${i+1}</td><td class="p-2.5 font-semibold">${r.last}</td><td class="p-2.5 font-semibold">${r.first}</td><td class="p-2.5 text-amber-300">${r.lastK}</td><td class="p-2.5 text-amber-300">${r.firstK}</td><td class="p-2.5 text-tiffany">${r.lastH}</td><td class="p-2.5 text-tiffany">${r.firstH}</td><td class="p-2.5 font-mono text-emerald-300 whitespace-nowrap">${r.dob}</td><td class="p-2.5 text-tiffany font-mono font-bold">${r.yubin}</td><td class="p-2.5">${r.pref}</td><td class="p-2.5">${r.city}</td><td class="p-2.5 font-mono">${r.banchi}</td><td class="p-2.5 text-gray-300">${r.bldg}</td></tr>`).join('');
+        }
       } else {
         thead.innerHTML = '<tr>' +
           '<th class="p-2.5 w-12">STT</th>' +
@@ -1836,7 +1918,8 @@
       picked.forEach(x => state.yubinHist.add(x[0]));
       saveHistSet(HIST_KEYS.yubin, state.yubinHist, 10000);
 
-      document.getElementById('yubin-count-badge').textContent = picked.length;
+      const yubinBadge = document.getElementById('yubin-count-badge');
+      if (yubinBadge) yubinBadge.textContent = picked.length;
       const tbody = document.getElementById('yubin-tbody');
       tbody.innerHTML = picked.map((r, i) => {
         const code = fmt === 'plain' ? r[0].replace('-', '') : r[0];
@@ -2037,7 +2120,7 @@
         const max = isNaN(e) ? 30 : Math.max(isNaN(s) ? 1 : s, e);
         for (let n = min; n <= max; n++) {
           count++;
-          const base = customPrefix || `${rand(ROMAJI_LAST)}${rand(ROMAJI_FIRST)}`;
+          const base = customPrefix || pickRandomMailBase();
           const mail = `${base}${n}@${domain}`;
           state.mailHist.add(mail);
           html += `<tr class="hover:bg-white/5 cursor-pointer" onclick="copyText('${mail}', null, this)"><td class="p-2.5 text-gray-500">${count}</td><td class="p-2.5 text-tiffany font-mono">${mail}</td></tr>`;
@@ -2050,7 +2133,17 @@
             if (mode === 'romaji') {
               user = `${customPrefix || rand(ROMAJI_FIRST)}${randInt(10, 9999)}`;
             } else if (mode === 'fullname') {
-              user = `${customPrefix || (rand(ROMAJI_LAST) + rand(ROMAJI_FIRST))}${randInt(10, 9999)}`;
+              user = `${customPrefix || pickRandomMailBase()}${randInt(10, 9999)}`;
+            } else if (mode === 'fullname_dob_mix') {
+              const base = customPrefix || pickRandomMailBase();
+              const y = Math.random() < 0.5 ? String(randInt(1985, 2006)) : pad2(randInt(85, 99));
+              if (Math.random() < 0.5) {
+                user = `${base}${y}`;
+              } else {
+                const d = pad2(randInt(1, 28));
+                const m = pad2(randInt(1, 12));
+                user = `${base}${d}${m}${y}`;
+              }
             } else {
               for (let j = 0; j < 10; j++) user += chars[randInt(0, chars.length - 1)];
             }
