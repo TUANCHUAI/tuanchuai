@@ -729,24 +729,24 @@
             <select id="mail-mode" onchange="toggleMailModeInputs()" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm">
               <option value="romaji">Romaji + số</option>
               <option value="fullname">Họ + Tên + số</option>
-              <option value="fullname_dob_mix">Họ + Tên + năm sinh / ngày tháng sinh (viết liền)</option>
+              <option value="fullname_dob_mix" selected>Họ + Tên + năm sinh / ngày tháng sinh (viết liền)</option>
               <option value="random">Chữ + số ngẫu nhiên</option>
-              <option value="seq" selected>Tên + số thứ tự (Từ → Đến)</option>
+              <option value="seq">Tên + số thứ tự (Từ → Đến)</option>
             </select>
           </div>
-          <div>
+          <div id="mail-prefix-wrap" class="hidden">
             <label class="block text-xs text-gray-400 mb-1">Tên cố định (trống = random)</label>
             <input id="mail-prefix" type="text" placeholder="VD: tuan" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
           </div>
-          <div id="mail-seq-start-wrap">
+          <div id="mail-seq-start-wrap" class="hidden">
             <label class="block text-xs text-gray-400 mb-1">Từ số</label>
             <input id="mail-seq-start" type="number" value="1" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
           </div>
-          <div id="mail-seq-end-wrap">
+          <div id="mail-seq-end-wrap" class="hidden">
             <label class="block text-xs text-gray-400 mb-1">Đến số</label>
             <input id="mail-seq-end" type="number" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
           </div>
-          <div id="mail-qty-wrap" class="hidden">
+          <div id="mail-qty-wrap">
             <label class="block text-xs text-gray-400 mb-1">Số lượng (Full)</label>
             <input id="mail-qty" type="number" min="1" value="30" class="input-box w-full rounded-xl bg-black/30 border border-borderdark px-3 py-2 text-sm" />
           </div>
@@ -1215,6 +1215,7 @@
 
     function toggleMailModeInputs() {
       const isSeq = (document.getElementById('mail-mode')?.value || 'seq') === 'seq';
+      document.getElementById('mail-prefix-wrap')?.classList.toggle('hidden', !isSeq);
       document.getElementById('mail-seq-start-wrap')?.classList.toggle('hidden', !isSeq);
       document.getElementById('mail-seq-end-wrap')?.classList.toggle('hidden', !isSeq);
       document.getElementById('mail-qty-wrap')?.classList.toggle('hidden', isSeq);
@@ -2105,7 +2106,9 @@
 
     function generateMails() {
       const mode = document.getElementById('mail-mode')?.value || 'seq';
-      const customPrefix = (document.getElementById('mail-prefix')?.value || '').trim().toLowerCase().replace(/\s+/g, '');
+      const customPrefix = mode === 'seq'
+        ? (document.getElementById('mail-prefix')?.value || '').trim().toLowerCase().replace(/\s+/g, '')
+        : '';
       const domain = (document.getElementById('mail-domain').value.trim() || 'gmail.com').replace(/^@/, '');
       const qty = Math.max(1, parseInt(document.getElementById('mail-qty')?.value) || 30);
       const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
@@ -2334,6 +2337,7 @@
       setInterval(() => fetchRates(false), 5 * 60 * 1000);
       loadCachedJpPool();
       initPrefSelect();
+      toggleMailModeInputs();
       loadGithubYubinDb(true);
       startAutoLoadJpPool();
     });
